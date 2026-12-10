@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'workout-pwa-v4';
+const CACHE_NAME = 'workout-pwa-v5';
 const PRECACHE_ASSETS = [
   './',
   './index.html',

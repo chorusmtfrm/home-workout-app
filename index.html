@@ -1992,42 +1992,41 @@
          2. CUSTOM VECTOR EXERCISE DIAGRAMS (ALL 11 EXERCISES)
          ============================================================ */
       const DIAGRAMS = {
-        'split-squat': function () {
+        'bulgarian-split-squat': function () {
           return (
-            '<svg viewBox="0 0 220 150" role="img" aria-label="Сплит-приседания с гантелями на полу">' +
+            '<svg viewBox="0 0 220 150" role="img" aria-label="Болгарские выпады с гантелями">' +
               '<line class="svg-floor" x1="14" y1="132" x2="206" y2="132"/>' +
-              /* Stationary foot anchor markers on floor (no chair, no stepping) */
-              '<circle cx="68" cy="132" r="2.5" fill="#C8FF2E" opacity="0.65"/>' +
-              '<circle cx="144" cy="132" r="2.5" fill="#C8FF2E" opacity="0.65"/>' +
+              /* Support surface for rear foot */
+              '<rect class="svg-prop" x="18" y="76" width="52" height="56" rx="5"/>' +
+              '<line stroke="#4B5666" stroke-width="2" x1="18" y1="84" x2="70" y2="84"/>' +
               /* Ghost top stance */
               '<g class="svg-ghost">' +
-                '<circle cx="112" cy="24" r="8"/>' +
-                '<line x1="112" y1="32" x2="110" y2="70"/>' +
-                '<line x1="110" y1="70" x2="144" y2="130"/>' +
-                '<line x1="110" y1="70" x2="68" y2="130"/>' +
+                '<circle cx="134" cy="24" r="8"/>' +
+                '<line x1="134" y1="32" x2="128" y2="68"/>' +
+                '<line x1="128" y1="68" x2="152" y2="130"/>' +
+                '<line x1="128" y1="68" x2="66" y2="76"/>' +
               '</g>' +
-              /* Pose A: tall stationary split stance (both feet planted on floor, rear heel up) */
+              /* Animated Pose A (top) & Pose B (bottom split squat) */
               '<g class="anim-pose-a">' +
-                '<path class="svg-limb-back" d="M108 70 L90 100 L68 130"/>' +
-                '<path class="svg-limb" d="M110 70 L132 100 L144 130"/>' +
-                '<line class="svg-torso" x1="112" y1="34" x2="109" y2="70"/>' +
-                '<circle class="svg-head" cx="113" cy="22" r="8"/>' +
-                '<line class="svg-limb" x1="111" y1="40" x2="111" y2="80"/>' +
-                '<rect class="svg-db-plate" x="103" y="78" width="16" height="6" rx="2"/>' +
+                '<path class="svg-limb-back" d="M126 68 L98 88 L66 76"/>' +
+                '<path class="svg-limb" d="M128 68 L146 98 L152 130"/>' +
+                '<line class="svg-torso" x1="134" y1="34" x2="127" y2="68"/>' +
+                '<circle class="svg-head" cx="136" cy="22" r="8"/>' +
+                '<line class="svg-limb" x1="132" y1="40" x2="132" y2="78"/>' +
+                '<rect class="svg-db-plate" x="124" y="76" width="16" height="6" rx="2"/>' +
               '</g>' +
-              /* Pose B: straight vertical drop, rear knee hovers above floor, both feet fixed */
               '<g class="anim-pose-b">' +
-                '<ellipse class="svg-muscle anim-muscle" cx="128" cy="96" rx="15" ry="7.5" transform="rotate(6 128 96)"/>' +
-                '<path class="svg-limb-back" d="M108 96 L96 126 L68 130"/>' +
-                '<path class="svg-limb" d="M110 96 L144 96 L144 130"/>' +
-                '<line class="svg-torso" x1="112" y1="60" x2="109" y2="96"/>' +
-                '<circle class="svg-head" cx="113" cy="48" r="8"/>' +
-                '<line class="svg-limb" x1="111" y1="66" x2="111" y2="106"/>' +
-                '<rect class="svg-db-plate" x="103" y="104" width="16" height="6" rx="2"/>' +
+                '<ellipse class="svg-muscle anim-muscle" cx="138" cy="96" rx="14" ry="8" transform="rotate(14 138 96)"/>' +
+                '<path class="svg-limb-back" d="M120 92 L98 118 L66 76"/>' +
+                '<path class="svg-limb" d="M122 92 L152 94 L152 130"/>' +
+                '<line class="svg-torso" x1="130" y1="58" x2="121" y2="92"/>' +
+                '<circle class="svg-head" cx="132" cy="46" r="8"/>' +
+                '<line class="svg-limb" x1="128" y1="64" x2="128" y2="104"/>' +
+                '<rect class="svg-db-plate" x="120" y="102" width="16" height="6" rx="2"/>' +
               '</g>' +
-              /* Vertical drop arrow */
-              '<path class="svg-arrow" d="M178 52 L178 96 M173 90 L178 96 L183 90"/>' +
-              '<text x="178" y="44" fill="#9BA5B2" font-size="10" font-weight="700" text-anchor="middle">3с</text>' +
+              /* Motion arrow */
+              '<path class="svg-arrow" d="M184 54 L184 92 M179 86 L184 92 L189 86"/>' +
+              '<text x="184" y="46" fill="#9BA5B2" font-size="10" font-weight="700" text-anchor="middle">3с</text>' +
             '</svg>'
           );
         },
@@ -2339,17 +2338,17 @@
               exercises: [
                 {
                   id: 'a-bss',
-                  name: 'Сплит-приседания с гантелями',
-                  reps: '10-12 / нога',
-                  meta: 'Стоя · 2×4 кг',
+                  name: 'Болгарские выпады с гантелями',
+                  reps: '8-12 / нога',
+                  meta: 'Опора · 2×4 кг',
                   tempo: '3-1-1',
-                  diagram: 'split-squat',
+                  diagram: 'bulgarian-split-squat',
                   cues: [
-                    'Обе стопы на полу в разножке',
-                    'Опускайся вертикально вниз за 3 сек',
-                    'Пауза 1 сек внизу, колено почти у пола'
+                    'Опускание плавно за 3 сек',
+                    'Опора на всю переднюю стопу',
+                    'Спина ровная, без прогиба поясницы'
                   ],
-                  tip: 'Без шагов туда-обратно: сделай все повторы на одну ногу, потом смени стойку. Для усложнения держи паузу 2 сек внизу.'
+                  tip: 'Край стола или другая удобная по высоте опора; при высокой опоре следи, чтобы поясница не прогибалась внизу.'
                 },
                 {
                   id: 'a-pushup',
