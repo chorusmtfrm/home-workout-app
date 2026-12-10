@@ -72,6 +72,10 @@
       padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
     }
 
+    body.timer-active {
+      padding-bottom: calc(184px + env(safe-area-inset-bottom, 0px));
+    }
+
     .tabular {
       font-variant-numeric: tabular-nums;
     }
@@ -1009,14 +1013,39 @@
       -webkit-backdrop-filter: blur(14px);
       border-top: 1px solid var(--border-strong);
       padding-bottom: env(safe-area-inset-bottom, 0px);
+      transition: background-color 180ms var(--ease), border-color 180ms var(--ease), box-shadow 180ms var(--ease);
     }
 
     .timer-dock.is-running {
-      border-top-color: var(--accent);
+      background-color: rgba(21, 25, 31, 0.98);
+      border-top-color: rgba(200, 255, 46, 0.42);
+      box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.58);
+    }
+
+    .timer-dock.is-warning {
+      border-top-color: rgba(255, 176, 32, 0.7);
     }
 
     .timer-dock.is-finished {
       border-top-color: var(--amber);
+    }
+
+    .dock-top-progress {
+      width: 100%;
+      height: 4px;
+      background-color: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .dock-top-progress-fill {
+      height: 100%;
+      width: 100%;
+      background-color: var(--accent);
+      transition: width 220ms linear, background-color 180ms var(--ease);
+    }
+
+    .timer-dock.is-warning .dock-top-progress-fill {
+      background-color: var(--amber);
     }
 
     .timer-dock-inner {
@@ -1027,6 +1056,11 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+    }
+
+    .timer-dock.is-running .timer-dock-inner {
+      padding-top: 12px;
+      padding-bottom: 12px;
     }
 
     .dock-idle {
@@ -1054,13 +1088,13 @@
     }
 
     .qt-btn {
-      min-height: 44px;
+      min-height: 46px;
       padding: 0 10px;
       border-radius: 10px;
       background-color: var(--surface-elevated);
       border: 1px solid var(--border-strong);
       color: var(--text);
-      font-size: var(--text-body);
+      font-size: 0.95rem;
       font-weight: 700;
       flex: 1;
       text-align: center;
@@ -1088,7 +1122,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
@@ -1100,33 +1134,35 @@
     .timer-ring-group {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       min-width: 0;
+      flex: 1;
     }
 
     .ring-wrap {
       position: relative;
-      width: 54px;
-      height: 54px;
+      width: 68px;
+      height: 68px;
       flex-shrink: 0;
     }
 
     .ring-wrap svg {
-      width: 54px;
-      height: 54px;
+      width: 68px;
+      height: 68px;
       transform: rotate(-90deg);
+      display: block;
     }
 
     .ring-bg {
       fill: none;
       stroke: var(--border-strong);
-      stroke-width: 4.5;
+      stroke-width: 5.5;
     }
 
     .ring-fg {
       fill: none;
       stroke: var(--accent);
-      stroke-width: 4.5;
+      stroke-width: 5.5;
       stroke-linecap: round;
       transition: stroke-dashoffset 220ms linear, stroke 180ms var(--ease);
     }
@@ -1142,58 +1178,87 @@
       place-items: center;
       font-size: var(--text-sm);
       font-weight: 800;
-      color: var(--text);
+      color: var(--text-muted);
     }
 
     .timer-text {
       display: flex;
       flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .timer-headline {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
       min-width: 0;
     }
 
     .timer-digits {
-      font-size: 1.625rem;
+      font-size: clamp(2.75rem, 12vw, 3.375rem);
       font-weight: 800;
-      line-height: 1.05;
-      letter-spacing: -0.02em;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
       color: var(--text);
+      white-space: nowrap;
     }
 
     .timer-dock.is-warning .timer-digits {
       color: var(--amber);
     }
 
-    .timer-context {
+    .timer-phase-pill {
       font-size: var(--text-sm);
-      color: var(--text-muted);
+      font-weight: 700;
+      color: var(--accent);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 300px;
+    }
+
+    .timer-dock.is-warning .timer-phase-pill {
+      color: var(--amber);
+    }
+
+    .timer-context {
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .timer-controls {
       display: flex;
       align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
     .t-ctrl-btn {
-      min-height: 42px;
-      padding: 0 12px;
-      border-radius: 10px;
+      min-height: 48px;
+      padding: 0 14px;
+      border-radius: 11px;
       background-color: var(--surface-elevated);
       border: 1px solid var(--border-strong);
       color: var(--text);
-      font-size: var(--text-sm);
+      font-size: var(--text-body);
       font-weight: 700;
-      transition: border-color 150ms var(--ease), color 150ms var(--ease), background-color 150ms var(--ease);
+      white-space: nowrap;
+      text-align: center;
+      transition: border-color 150ms var(--ease), color 150ms var(--ease), background-color 150ms var(--ease), transform 120ms var(--ease);
     }
 
     .t-ctrl-btn:hover {
       border-color: var(--accent);
       color: var(--accent);
+    }
+
+    .t-ctrl-btn:active {
+      transform: scale(0.97);
     }
 
     .t-ctrl-btn.primary {
@@ -1479,12 +1544,11 @@
       .ex-visual > svg { height: 124px; }
       .ex-body { padding: 12px 14px 14px; gap: 10px; }
       .set-btn { min-height: 46px; }
-      .dock-active { flex-direction: column; align-items: stretch; gap: 8px; }
-      .ring-wrap, .ring-wrap svg { width: 46px; height: 46px; }
-      .timer-digits { font-size: 1.375rem; }
-      .timer-context { max-width: none; }
-      .timer-controls { display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; }
-      .t-ctrl-btn { padding: 0 6px; min-height: 40px; }
+      .dock-active { flex-direction: column; align-items: stretch; gap: 12px; }
+      .ring-wrap, .ring-wrap svg { width: 64px; height: 64px; }
+      .timer-ring-group { gap: 12px; }
+      .timer-controls { display: grid; grid-template-columns: 1fr 1fr 1.25fr 1.25fr; width: 100%; gap: 6px; }
+      .t-ctrl-btn { padding: 0 6px; min-height: 46px; font-size: var(--text-sm); }
       .summary-stats { grid-template-columns: 1fr; }
     }
 
@@ -1658,6 +1722,9 @@
 
   <!-- Sticky Smart Rest Timer Dock -->
   <aside id="timerDock" class="timer-dock" aria-label="Таймер отдыха">
+    <div id="dockTopProgress" class="dock-top-progress" hidden aria-hidden="true">
+      <div id="dockTopProgressFill" class="dock-top-progress-fill"></div>
+    </div>
     <div class="timer-dock-inner">
       <div id="dockIdle" class="dock-idle">
         <span id="dockIdleHint" class="dock-idle-label">Отдых</span>
@@ -1672,14 +1739,17 @@
       <div id="dockActive" class="dock-active" hidden>
         <div class="timer-ring-group">
           <div class="ring-wrap" aria-hidden="true">
-            <svg viewBox="0 0 54 54">
-              <circle class="ring-bg" cx="27" cy="27" r="23"/>
-              <circle id="timerRingFg" class="ring-fg" cx="27" cy="27" r="23" stroke-dasharray="144.51" stroke-dashoffset="0"/>
+            <svg viewBox="0 0 68 68">
+              <circle class="ring-bg" cx="34" cy="34" r="28"/>
+              <circle id="timerRingFg" class="ring-fg" cx="34" cy="34" r="28" stroke-dasharray="175.93" stroke-dashoffset="0"/>
             </svg>
             <div id="timerRingPct" class="ring-center tabular">100%</div>
           </div>
           <div class="timer-text">
-            <div id="timerDigits" class="timer-digits tabular">0:30</div>
+            <div class="timer-headline">
+              <div id="timerDigits" class="timer-digits tabular">0:30</div>
+              <div id="timerPhasePill" class="timer-phase-pill tabular">Отдых</div>
+            </div>
             <div id="timerContext" class="timer-context">Пауза внутри связки</div>
           </div>
         </div>
@@ -1688,7 +1758,7 @@
           <button id="timerMinusBtn" type="button" class="t-ctrl-btn tabular">-15с</button>
           <button id="timerPlusBtn" type="button" class="t-ctrl-btn tabular">+15с</button>
           <button id="timerPauseBtn" type="button" class="t-ctrl-btn">Пауза</button>
-          <button id="timerSkipBtn" type="button" class="t-ctrl-btn primary">Пропустить</button>
+          <button id="timerSkipBtn" type="button" class="t-ctrl-btn primary">Пропуск</button>
         </div>
       </div>
     </div>
@@ -2571,6 +2641,8 @@
         cooldownStartBtn: document.getElementById('cooldownStartBtn'),
         finishWorkoutBtn: document.getElementById('finishWorkoutBtn'),
         timerDock: document.getElementById('timerDock'),
+        dockTopProgress: document.getElementById('dockTopProgress'),
+        dockTopProgressFill: document.getElementById('dockTopProgressFill'),
         dockIdle: document.getElementById('dockIdle'),
         dockIdleHint: document.getElementById('dockIdleHint'),
         dockCooldownQuick: document.getElementById('dockCooldownQuick'),
@@ -2578,6 +2650,7 @@
         timerRingFg: document.getElementById('timerRingFg'),
         timerRingPct: document.getElementById('timerRingPct'),
         timerDigits: document.getElementById('timerDigits'),
+        timerPhasePill: document.getElementById('timerPhasePill'),
         timerContext: document.getElementById('timerContext'),
         timerMinusBtn: document.getElementById('timerMinusBtn'),
         timerPlusBtn: document.getElementById('timerPlusBtn'),
@@ -2647,7 +2720,7 @@
       /* ============================================================
          7. SMART REST / WARMUP / COOLDOWN TIMER ENGINE
          ============================================================ */
-      const RING_CIRCUMFERENCE = 2 * Math.PI * 23; // ~144.51
+      const RING_CIRCUMFERENCE = 2 * Math.PI * 28; // ~175.93
 
       const timer = {
         active: false,
@@ -2675,9 +2748,13 @@
 
         dom.dockIdle.hidden = true;
         dom.dockActive.hidden = false;
+        dom.dockTopProgress.hidden = false;
         dom.timerDock.classList.add('is-running');
         dom.timerDock.classList.remove('is-finished', 'is-warning');
+        document.body.classList.add('timer-active');
         dom.timerPauseBtn.textContent = 'Пауза';
+        const phaseTitle = timer.kind === 'warmup' ? 'Разминка' : (timer.kind === 'cooldown' ? 'Заминка' : 'Отдых');
+        dom.timerPhasePill.textContent = phaseTitle + ' · ' + formatShortTimer(timer.totalSec);
         dom.timerContext.textContent = timer.label;
 
         playTone(520, 0.08, 0.08, 'sine');
@@ -2712,9 +2789,11 @@
       function updateTimerUI() {
         const clamped = Math.max(0, timer.remainingSec);
         const ratio = timer.totalSec > 0 ? Math.min(1, clamped / timer.totalSec) : 0;
+        const pct = Math.round(ratio * 100);
         dom.timerDigits.textContent = formatShortTimer(clamped);
-        dom.timerRingPct.textContent = Math.round(ratio * 100) + '%';
+        dom.timerRingPct.textContent = pct + '%';
         dom.timerRingFg.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - ratio));
+        dom.dockTopProgressFill.style.width = (ratio * 100).toFixed(1) + '%';
         if (clamped <= 5 && clamped > 0) {
           dom.timerDock.classList.add('is-warning');
         } else {
@@ -2728,6 +2807,8 @@
         timer.remainingSec = nextRem;
         if (nextRem > timer.totalSec) {
           timer.totalSec = Math.ceil(nextRem);
+          const phaseTitle = timer.kind === 'warmup' ? 'Разминка' : (timer.kind === 'cooldown' ? 'Заминка' : 'Отдых');
+          dom.timerPhasePill.textContent = phaseTitle + ' · ' + formatShortTimer(timer.totalSec);
         }
         if (!timer.paused) {
           timer.endTimeMs = Date.now() + timer.remainingSec * 1000;
@@ -2745,7 +2826,7 @@
             timer.intervalId = null;
           }
           if (!isAnyTimerRunning()) releaseWakeLock();
-          dom.timerPauseBtn.textContent = 'Продолжить';
+          dom.timerPauseBtn.textContent = 'Дальше';
         } else {
           timer.endTimeMs = Date.now() + timer.remainingSec * 1000;
           dom.timerPauseBtn.textContent = 'Пауза';
@@ -2764,8 +2845,10 @@
         timer.paused = false;
         if (!isAnyTimerRunning()) releaseWakeLock();
         dom.dockActive.hidden = true;
+        dom.dockTopProgress.hidden = true;
         dom.dockIdle.hidden = false;
         dom.timerDock.classList.remove('is-running', 'is-warning');
+        document.body.classList.remove('timer-active');
         if (completedNaturally) {
           dom.timerDock.classList.add('is-finished');
           if (finishedKind === 'warmup') {
