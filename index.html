@@ -1699,7 +1699,7 @@
         <span class="warmup-item">Вращения плеч</span>
         <span class="warmup-item">Таз и повороты корпуса</span>
         <span class="warmup-item">6-8 приседаний без веса</span>
-        <span class="warmup-item">Отжимания от стены/стола</span>
+        <span class="warmup-item">Отжимания от стены</span>
       </div>
     </section>
 
@@ -1776,7 +1776,7 @@
       <ol class="rule-list">
         <li><strong>1. Повторения:</strong> оба подхода (2 из 2) на верхнюю границу с чистой техникой -> усложняй дальше.</li>
         <li><strong>2. Темп и паузы:</strong> опускание 3-4 сек + полная пауза 2 сек в самой тяжёлой точке.</li>
-        <li><strong>3. Отжимания:</strong> оба подхода чисто -> +1 к цели на следующей тренировке (добор во 2-м подходе от дивана).</li>
+        <li><strong>3. Отжимания:</strong> оба подхода чисто -> +1 к цели на следующей тренировке (добор во 2-м подходе отжиманиями с колен).</li>
         <li><strong>4. Возврат к 3 подходам:</strong> когда 2 подхода даются легко, добавляй 3-й поэтапно: связка 1 -> связка 2 -> связка 3 (~30-35 мин).</li>
         <li><strong>5. Апгрейд (6-10 нед.):</strong> разборные гантели 15-20 кг или дверной турник с резинками.</li>
       </ol>
@@ -1992,41 +1992,42 @@
          2. CUSTOM VECTOR EXERCISE DIAGRAMS (ALL 11 EXERCISES)
          ============================================================ */
       const DIAGRAMS = {
-        'bulgarian-split-squat': function () {
+        'split-squat': function () {
           return (
-            '<svg viewBox="0 0 220 150" role="img" aria-label="Болгарские выпады с гантелями">' +
+            '<svg viewBox="0 0 220 150" role="img" aria-label="Сплит-приседания с гантелями на полу">' +
               '<line class="svg-floor" x1="14" y1="132" x2="206" y2="132"/>' +
-              /* Sofa / Chair prop */
-              '<rect class="svg-prop" x="18" y="84" width="52" height="48" rx="5"/>' +
-              '<line stroke="#4B5666" stroke-width="2" x1="18" y1="92" x2="70" y2="92"/>' +
+              /* Stationary foot anchor markers on floor (no chair, no stepping) */
+              '<circle cx="68" cy="132" r="2.5" fill="#C8FF2E" opacity="0.65"/>' +
+              '<circle cx="144" cy="132" r="2.5" fill="#C8FF2E" opacity="0.65"/>' +
               /* Ghost top stance */
               '<g class="svg-ghost">' +
-                '<circle cx="134" cy="24" r="8"/>' +
-                '<line x1="134" y1="32" x2="128" y2="68"/>' +
-                '<line x1="128" y1="68" x2="152" y2="130"/>' +
-                '<line x1="128" y1="68" x2="66" y2="84"/>' +
+                '<circle cx="112" cy="24" r="8"/>' +
+                '<line x1="112" y1="32" x2="110" y2="70"/>' +
+                '<line x1="110" y1="70" x2="144" y2="130"/>' +
+                '<line x1="110" y1="70" x2="68" y2="130"/>' +
               '</g>' +
-              /* Animated Pose A (top) & Pose B (bottom split squat) */
+              /* Pose A: tall stationary split stance (both feet planted on floor, rear heel up) */
               '<g class="anim-pose-a">' +
-                '<path class="svg-limb-back" d="M126 68 L98 92 L66 84"/>' +
-                '<path class="svg-limb" d="M128 68 L146 98 L152 130"/>' +
-                '<line class="svg-torso" x1="134" y1="34" x2="127" y2="68"/>' +
-                '<circle class="svg-head" cx="136" cy="22" r="8"/>' +
-                '<line class="svg-limb" x1="132" y1="40" x2="132" y2="78"/>' +
-                '<rect class="svg-db-plate" x="124" y="76" width="16" height="6" rx="2"/>' +
+                '<path class="svg-limb-back" d="M108 70 L90 100 L68 130"/>' +
+                '<path class="svg-limb" d="M110 70 L132 100 L144 130"/>' +
+                '<line class="svg-torso" x1="112" y1="34" x2="109" y2="70"/>' +
+                '<circle class="svg-head" cx="113" cy="22" r="8"/>' +
+                '<line class="svg-limb" x1="111" y1="40" x2="111" y2="80"/>' +
+                '<rect class="svg-db-plate" x="103" y="78" width="16" height="6" rx="2"/>' +
               '</g>' +
+              /* Pose B: straight vertical drop, rear knee hovers above floor, both feet fixed */
               '<g class="anim-pose-b">' +
-                '<ellipse class="svg-muscle anim-muscle" cx="138" cy="96" rx="14" ry="8" transform="rotate(14 138 96)"/>' +
-                '<path class="svg-limb-back" d="M120 92 L98 122 L66 84"/>' +
-                '<path class="svg-limb" d="M122 92 L152 94 L152 130"/>' +
-                '<line class="svg-torso" x1="130" y1="58" x2="121" y2="92"/>' +
-                '<circle class="svg-head" cx="132" cy="46" r="8"/>' +
-                '<line class="svg-limb" x1="128" y1="64" x2="128" y2="104"/>' +
-                '<rect class="svg-db-plate" x="120" y="102" width="16" height="6" rx="2"/>' +
+                '<ellipse class="svg-muscle anim-muscle" cx="128" cy="96" rx="15" ry="7.5" transform="rotate(6 128 96)"/>' +
+                '<path class="svg-limb-back" d="M108 96 L96 126 L68 130"/>' +
+                '<path class="svg-limb" d="M110 96 L144 96 L144 130"/>' +
+                '<line class="svg-torso" x1="112" y1="60" x2="109" y2="96"/>' +
+                '<circle class="svg-head" cx="113" cy="48" r="8"/>' +
+                '<line class="svg-limb" x1="111" y1="66" x2="111" y2="106"/>' +
+                '<rect class="svg-db-plate" x="103" y="104" width="16" height="6" rx="2"/>' +
               '</g>' +
-              /* Motion arrow */
-              '<path class="svg-arrow" d="M184 54 L184 92 M179 86 L184 92 L189 86"/>' +
-              '<text x="184" y="46" fill="#9BA5B2" font-size="10" font-weight="700" text-anchor="middle">3с</text>' +
+              /* Vertical drop arrow */
+              '<path class="svg-arrow" d="M178 52 L178 96 M173 90 L178 96 L183 90"/>' +
+              '<text x="178" y="44" fill="#9BA5B2" font-size="10" font-weight="700" text-anchor="middle">3с</text>' +
             '</svg>'
           );
         },
@@ -2288,31 +2289,32 @@
           );
         },
 
-        'seated-knee-tuck': function () {
+        'woodchopper': function () {
           return (
-            '<svg viewBox="0 0 220 150" role="img" aria-label="Складка сидя на краю стула или дивана">' +
+            '<svg viewBox="0 0 220 150" role="img" aria-label="Дровосек стоя с гантелью">' +
               '<line class="svg-floor" x1="14" y1="132" x2="206" y2="132"/>' +
-              /* Firm chair / sofa edge block */
-              '<rect class="svg-prop" x="26" y="84" width="70" height="48" rx="5"/>' +
-              '<line stroke="#4B5666" stroke-width="2" x1="26" y1="92" x2="96" y2="92"/>' +
-              /* Pose A: reclined seated, hands gripping edge behind hips, legs extended off floor */
+              /* Wide athletic standing stance (zero chair/sofa, 100% standing) */
+              '<path class="svg-limb" d="M100 86 L88 108 L82 130"/>' +
+              '<path class="svg-limb" d="M120 86 L132 108 L138 130"/>' +
+              '<path fill="#262E38" stroke="#F3F5F7" stroke-width="2.4" d="M97 48 L123 48 L120 86 L100 86 Z"/>' +
+              '<circle class="svg-head" cx="110" cy="33" r="8.5"/>' +
+              /* Obliques & core active highlight */
+              '<ellipse class="svg-muscle anim-muscle" cx="110" cy="70" rx="12" ry="14" transform="rotate(-24 110 70)"/>' +
+              /* Pose A: both nearly-straight arms holding 1x4kg DB near right hip */
               '<g class="anim-pose-a">' +
-                '<line class="svg-torso" x1="88" y1="80" x2="62" y2="50"/>' +
-                '<circle class="svg-head" cx="54" cy="40" r="8"/>' +
-                '<line class="svg-limb-back" x1="66" y1="54" x2="58" y2="83"/>' +
-                '<path class="svg-limb" d="M88 80 L134 90 L176 98"/>' +
+                '<path class="svg-limb-back" d="M100 54 L126 76 L146 92"/>' +
+                '<path class="svg-limb" d="M120 54 L136 74 L148 92"/>' +
+                '<rect class="svg-db-plate" x="142" y="88" width="16" height="7" rx="2.5" transform="rotate(-38 150 91)"/>' +
               '</g>' +
-              /* Pose B: knees tucked to chest, slight crunch */
+              /* Pose B: diagonal swing up across body to left chest/shoulder height */
               '<g class="anim-pose-b">' +
-                '<ellipse class="svg-muscle anim-muscle" cx="84" cy="68" rx="10" ry="13" transform="rotate(18 84 68)"/>' +
-                '<line class="svg-torso" x1="88" y1="80" x2="74" y2="46"/>' +
-                '<circle class="svg-head" cx="69" cy="34" r="8"/>' +
-                '<line class="svg-limb-back" x1="74" y1="54" x2="62" y2="83"/>' +
-                '<path class="svg-limb" d="M88 80 L118 58 L128 88"/>' +
+                '<path class="svg-limb-back" d="M120 54 L94 48 L70 40"/>' +
+                '<path class="svg-limb" d="M100 54 L84 46 L68 40"/>' +
+                '<rect class="svg-db-plate" x="58" y="35" width="16" height="7" rx="2.5" transform="rotate(-38 66 38)"/>' +
               '</g>' +
-              /* Curved tuck arrow */
-              '<path class="svg-arrow" d="M162 82 Q144 58 124 54 M130 50 L124 54 L129 59"/>' +
-              '<text x="176" y="72" fill="#9BA5B2" font-size="10" font-weight="700" text-anchor="middle">2с</text>' +
+              /* Diagonal chop arc arrow */
+              '<path class="svg-arrow" d="M158 82 Q132 42 84 32 M90 28 L84 32 L89 37"/>' +
+              '<text x="166" y="60" fill="#9BA5B2" font-size="10" font-weight="700" text-anchor="middle">1×4</text>' +
             '</svg>'
           );
         }
@@ -2337,17 +2339,17 @@
               exercises: [
                 {
                   id: 'a-bss',
-                  name: 'Болгарские выпады с гантелями',
-                  reps: '8-12 / нога',
-                  meta: 'Стул/диван · 2×4 кг',
+                  name: 'Сплит-приседания с гантелями',
+                  reps: '10-12 / нога',
+                  meta: 'Стоя · 2×4 кг',
                   tempo: '3-1-1',
-                  diagram: 'bulgarian-split-squat',
+                  diagram: 'split-squat',
                   cues: [
-                    'Опускание плавно за 3 сек',
-                    'Опора на всю переднюю стопу',
-                    'Корпус чуть наклонён, спина ровная'
+                    'Обе стопы на полу в разножке',
+                    'Опускайся вертикально вниз за 3 сек',
+                    'Пауза 1 сек внизу, колено почти у пола'
                   ],
-                  tip: 'Подъём задней стопы на край дивана или стула. Оставляй ~1 чистый повтор в запасе.'
+                  tip: 'Без шагов туда-обратно: сделай все повторы на одну ногу, потом смени стойку. Для усложнения держи паузу 2 сек внизу.'
                 },
                 {
                   id: 'a-pushup',
@@ -2361,7 +2363,7 @@
                     'Корпус вытянут в прямую линию',
                     'Грудь почти касается пола'
                   ],
-                  tip: 'Дроп-сет во 2-м подходе: не хватает до цели -> сразу переставь руки на край дивана и доделай ещё 4-6 чистых повторов.'
+                  tip: 'Дроп-сет во 2-м подходе: не хватает до цели -> сразу опусти колени на пол и доделай ещё 4-6 чистых повторов с колен.'
                 }
               ]
             },
@@ -2468,10 +2470,10 @@
                   diagram: 'floor-pushup',
                   cues: [
                     'Локти ~45°, грудь почти до пола',
-                    'Делай рядом с диваном',
+                    'Корпус вытянут в прямую линию',
                     'Переворот на спину без вставания'
                   ],
-                  tip: 'Дроп-сет во 2-м подходе: не хватает до цели -> руки на край дивана рядом и ещё 4-6 повторов. Затем переворот на спину.'
+                  tip: 'Дроп-сет во 2-м подходе: не хватает до цели -> сразу опусти колени на пол и доделай ещё 4-6 чистых повторов с колен. Затем переворот на спину.'
                 },
                 {
                   id: 'b-bridge',
@@ -2552,17 +2554,17 @@
                 },
                 {
                   id: 'b-tuck',
-                  name: 'Складка сидя на краю стула или дивана',
-                  reps: '10-15 повт.',
-                  meta: 'Стул/диван · Свой вес',
-                  tempo: '3-2-1',
-                  diagram: 'seated-knee-tuck',
+                  name: '«Дровосек» стоя с гантелью',
+                  reps: '10-12 / сторону',
+                  meta: 'Стоя · 1×4 кг',
+                  tempo: '3-1-1',
+                  diagram: 'woodchopper',
                   cues: [
-                    'Таз слегка подкручен, без прогиба',
-                    'Колени к груди · пауза 1-2 сек',
-                    'Вытягивай ноги обратно за 3 сек'
+                    'Стопы шире плеч, руки почти прямые',
+                    'Диагональ от бедра до уровня груди',
+                    'Пауза 1 сек наверху, возврат за 3 сек'
                   ],
-                  tip: 'Опора жёсткая, ладони позади бёдер. Проще (под рост 184 см): не выпрямлять колени до конца или слегка касаться пятками. Сложнее: зажать 4 кг между стопами.'
+                  tip: 'Выполни все повторы на одну сторону, затем на другую. Усложнение: держи обе гантели (8 кг) вместе.'
                 }
               ]
             }
