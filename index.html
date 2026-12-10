@@ -1,0 +1,3241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0D0F11">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Силовая">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <title>Силовая 2×4 кг · Тренировка</title>
+  <style>
+    :root {
+      --bg: #0D0F11;
+      --surface: #15181C;
+      --surface-elevated: #1C2127;
+      --surface-canvas: #101317;
+      --border: #262C34;
+      --border-strong: #343C47;
+      --text: #F3F5F7;
+      --text-muted: #9BA5B2;
+      --accent: #C8FF2E;
+      --accent-dim: rgba(200, 255, 46, 0.14);
+      --accent-ink: #0B0E09;
+      --amber: #FFB020;
+      --amber-dim: rgba(255, 176, 32, 0.14);
+      --danger: #FF5C5C;
+
+      /* Strict 3-size body scale */
+      --text-heading: 1.125rem;
+      --text-body: 0.9375rem;
+      --text-sm: 0.8125rem;
+
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-sans: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+      scroll-behavior: smooth;
+      overscroll-behavior-y: none;
+    }
+
+    body {
+      min-height: 100dvh;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      overflow-x: hidden;
+      overscroll-behavior-y: none;
+      padding-bottom: calc(136px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: var(--text-body);
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    button:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Sticky Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding-top: env(safe-area-inset-top, 0px);
+      background-color: rgba(13, 15, 17, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px max(16px, env(safe-area-inset-right, 0px)) 12px max(16px, env(safe-area-inset-left, 0px));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+      line-height: 1.1;
+    }
+
+    .session-clock {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .session-clock.active {
+      color: var(--accent);
+      border-color: rgba(200, 255, 46, 0.35);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      min-height: 40px;
+      min-width: 40px;
+      padding: 0 12px;
+      border-radius: 10px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease), transform 140ms var(--ease);
+    }
+
+    .icon-btn:hover {
+      background-color: var(--surface-elevated);
+      border-color: var(--border-strong);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.97);
+    }
+
+    .icon-btn.is-active {
+      background-color: var(--accent-dim);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .icon-btn.is-muted {
+      color: var(--text-muted);
+    }
+
+    .btn-label-desktop {
+      display: inline;
+    }
+
+    /* Main Layout */
+    .app-shell {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 16px max(16px, env(safe-area-inset-right, 0px)) 24px max(16px, env(safe-area-inset-left, 0px));
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Control Row: Complex Switcher + Pushup Target + Reset */
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 4px;
+      gap: 4px;
+      flex: 1 1 280px;
+      max-width: 380px;
+    }
+
+    .seg-btn {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 180ms var(--ease), color 180ms var(--ease), transform 140ms var(--ease);
+    }
+
+    .seg-btn[aria-selected="true"] {
+      background-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .seg-btn:not([aria-selected="true"]):hover {
+      color: var(--text);
+      background-color: var(--surface-elevated);
+    }
+
+    .next-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--amber);
+      flex-shrink: 0;
+    }
+
+    .seg-btn[aria-selected="true"] .next-dot {
+      background-color: var(--accent-ink);
+    }
+
+    .control-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pushup-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 4px 6px 4px 12px;
+      min-height: 52px;
+    }
+
+    .stepper-label {
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .stepper-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .step-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: var(--text-heading);
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease), transform 120ms var(--ease);
+    }
+
+    .step-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .step-btn:active {
+      transform: scale(0.94);
+    }
+
+    .stepper-val {
+      min-width: 28px;
+      text-align: center;
+      font-size: var(--text-heading);
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .reset-btn {
+      min-height: 52px;
+      padding: 0 14px;
+      border-radius: var(--radius-md);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 160ms var(--ease), border-color 160ms var(--ease), background-color 160ms var(--ease);
+    }
+
+    .reset-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+      background-color: var(--surface-elevated);
+    }
+
+    /* Progress Strip */
+    .session-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 16px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .meta-summary {
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+    }
+
+    .meta-summary strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1 1 180px;
+      max-width: 300px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      border-radius: 999px;
+      background-color: var(--surface-elevated);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--accent);
+      border-radius: 999px;
+      transition: width 240ms var(--ease);
+    }
+
+    .progress-count {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    /* Warmup / Cooldown Utility Bars */
+    .phase-bar {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .phase-bar.is-done {
+      border-color: rgba(200, 255, 46, 0.32);
+    }
+
+    .phase-bar.is-highlighted {
+      border-color: var(--amber);
+      background-color: rgba(255, 176, 32, 0.06);
+    }
+
+    .phase-header {
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .phase-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .phase-title {
+      font-size: var(--text-heading);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .phase-sub {
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+    }
+
+    .phase-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .primary-pill-btn {
+      min-height: 42px;
+      padding: 0 16px;
+      border-radius: 10px;
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      font-size: var(--text-body);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: opacity 150ms var(--ease), transform 140ms var(--ease);
+    }
+
+    .primary-pill-btn:hover {
+      opacity: 0.92;
+    }
+
+    .primary-pill-btn:active {
+      transform: scale(0.97);
+    }
+
+    .secondary-pill-btn {
+      min-height: 42px;
+      padding: 0 14px;
+      border-radius: 10px;
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
+    }
+
+    .secondary-pill-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .warmup-list {
+      padding: 0 16px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+    }
+
+    .warmup-list[hidden] {
+      display: none;
+    }
+
+    .warmup-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .warmup-item::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Tempo Pacer Inline Bar */
+    .tempo-bar {
+      background-color: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tempo-bar[hidden] {
+      display: none;
+    }
+
+    .tempo-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tempo-readout {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .tempo-phase-label {
+      font-size: var(--text-heading);
+      font-weight: 800;
+      color: var(--accent);
+      min-width: 96px;
+    }
+
+    .tempo-count-big {
+      font-size: 1.75rem;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--text);
+    }
+
+    .tempo-reps {
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .tempo-presets {
+      display: inline-flex;
+      background-color: var(--surface-canvas);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .tempo-preset-btn {
+      min-height: 34px;
+      padding: 0 10px;
+      border-radius: 7px;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: background-color 150ms var(--ease), color 150ms var(--ease);
+    }
+
+    .tempo-preset-btn.active {
+      background-color: var(--surface-elevated);
+      color: var(--accent);
+    }
+
+    .tempo-track {
+      height: 8px;
+      border-radius: 999px;
+      background-color: var(--surface-canvas);
+      overflow: hidden;
+    }
+
+    .tempo-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--accent);
+      transition: width 120ms linear, background-color 150ms var(--ease);
+    }
+
+    .tempo-fill.phase-pause {
+      background-color: var(--amber);
+    }
+
+    .tempo-fill.phase-up {
+      background-color: #5EEAD4;
+    }
+
+    /* Superset Sections */
+    .superset-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .superset-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 6px;
+    }
+
+    .superset-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .superset-title {
+      font-size: var(--text-heading);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .floor-flow-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background-color: var(--amber-dim);
+      border: 1px solid rgba(255, 176, 32, 0.45);
+      color: var(--amber);
+      font-size: var(--text-sm);
+      font-weight: 700;
+    }
+
+    .superset-cadence {
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .exercise-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 820px) {
+      .exercise-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* Exercise Card */
+    .ex-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 180ms var(--ease);
+    }
+
+    .ex-card.all-done {
+      border-color: rgba(200, 255, 46, 0.42);
+    }
+
+    .ex-visual {
+      position: relative;
+      background-color: var(--surface-canvas);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 158px;
+    }
+
+    .ex-visual svg {
+      width: 100%;
+      max-width: 240px;
+      height: 146px;
+      display: block;
+    }
+
+    .ex-visual.is-paused svg *,
+    .ex-visual.is-paused svg {
+      animation-play-state: paused !important;
+    }
+
+    .visual-tools {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      display: flex;
+      gap: 4px;
+    }
+
+    .visual-tool-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background-color: rgba(21, 24, 28, 0.85);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      transition: color 150ms var(--ease), border-color 150ms var(--ease);
+    }
+
+    .visual-tool-btn:hover {
+      color: var(--accent);
+      border-color: var(--border-strong);
+    }
+
+    .ex-order-tag {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .ex-body {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .ex-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ex-name {
+      font-size: var(--text-heading);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .ex-reps {
+      font-size: var(--text-heading);
+      font-weight: 800;
+      color: var(--accent);
+      white-space: nowrap;
+      line-height: 1.25;
+    }
+
+    .ex-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+    }
+
+    .ex-meta-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-link-btn {
+      padding: 4px 9px;
+      border-radius: 7px;
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      transition: color 150ms var(--ease), border-color 150ms var(--ease);
+    }
+
+    .mini-link-btn:hover,
+    .mini-link-btn.active {
+      color: var(--accent);
+      border-color: rgba(200, 255, 46, 0.45);
+    }
+
+    .cue-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .cue-list li {
+      font-size: var(--text-body);
+      color: var(--text);
+      padding-left: 14px;
+      position: relative;
+      line-height: 1.35;
+    }
+
+    .cue-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: var(--accent);
+    }
+
+    .ex-tip-box {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-elevated);
+      border-left: 3px solid var(--amber);
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .ex-tip-box[hidden] {
+      display: none;
+    }
+
+    /* Set Checkboxes */
+    .sets-row {
+      margin-top: auto;
+      padding-top: 4px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .set-btn {
+      min-height: 48px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-size: var(--text-body);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease), transform 120ms var(--ease);
+    }
+
+    .set-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .set-btn:active {
+      transform: scale(0.97);
+    }
+
+    .set-btn.checked {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .check-circle {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid var(--text-muted);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: border-color 150ms var(--ease), background-color 150ms var(--ease);
+    }
+
+    .set-btn.checked .check-circle {
+      border-color: var(--accent-ink);
+      background-color: var(--accent-ink);
+      color: var(--accent);
+    }
+
+    /* Sticky Bottom Rest Timer Dock */
+    .timer-dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background-color: rgba(21, 24, 28, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border-strong);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .timer-dock.is-running {
+      border-top-color: var(--accent);
+    }
+
+    .timer-dock.is-finished {
+      border-top-color: var(--amber);
+    }
+
+    .timer-dock-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .dock-idle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .dock-idle-label {
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .quick-timers {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .qt-btn {
+      min-height: 42px;
+      padding: 0 13px;
+      border-radius: 10px;
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-size: var(--text-body);
+      font-weight: 700;
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease), transform 120ms var(--ease);
+    }
+
+    .qt-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .qt-btn:active {
+      transform: scale(0.96);
+    }
+
+    .qt-btn.highlight {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .dock-active {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .dock-active[hidden],
+    .dock-idle[hidden] {
+      display: none;
+    }
+
+    .timer-ring-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 54px;
+      height: 54px;
+      flex-shrink: 0;
+    }
+
+    .ring-wrap svg {
+      width: 54px;
+      height: 54px;
+      transform: rotate(-90deg);
+    }
+
+    .ring-bg {
+      fill: none;
+      stroke: var(--border-strong);
+      stroke-width: 4.5;
+    }
+
+    .ring-fg {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 4.5;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 220ms linear, stroke 180ms var(--ease);
+    }
+
+    .timer-dock.is-warning .ring-fg {
+      stroke: var(--amber);
+    }
+
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-size: var(--text-sm);
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .timer-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .timer-digits {
+      font-size: 1.625rem;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .timer-dock.is-warning .timer-digits {
+      color: var(--amber);
+    }
+
+    .timer-context {
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 300px;
+    }
+
+    .timer-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .t-ctrl-btn {
+      min-height: 42px;
+      padding: 0 12px;
+      border-radius: 10px;
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      transition: border-color 150ms var(--ease), color 150ms var(--ease), background-color 150ms var(--ease);
+    }
+
+    .t-ctrl-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .t-ctrl-btn.primary {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background-color: rgba(5, 7, 9, 0.78);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      background-color: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-title {
+      font-size: var(--text-heading);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+    }
+
+    .close-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .rule-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rule-list li {
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background-color: var(--surface-elevated);
+      font-size: var(--text-body);
+      line-height: 1.4;
+    }
+
+    .rule-list strong {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .nutrition-strip {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background-color: var(--surface-canvas);
+      border: 1px solid var(--border);
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nutrition-strip strong {
+      color: var(--text);
+    }
+
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat-box {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background-color: var(--surface-elevated);
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 1.375rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+
+    .stat-lbl {
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .bump-box {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background-color: var(--accent-dim);
+      border: 1px solid rgba(200, 255, 46, 0.38);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .bump-box span {
+      font-size: var(--text-body);
+      font-weight: 600;
+    }
+
+    .lightbox-svg-wrap {
+      background-color: var(--surface-canvas);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: grid;
+      place-items: center;
+    }
+
+    .lightbox-svg-wrap svg {
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+    }
+
+    /* ============================================================
+       CUSTOM VECTOR EXERCISE ANIMATIONS (3s down · 1.5s hold · 1s up)
+       ============================================================ */
+    .svg-floor { stroke: #2D3540; stroke-width: 2; stroke-linecap: round; }
+    .svg-prop { fill: #1D232B; stroke: #3A4452; stroke-width: 1.8; }
+    .svg-ghost { stroke: #4B5666; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; fill: none; opacity: 0.24; stroke-dasharray: 4 3; }
+    .svg-limb-back { stroke: #6E7B8C; stroke-width: 5.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .svg-limb { stroke: #E6ECF2; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .svg-torso { stroke: #F3F5F7; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .svg-head { fill: #E6ECF2; }
+    .svg-db-bar { stroke: #9BA5B2; stroke-width: 3; stroke-linecap: round; }
+    .svg-db-plate { fill: #C8FF2E; stroke: #0D0F11; stroke-width: 1; }
+    .svg-muscle { fill: #C8FF2E; opacity: 0.32; }
+    .svg-muscle-strong { stroke: #C8FF2E; stroke-width: 7.5; stroke-linecap: round; fill: none; opacity: 0.42; }
+    .svg-arrow { stroke: #C8FF2E; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; opacity: 0.9; }
+
+    /* Shared 2-pose crossfade + smooth motion timing (5.5s cycle: 3s work, 1.5s hold, 1s return) */
+    @keyframes poseA {
+      0%, 10% { opacity: 1; }
+      48%, 74% { opacity: 0.16; }
+      92%, 100% { opacity: 1; }
+    }
+    @keyframes poseB {
+      0%, 10% { opacity: 0.14; }
+      48%, 74% { opacity: 1; }
+      92%, 100% { opacity: 0.14; }
+    }
+    @keyframes bssDrop {
+      0%, 10% { transform: translate(0px, 0px); }
+      52%, 74% { transform: translate(-5px, 24px); }
+      94%, 100% { transform: translate(0px, 0px); }
+    }
+    @keyframes pushupDip {
+      0%, 10% { transform: rotate(0deg); }
+      52%, 74% { transform: rotate(12deg); }
+      94%, 100% { transform: rotate(0deg); }
+    }
+    @keyframes rdlHinge {
+      0%, 10% { transform: rotate(0deg); }
+      52%, 74% { transform: rotate(52deg); }
+      94%, 100% { transform: rotate(0deg); }
+    }
+    @keyframes rdlArmHang {
+      0%, 10% { transform: rotate(0deg); }
+      52%, 74% { transform: rotate(-52deg); }
+      94%, 100% { transform: rotate(0deg); }
+    }
+    @keyframes rowPull {
+      0%, 10% { transform: translate(0px, 0px); }
+      38%, 72% { transform: translate(-18px, -22px); }
+      94%, 100% { transform: translate(0px, 0px); }
+    }
+    @keyframes latLeft {
+      0%, 10% { transform: rotate(0deg); }
+      42%, 70% { transform: rotate(74deg); }
+      94%, 100% { transform: rotate(0deg); }
+    }
+    @keyframes latRight {
+      0%, 10% { transform: rotate(0deg); }
+      42%, 70% { transform: rotate(-74deg); }
+      94%, 100% { transform: rotate(0deg); }
+    }
+    @keyframes bicepCurl {
+      0%, 10% { transform: rotate(0deg); }
+      36%, 62% { transform: rotate(-118deg); }
+      94%, 100% { transform: rotate(0deg); }
+    }
+    @keyframes bridgeLift {
+      0%, 10% { transform: rotate(0deg); }
+      38%, 72% { transform: rotate(-20deg); }
+      94%, 100% { transform: rotate(0deg); }
+    }
+    @keyframes lungeDrop {
+      0%, 10% { transform: translate(0px, 0px); }
+      52%, 74% { transform: translate(-2px, 24px); }
+      94%, 100% { transform: translate(0px, 0px); }
+    }
+    @keyframes ohpPress {
+      0%, 10% { transform: translateY(0px); }
+      36%, 64% { transform: translateY(-30px); }
+      94%, 100% { transform: translateY(0px); }
+    }
+    @keyframes musclePulse {
+      0%, 14%, 92%, 100% { opacity: 0.2; }
+      45%, 72% { opacity: 0.62; }
+    }
+
+    .anim-pose-a { animation: poseA 5.2s ease-in-out infinite; }
+    .anim-pose-b { animation: poseB 5.2s ease-in-out infinite; }
+    .anim-bss { animation: bssDrop 5.2s ease-in-out infinite; }
+    .anim-pushup,
+    .anim-rdl-torso,
+    .anim-rdl-arm,
+    .anim-lat-l,
+    .anim-lat-r,
+    .anim-curl,
+    .anim-bridge {
+      transform-box: view-box;
+    }
+    .anim-pushup { transform-origin: 40px 128px; animation: pushupDip 5.2s ease-in-out infinite; }
+    .anim-rdl-torso { transform-origin: 108px 78px; animation: rdlHinge 5.2s ease-in-out infinite; }
+    .anim-rdl-arm { transform-origin: 112px 44px; animation: rdlArmHang 5.2s ease-in-out infinite; }
+    .anim-row-pull { animation: rowPull 5.2s ease-in-out infinite; }
+    .anim-lat-l { transform-origin: 96px 48px; animation: latLeft 5.2s ease-in-out infinite; }
+    .anim-lat-r { transform-origin: 124px 48px; animation: latRight 5.2s ease-in-out infinite; }
+    .anim-curl { transform-origin: 112px 78px; animation: bicepCurl 5.2s ease-in-out infinite; }
+    .anim-bridge { transform-origin: 64px 124px; animation: bridgeLift 5.2s ease-in-out infinite; }
+    .anim-lunge { animation: lungeDrop 5.2s ease-in-out infinite; }
+    .anim-ohp { animation: ohpPress 5.2s ease-in-out infinite; }
+    .anim-muscle { animation: musclePulse 5.2s ease-in-out infinite; }
+
+    @media (max-width: 560px) {
+      .btn-label-desktop { display: none; }
+      .brand-title { font-size: 1.125rem; }
+      .timer-context { max-width: 170px; }
+      .summary-stats { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .anim-pose-a { opacity: 0.25 !important; }
+      .anim-pose-b { opacity: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Compact Sticky Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/>
+          </svg>
+        </div>
+        <h1 class="brand-title">Силовая 2×4 кг</h1>
+        <span id="sessionClock" class="session-clock tabular" title="Время тренировки">00:00</span>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="tempoToggleBtn" type="button" class="icon-btn" aria-expanded="false" aria-controls="tempoBar" title="Темп-метроном 3-1-1">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 3 4 21 20 21 12 3"/>
+            <line x1="12" y1="15" x2="17" y2="8"/>
+          </svg>
+          <span class="btn-label-desktop">Темп</span>
+        </button>
+
+        <button id="progressionBtn" type="button" class="icon-btn" title="Прогрессия и ориентиры">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+            <polyline points="16 7 22 7 22 13"/>
+          </svg>
+          <span class="btn-label-desktop">Прогрессия</span>
+        </button>
+
+        <button id="soundToggleBtn" type="button" class="icon-btn" aria-pressed="true" title="Звук таймера">
+          <svg id="soundIconOn" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+          <svg id="soundIconOff" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <line x1="23" y1="9" x2="17" y2="15"/>
+            <line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <!-- Top Controls: Complex Switcher + Push-up Target + Reset -->
+    <section class="control-row" aria-label="Выбор комплекса и цели">
+      <div class="segmented" role="tablist" aria-label="Комплекс">
+        <button id="tabA" type="button" class="seg-btn" role="tab" aria-selected="true" data-complex="A">
+          <span>Комплекс A</span>
+          <span id="nextDotA" class="next-dot" hidden title="Следующий по графику"></span>
+        </button>
+        <button id="tabB" type="button" class="seg-btn" role="tab" aria-selected="false" data-complex="B">
+          <span>Комплекс B</span>
+          <span id="nextDotB" class="next-dot" hidden title="Следующий по графику"></span>
+        </button>
+      </div>
+
+      <div class="control-right">
+        <div class="pushup-stepper" aria-label="Цель отжиманий">
+          <span class="stepper-label">Отжимания</span>
+          <div class="stepper-controls">
+            <button id="pushupDec" type="button" class="step-btn" aria-label="Уменьшить цель отжиманий">-</button>
+            <span id="pushupVal" class="stepper-val tabular">4</span>
+            <button id="pushupInc" type="button" class="step-btn" aria-label="Увеличить цель отжиманий">+</button>
+          </div>
+        </div>
+
+        <button id="resetBtn" type="button" class="reset-btn" title="Сбросить отметки текущей тренировки">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+          <span>Сброс</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Session Meta & Progress Bar -->
+    <section class="session-meta-bar" aria-label="Прогресс тренировки">
+      <div id="metaSummary" class="meta-summary"></div>
+      <div class="progress-wrap">
+        <div class="progress-track" aria-hidden="true">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <span id="progressCount" class="progress-count tabular">0 / 12</span>
+      </div>
+    </section>
+
+    <!-- Optional Live Tempo Pacer -->
+    <section id="tempoBar" class="tempo-bar" hidden aria-label="Темп-метроном">
+      <div class="tempo-top">
+        <div class="tempo-readout">
+          <span id="tempoPhaseLabel" class="tempo-phase-label">Готов</span>
+          <span id="tempoCountBig" class="tempo-count-big tabular">3</span>
+          <span id="tempoReps" class="tempo-reps tabular">Повтор 0</span>
+        </div>
+
+        <div class="phase-controls">
+          <div class="tempo-presets" role="group" aria-label="Режим темпа">
+            <button type="button" class="tempo-preset-btn active" data-tempo="3-1-1">3-1-1</button>
+            <button type="button" class="tempo-preset-btn" data-tempo="3-2-1">3-2-1</button>
+            <button type="button" class="tempo-preset-btn" data-tempo="4-2-1">4-2-1</button>
+          </div>
+          <button id="tempoStartStopBtn" type="button" class="primary-pill-btn">Старт</button>
+        </div>
+      </div>
+      <div class="tempo-track" aria-hidden="true">
+        <div id="tempoFill" class="tempo-fill"></div>
+      </div>
+    </section>
+
+    <!-- Warm-up Bar -->
+    <section id="warmupBar" class="phase-bar" aria-label="Разминка">
+      <div class="phase-header">
+        <div class="phase-info">
+          <h2 class="phase-title">Разминка</h2>
+          <span class="phase-sub tabular">3:00 · суставы и пульс</span>
+        </div>
+        <div class="phase-controls">
+          <button id="warmupToggleBtn" type="button" class="secondary-pill-btn" aria-expanded="true" aria-controls="warmupList">Состав</button>
+          <button id="warmupStartBtn" type="button" class="primary-pill-btn tabular">Старт 3:00</button>
+        </div>
+      </div>
+      <div id="warmupList" class="warmup-list">
+        <span class="warmup-item">Вращения плеч</span>
+        <span class="warmup-item">Таз и повороты корпуса</span>
+        <span class="warmup-item">6-8 приседаний без веса</span>
+        <span class="warmup-item">Отжимания от стены/стола</span>
+      </div>
+    </section>
+
+    <!-- Dynamic Supersets Container -->
+    <div id="workoutContainer"></div>
+
+    <!-- Cool-down & Finish Section -->
+    <section id="cooldownBar" class="phase-bar" aria-label="Заминка и завершение">
+      <div class="phase-header">
+        <div class="phase-info">
+          <h2 class="phase-title">Заминка</h2>
+          <span class="phase-sub tabular">2:00 · спокойная ходьба и расслабление</span>
+        </div>
+        <div class="phase-controls">
+          <button id="cooldownStartBtn" type="button" class="secondary-pill-btn tabular">Старт 2:00</button>
+          <button id="finishWorkoutBtn" type="button" class="primary-pill-btn">Завершить</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sticky Smart Rest Timer Dock -->
+  <aside id="timerDock" class="timer-dock" aria-label="Таймер отдыха">
+    <div class="timer-dock-inner">
+      <div id="dockIdle" class="dock-idle">
+        <span id="dockIdleHint" class="dock-idle-label">Таймер отдыха · старт по чекбоксу или вручную</span>
+        <div class="quick-timers">
+          <button type="button" class="qt-btn tabular" data-quick="30" data-label="Пауза внутри связки">30 с</button>
+          <button type="button" class="qt-btn tabular" data-quick="45" data-label="Отдых в связке 3">45 с</button>
+          <button type="button" class="qt-btn tabular" data-quick="60" data-label="Отдых между подходами">60 с</button>
+          <button id="dockCooldownQuick" type="button" class="qt-btn highlight tabular" data-quick="120" data-label="Заминка · спокойная ходьба" hidden>Заминка 2:00</button>
+        </div>
+      </div>
+
+      <div id="dockActive" class="dock-active" hidden>
+        <div class="timer-ring-group">
+          <div class="ring-wrap" aria-hidden="true">
+            <svg viewBox="0 0 54 54">
+              <circle class="ring-bg" cx="27" cy="27" r="23"/>
+              <circle id="timerRingFg" class="ring-fg" cx="27" cy="27" r="23" stroke-dasharray="144.51" stroke-dashoffset="0"/>
+            </svg>
+            <div id="timerRingPct" class="ring-center tabular">100%</div>
+          </div>
+          <div class="timer-text">
+            <div id="timerDigits" class="timer-digits tabular">0:30</div>
+            <div id="timerContext" class="timer-context">Пауза внутри связки</div>
+          </div>
+        </div>
+
+        <div class="timer-controls">
+          <button id="timerMinusBtn" type="button" class="t-ctrl-btn tabular">-15с</button>
+          <button id="timerPlusBtn" type="button" class="t-ctrl-btn tabular">+15с</button>
+          <button id="timerPauseBtn" type="button" class="t-ctrl-btn">Пауза</button>
+          <button id="timerSkipBtn" type="button" class="t-ctrl-btn primary">Пропустить</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Progression & Recovery Modal -->
+  <div id="progressionModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="progModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="progModalTitle" class="modal-title">Прогрессия нагрузки · 2×4 кг</h2>
+        <button type="button" class="close-btn" data-close-modal="progressionModal" aria-label="Закрыть">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <ol class="rule-list">
+        <li><strong>1. Повторения:</strong> оба подхода (2 из 2) на верхнюю границу с чистой техникой -> усложняй дальше.</li>
+        <li><strong>2. Темп и паузы:</strong> опускание 3-4 сек + полная пауза 2 сек в самой тяжёлой точке.</li>
+        <li><strong>3. Отжимания:</strong> оба подхода чисто -> +1 к цели на следующей тренировке (добор во 2-м подходе от дивана).</li>
+        <li><strong>4. Возврат к 3 подходам:</strong> когда 2 подхода даются легко, добавляй 3-й поэтапно: связка 1 -> связка 2 -> связка 3 (~30-35 мин).</li>
+        <li><strong>5. Апгрейд (6-10 нед.):</strong> разборные гантели 15-20 кг или дверной турник с резинками.</li>
+      </ol>
+      <div class="nutrition-strip">
+        <strong>Ориентиры (74 кг / 184 см):</strong>
+        <span>120-135 г белка · +200-300 ккал · 7-8 ч сна · запас ~1 повтор (при усталости: 1 подход)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Session Finish Summary Modal -->
+  <div id="summaryModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="summaryModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="summaryModalTitle" class="modal-title">Тренировка завершена</h2>
+        <button type="button" class="close-btn" data-close-modal="summaryModal" aria-label="Закрыть">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="summary-stats">
+        <div class="stat-box">
+          <div id="sumComplex" class="stat-val">A</div>
+          <div class="stat-lbl">Комплекс</div>
+        </div>
+        <div class="stat-box">
+          <div id="sumSets" class="stat-val tabular">12/12</div>
+          <div class="stat-lbl">Подходы</div>
+        </div>
+        <div class="stat-box">
+          <div id="sumTime" class="stat-val tabular">22:15</div>
+          <div class="stat-lbl">Время</div>
+        </div>
+      </div>
+
+      <div class="bump-box">
+        <span id="bumpLabel">Отжимания оба подхода чисто?</span>
+        <button id="bumpPushupBtn" type="button" class="primary-pill-btn tabular">+1 к цели</button>
+      </div>
+
+      <div class="nutrition-strip">
+        <strong id="nextRecommendText">Следующая по графику: Комплекс B</strong>
+        <span>Минимум 1 день отдыха между силовыми (пн / ср / пт).</span>
+      </div>
+
+      <div class="summary-actions" style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button id="summaryNextBtn" type="button" class="primary-pill-btn" style="flex:1;justify-content:center;">Следующая: Комплекс B</button>
+        <button id="summaryDoneBtn" type="button" class="secondary-pill-btn" style="justify-content:center;">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Diagram Lightbox Modal -->
+  <div id="diagramModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="diagramModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="diagramModalTitle" class="modal-title">Упражнение</h2>
+        <button type="button" class="close-btn" data-close-modal="diagramModal" aria-label="Закрыть">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="diagramModalCanvas" class="lightbox-svg-wrap"></div>
+      <ul id="diagramModalCues" class="cue-list"></ul>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ============================================================
+         1. SAFE STORAGE & AUDIO UTILITIES
+         ============================================================ */
+      const STORAGE_KEY = 'workout_app_2x4kg_v2';
+
+      function safeReadStorage() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          return parsed && typeof parsed === 'object' ? parsed : null;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function safeWriteStorage(data) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (err) {
+          /* Ignore storage errors in restricted or private browsing modes */
+        }
+      }
+
+      let audioCtx = null;
+      let audioUnlocked = false;
+      function getAudioContext() {
+        if (audioCtx) return audioCtx;
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return null;
+          audioCtx = new Ctx();
+          return audioCtx;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      /* iOS Safari AudioContext unlock on first user gesture */
+      function unlockIOSAudio() {
+        if (audioUnlocked) return;
+        try {
+          const ctx = getAudioContext();
+          if (!ctx) return;
+          if (ctx.state === 'suspended' && typeof ctx.resume === 'function') {
+            ctx.resume().catch(function () {});
+          }
+          const buffer = ctx.createBuffer(1, 1, 22050);
+          const source = ctx.createBufferSource();
+          source.buffer = buffer;
+          source.connect(ctx.destination);
+          if (typeof source.start === 'function') {
+            source.start(0);
+          }
+          if (ctx.state === 'running') {
+            audioUnlocked = true;
+            document.removeEventListener('pointerdown', unlockIOSAudio);
+            document.removeEventListener('touchstart', unlockIOSAudio);
+            document.removeEventListener('click', unlockIOSAudio);
+          }
+        } catch (err) {
+          /* Silent fallback */
+        }
+      }
+
+      document.addEventListener('pointerdown', unlockIOSAudio, { passive: true });
+      document.addEventListener('touchstart', unlockIOSAudio, { passive: true });
+      document.addEventListener('click', unlockIOSAudio, { passive: true });
+
+      /* Optional Safe Screen Wake Lock during active timers / tempo */
+      let wakeLockSentinel = null;
+      function isAnyTimerRunning() {
+        try {
+          return (timer.active && !timer.paused) || tempo.running;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function requestWakeLock() {
+        try {
+          if (typeof navigator === 'undefined' || !('wakeLock' in navigator) || !navigator.wakeLock) return;
+          if (wakeLockSentinel) return;
+          navigator.wakeLock.request('screen').then(function (sentinel) {
+            wakeLockSentinel = sentinel;
+            sentinel.addEventListener('release', function () {
+              if (wakeLockSentinel === sentinel) wakeLockSentinel = null;
+            });
+          }).catch(function () {
+            /* Wake Lock rejected or unsupported in current state */
+          });
+        } catch (err) {
+          /* Ignore unsupported Wake Lock */
+        }
+      }
+
+      function releaseWakeLock() {
+        try {
+          if (!wakeLockSentinel) return;
+          const s = wakeLockSentinel;
+          wakeLockSentinel = null;
+          s.release().catch(function () {});
+        } catch (err) {
+          /* Ignore */
+        }
+      }
+
+      function playTone(freq, durationSec, volume, type) {
+        if (!state.soundEnabled) return;
+        try {
+          const ctx = getAudioContext();
+          if (!ctx) return;
+          if (ctx.state === 'suspended' && typeof ctx.resume === 'function') {
+            ctx.resume().catch(function () {});
+          }
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type || 'sine';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime);
+          gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(volume || 0.12, ctx.currentTime + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + durationSec);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + durationSec + 0.02);
+        } catch (err) {
+          /* Silent fallback */
+        }
+      }
+
+      function playFinishChime() {
+        playTone(660, 0.14, 0.14, 'triangle');
+        setTimeout(function () { playTone(880, 0.22, 0.15, 'triangle'); }, 130);
+        try {
+          if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+            navigator.vibrate([80, 50, 120]);
+          }
+        } catch (err) { /* ignore */ }
+      }
+
+      /* ============================================================
+         2. CUSTOM VECTOR EXERCISE DIAGRAMS (ALL 11 EXERCISES)
+         ============================================================ */
+      const DIAGRAMS = {
+        'bulgarian-split-squat': function () {
+          return (
+            '<svg viewBox="0 0 220 150" role="img" aria-label="Болгарские выпады с гантелями">' +
+              '<line class="svg-floor" x1="14" y1="132" x2="206" y2="132"/>' +
+              /* Sofa / Chair prop */
+              '<rect class="svg-prop" x="18" y="84" width="52" height="48" rx="5"/>' +
+              '<line stroke="#4B5666" stroke-width="2" x1="18" y1="92" x2="70" y2="92"/>' +
+              /* Ghost top stance */
+              '<g class="svg-ghost">' +
+                '<circle cx="134" cy="24" r="8"/>' +
+                '<line x1="134" y1="32" x2="128" y2="68"/>' +
+                '<line x1="128" y1="68" x2="152" y2="130"/>' +
+                '<line x1="128" y1="68" x2="66" y2="84"/>' +
+              '</g>' +
+              /* Animated Pose A (top) & Pose B (bottom split squat) */
+              '<g class="anim-pose-a">' +
+                '<path class="svg-limb-back" d="M126 68 L98 92 L66 84"/>' +
+                '<path class="svg-limb" d="M128 68 L146 98 L152 130"/>' +
+                '<line class="svg-torso" x1="134" y1="34" x2="127" y2="68"/>' +
+                '<circle class="svg-head" cx="136" cy="22" r="8"/>' +
+                '<line class="svg-limb" x1="132" y1="40" x2="132" y2="78"/>' +
+                '<rect class="svg-db-plate" x="124" y="76" width="16" height="6" rx="2"/>' +
+              '</g>' +
+              '<g class="anim-pose-b">' +
+                '<ellipse class="svg-muscle anim-muscle" cx="138" cy="96" rx="14" ry="8" transform="rotate(14 138 96)"/>' +
+                '<path class="svg-limb-back" d="M120 92 L98 122 L66 84"/>' +
+                '<path class="svg-limb" d="M122 92 L152 94 L152 130"/>' +
+                '<line class="svg-torso" x1="130" y1="58" x2="121" y2="92"/>' +
+                '<circle class="svg-head" cx="132" cy="46" r="8"/>' +
+                '<line class="svg-limb" x1="128" y1="64" x2="128" y2="104"/>' +
+                '<rect class="svg-db-plate" x="120" y="102" width="16" height="6" rx="2"/>' +
+              '</g>' +
+              /* Motion arrow */
+              '<path class="svg-arrow" d="M184 54 L184 92 M179 86 L184 92 L189 86"/>' +
+              '<text x="184" y="46" fill="#9BA5B2" font-size="10" font-weight="700" text-anchor="middle">3с</text>' +
+            '</svg>'
+          );
+        },
+
+        'floor-pushup': function () {
+          return (
+            '<svg viewBox="0 0 220 150" role="img" aria-label="Классические отжимания от пола">' +
+              '<line class="svg-floor" x1="14" y1="132" x2="206" y2="132"/>' +
+              /* Top plank pose */
+              '<g class="anim-pose-a">' +
+                '<path class="svg-limb" d="M40 128 L100 104 L156 80"/>' +
+                '<line class="svg-torso" x1="100" y1="104" x2="156" y2="80"/>' +
+                '<circle class="svg-head" cx="171" cy="72" r="8"/>' +
+                '<path class="svg-limb" d="M154 83 L159 106 L160 130"/>' +
+              '</g>' +
+              /* Bottom push-up pose (chest near floor, ~45 deg elbow) */
+              '<g class="anim-pose-b">' +
+                '<ellipse class="svg-muscle anim-muscle" cx="152" cy="112" rx="14" ry="7"/>' +
+                '<path class="svg-limb" d="M40 128 L100 120 L156 112"/>' +
+                '<line class="svg-torso" x1="100" y1="120" x2="156" y2="112"/>' +
+                '<circle class="svg-head" cx="172" cy="109" r="8"/>' +
+                '<path class="svg-limb" d="M154 112 L139 98 L160 130"/>' +
+              '</g>' +
+              /* Vertical depth cue arrow */
+              '<path class="svg-arrow" d="M194 74 L194 114 M189 108 L194 114 L199 108"/>' +
+              '<text x="194" y="66" fill="#9BA5B2" font-size="10" font-weight="700" text-anchor="middle">45°</text>' +
+            '</svg>'
+          );
+        },
+
+        'staggered-rdl': function () {
+          return (
+            '<svg viewBox="0 0 220 150" role="img" aria-label="Румынская тяга в разножке с гантелями">' +
+              '<line class="svg-floor" x1="14" y1="132" x2="206" y2="132"/>' +
+              /* Rear staggered leg (tiptoe balance) */
+              '<path class="svg-limb-back" d="M106 78 L92 106 L76 130"/>' +
+              /* Front working leg (slight bend) */
+              '<path class="svg-limb" d="M110 78 L122 104 L124 130"/>' +
+              /* Active hamstring glow */
+              '<ellipse class="svg-muscle anim-muscle" cx="110" cy="96" rx="7" ry="16" transform="rotate(-14 110 96)"/>' +
+              /* Articulated Hip Hinge Torso + Hanging Arms */
+              '<g class="anim-rdl-torso">' +
+                '<line class="svg-torso" x1="108" y1="78" x2="112" y2="40"/>' +
+                '<circle class="svg-head" cx="113" cy="27" r="8"/>' +
+                '<g class="anim-rdl-arm">' +
+                  '<line class="svg-limb" x1="112" y1="44" x2="114" y2="86"/>' +
+                  '<rect class="svg-db-plate" x="106" y="84" width="16" height="6" rx="2"/>' +
+                '</g>' +
+              '</g>' +
+              /* Hip hinge arrow */
+              '<path class="svg-arrow" d="M84 68 L62 68 M68 63 L62 68 L68 73"/>' +
+              '<text x="68" y="58" fill="#9BA5B2" font-size="10" font-weight="700" text-anchor="middle">Таз</text>' +
+            '</svg>'
+          );
+        },
+
+        'bent-over-row': function () {
+          return (
+            '<svg viewBox="0 0 220 150" role="img" aria-label="Тяга гантелей к поясу в наклоне">' +
+              '<line class="svg-floor" x1="14" y1="132" x2="206" y2="132"/>' +
+              /* Stable 45 deg hinged body */
+              '<path class="svg-limb-back" d="M84 82 L94 106 L90 130"/>' +
+              '<path class="svg-limb" d="M88 82 L100 106 L96 130"/>' +
+              '<line class="svg-torso" x1="86" y1="82" x2="134" y2="48"/>' +
+              '<circle class="svg-head" cx="146" cy="40" r="8"/>' +
+              /* Upper back / lat glow */
+              '<ellipse class="svg-muscle anim-muscle" cx="114" cy="60" rx="16" ry="7" transform="rotate(-35 114 60)"/>' +
+              /* Pose A: arms hanging */
+              '<g class="anim-pose-a">' +
+                '<path class="svg-limb" d="M130 52 L130 94"/>' +
+                '<rect class="svg-db-plate" x="122" y="92" width="16" height="6" rx="2"/>' +
+              '</g>' +
+              /* Pose B: elbows pulled to waist */
+              '<g class="anim-pose-b">' +
+                '<path class="svg-limb" d="M130 52 L104 48 L108 74"/>' +
+                '<rect class="svg-db-plate" x="100" y="72" width="16" height="6" rx="2"/>' +
+              '</g>' +
+              /* Pull arrow toward hip */
+              '<path class="svg-arrow" d="M148 92 L126 74 M128 81 L126 74 L134 74"/>' +
+              '<text x="158" y="98" fill="#9BA5B2" font-size="10" font-weight="700" text-anchor="middle">2с</text>' +
+            '</svg>'
+          );
+        },
+
+        'lateral-raise': function () {
+          return (
+            '<svg viewBox="0 0 220 150" role="img" aria-label="Махи гантелями через стороны стоя">' +
+              '<line class="svg-floor" x1="14" y1="132" x2="206" y2="132"/>' +
+              /* Front-facing standing athlete */
+              '<path class="svg-limb" d="M102 86 L97 130"/>' +
+              '<path class="svg-limb" d="M118 86 L123 130"/>' +
+              '<path fill="#262E38" stroke="#F3F5F7" stroke-width="2.4" d="M96 46 L124 46 L120 86 L100 86 Z"/>' +
+              '<circle class="svg-head" cx="110" cy="30" r="9"/>' +
+              /* Side delts glow */
+              '<circle class="svg-muscle anim-muscle" cx="93" cy="49" r="8"/>' +
+              '<circle class="svg-muscle anim-muscle" cx="127" cy="49" r="8"/>' +
+              /* Left arm animated pivot */
+              '<g class="anim-lat-l">' +
+                '<path class="svg-limb" d="M96 48 L86 84"/>' +
+                '<rect class="svg-db-plate" x="79" y="82" width="13" height="6" rx="2" transform="rotate(14 85 85)"/>' +
+              '</g>' +
+              /* Right arm animated pivot */
+              '<g class="anim-lat-r">' +
+                '<path class="svg-limb" d="M124 48 L134 84"/>' +
+                '<rect class="svg-db-plate" x="128" y="82" width="13" height="6" rx="2" transform="rotate(-14 135 85)"/>' +
+              '</g>' +
+              /* Twin arc arrows */
+              '<path class="svg-arrow" d="M62 84 A46 46 0 0 1 56 54 M52 59 L56 54 L61 58"/>' +
+              '<path class="svg-arrow" d="M158 84 A46 46 0 0 0 164 54 M159 58 L164 54 L168 59"/>' +
+            '</svg>'
+          );
+        },
+
+        'bicep-curl': function () {
+          return (
+            '<svg viewBox="0 0 220 150" role="img" aria-label="Сгибания рук на бицепс">' +
+              '<line class="svg-floor" x1="14" y1="132" x2="206" y2="132"/>' +
+              /* Side standing silhouette */
+              '<path class="svg-limb-back" d="M104 82 L100 130"/>' +
+              '<path class="svg-limb" d="M108 82 L112 130"/>' +
+              '<line class="svg-torso" x1="107" y1="42" x2="107" y2="82"/>' +
+              '<circle class="svg-head" cx="109" cy="28" r="8.5"/>' +
+              /* Pinned upper arm */
+              '<line class="svg-limb" x1="109" y1="46" x2="112" y2="78"/>' +
+              /* Bicep highlight */
+              '<ellipse class="svg-muscle anim-muscle" cx="114" cy="64" rx="5.5" ry="10"/>' +
+              /* Pivoting forearm around fixed elbow (112, 78) */
+              '<g class="anim-curl">' +
+                '<line class="svg-limb" x1="112" y1="78" x2="118" y2="110"/>' +
+                '<rect class="svg-db-plate" x="111" y="108" width="15" height="6" rx="2"/>' +
+              '</g>' +
+              /* Curl arc arrow */
+              '<path class="svg-arrow" d="M142 100 A32 32 0 0 0 144 62 M139 66 L144 62 L147 68"/>' +
+              '<text x="160" y="84" fill="#9BA5B2" font-size="10" font-weight="700" text-anchor="middle">3с↓</text>' +
+            '</svg>'
+          );
+        },
+
+        'single-leg-bridge': function () {
+          return (
+            '<svg viewBox="0 0 220 150" role="img" aria-label="Ягодичный мост на одной ноге">' +
+              '<line class="svg-floor" x1="14" y1="132" x2="206" y2="132"/>' +
+              /* Head & upper back grounded on floor */
+              '<circle class="svg-head" cx="44" cy="120" r="8"/>' +
+              /* Bottom pose (hips low on floor) */
+              '<g class="anim-pose-a">' +
+                '<line class="svg-torso" x1="56" y1="124" x2="106" y2="124"/>' +
+                '<path class="svg-limb" d="M106 124 L134 94 L152 130"/>' +
+                '<path class="svg-limb-back" d="M106 124 L162 96"/>' +
+                '<rect class="svg-db-plate" x="98" y="110" width="16" height="8" rx="2"/>' +
+                '<line class="svg-limb" x1="66" y1="124" x2="102" y2="114"/>' +
+              '</g>' +
+              /* Top bridge pose (hips thrust up, straight line, 2 DBs on hips) */
+              '<g class="anim-pose-b">' +
+                '<ellipse class="svg-muscle anim-muscle" cx="114" cy="102" rx="14" ry="8" transform="rotate(-18 114 102)"/>' +
+                '<line class="svg-torso" x1="56" y1="124" x2="112" y2="96"/>' +
+                '<path class="svg-limb" d="M112 96 L146 84 L152 130"/>' +
+                '<path class="svg-limb-back" d="M112 96 L176 62"/>' +
+                '<rect class="svg-db-plate" x="102" y="82" width="17" height="8" rx="2" transform="rotate(-22 110 86)"/>' +
+                '<line class="svg-limb" x1="66" y1="122" x2="106" y2="90"/>' +
+              '</g>' +
+              /* Upward thrust arrow */
+              '<path class="svg-arrow" d="M112 126 L112 108 M107 113 L112 108 L117 113"/>' +
+              '<text x="192" y="76" fill="#9BA5B2" font-size="10" font-weight="700" text-anchor="middle">2с</text>' +
+            '</svg>'
+          );
+        },
+
+        'one-arm-row': function () {
+          return (
+            '<svg viewBox="0 0 220 150" role="img" aria-label="Тяга гантели одной рукой в наклоне">' +
+              '<line class="svg-floor" x1="14" y1="132" x2="206" y2="132"/>' +
+              /* Athletic stance with support hand on front knee */
+              '<path class="svg-limb-back" d="M84 82 L68 108 L64 130"/>' +
+              '<path class="svg-limb" d="M88 82 L120 100 L124 130"/>' +
+              '<line class="svg-torso" x1="86" y1="82" x2="136" y2="52"/>' +
+              '<circle class="svg-head" cx="148" cy="45" r="8"/>' +
+              /* Support arm braced on knee */
+              '<line class="svg-limb-back" x1="132" y1="56" x2="120" y2="98"/>' +
+              /* Working lat glow */
+              '<ellipse class="svg-muscle anim-muscle" cx="114" cy="64" rx="15" ry="7" transform="rotate(-30 114 64)"/>' +
+              /* Pose A: single arm extended down */
+              '<g class="anim-pose-a">' +
+                '<line class="svg-limb" x1="134" y1="54" x2="142" y2="98"/>' +
+                '<rect class="svg-db-plate" x="134" y="96" width="16" height="6" rx="2"/>' +
+              '</g>' +
+              /* Pose B: elbow pulled back to hip */
+              '<g class="anim-pose-b">' +
+                '<path class="svg-limb" d="M134 54 L106 46 L112 74"/>' +
+                '<rect class="svg-db-plate" x="104" y="72" width="16" height="6" rx="2"/>' +
+              '</g>' +
+              /* Pull arrow */
+              '<path class="svg-arrow" d="M162 94 L138 74 M140 81 L138 74 L146 74"/>' +
+              '<text x="174" y="98" fill="#9BA5B2" font-size="10" font-weight="700" text-anchor="middle">1×4</text>' +
+            '</svg>'
+          );
+        },
+
+        'reverse-lunge': function () {
+          return (
+            '<svg viewBox="0 0 220 150" role="img" aria-label="Выпады назад с гантелями">' +
+              '<line class="svg-floor" x1="14" y1="132" x2="206" y2="132"/>' +
+              /* Pose A: tall split stance */
+              '<g class="anim-pose-a">' +
+                '<path class="svg-limb-back" d="M116 74 L92 104 L76 130"/>' +
+                '<path class="svg-limb" d="M120 74 L134 102 L138 130"/>' +
+                '<line class="svg-torso" x1="118" y1="36" x2="118" y2="74"/>' +
+                '<circle class="svg-head" cx="119" cy="24" r="8"/>' +
+                '<line class="svg-limb" x1="118" y1="42" x2="118" y2="82"/>' +
+                '<rect class="svg-db-plate" x="110" y="80" width="16" height="6" rx="2"/>' +
+              '</g>' +
+              /* Pose B: deep reverse lunge (back knee hovering near floor) */
+              '<g class="anim-pose-b">' +
+                '<ellipse class="svg-muscle anim-muscle" cx="126" cy="98" rx="14" ry="7" transform="rotate(8 126 98)"/>' +
+                '<path class="svg-limb-back" d="M108 96 L94 126 L62 128"/>' +
+                '<path class="svg-limb" d="M110 96 L142 96 L140 130"/>' +
+                '<line class="svg-torso" x1="110" y1="60" x2="109" y2="96"/>' +
+                '<circle class="svg-head" cx="111" cy="48" r="8"/>' +
+                '<line class="svg-limb" x1="110" y1="66" x2="110" y2="106"/>' +
+                '<rect class="svg-db-plate" x="102" y="104" width="16" height="6" rx="2"/>' +
+              '</g>' +
+              /* Motion arrow */
+              '<path class="svg-arrow" d="M174 58 L174 96 M169 90 L174 96 L179 90"/>' +
+              '<text x="174" y="50" fill="#9BA5B2" font-size="10" font-weight="700" text-anchor="middle">3с</text>' +
+            '</svg>'
+          );
+        },
+
+        'overhead-press': function () {
+          return (
+            '<svg viewBox="0 0 220 150" role="img" aria-label="Жим гантелей вверх стоя">' +
+              '<line class="svg-floor" x1="14" y1="132" x2="206" y2="132"/>' +
+              /* Front-facing standing athlete */
+              '<path class="svg-limb" d="M102 88 L98 130"/>' +
+              '<path class="svg-limb" d="M118 88 L122 130"/>' +
+              '<path fill="#262E38" stroke="#F3F5F7" stroke-width="2.4" d="M97 50 L123 50 L119 88 L101 88 Z"/>' +
+              '<circle class="svg-head" cx="110" cy="36" r="8.5"/>' +
+              /* Shoulder glow */
+              '<circle class="svg-muscle anim-muscle" cx="94" cy="52" r="7.5"/>' +
+              '<circle class="svg-muscle anim-muscle" cx="126" cy="52" r="7.5"/>' +
+              /* Pose A: dumbbells racked at shoulders */
+              '<g class="anim-pose-a">' +
+                '<path class="svg-limb" d="M97 52 L82 62 L84 44"/>' +
+                '<path class="svg-limb" d="M123 52 L138 62 L136 44"/>' +
+                '<rect class="svg-db-plate" x="76" y="40" width="16" height="6" rx="2"/>' +
+                '<rect class="svg-db-plate" x="128" y="40" width="16" height="6" rx="2"/>' +
+              '</g>' +
+              /* Pose B: pressed straight overhead */
+              '<g class="anim-pose-b">' +
+                '<path class="svg-limb" d="M97 52 L92 32 L92 14"/>' +
+                '<path class="svg-limb" d="M123 52 L128 32 L128 14"/>' +
+                '<rect class="svg-db-plate" x="84" y="10" width="16" height="6" rx="2"/>' +
+                '<rect class="svg-db-plate" x="120" y="10" width="16" height="6" rx="2"/>' +
+              '</g>' +
+              /* Upward arrows */
+              '<path class="svg-arrow" d="M62 50 L62 18 M57 24 L62 18 L67 24"/>' +
+              '<path class="svg-arrow" d="M158 50 L158 18 M153 24 L158 18 L163 24"/>' +
+            '</svg>'
+          );
+        },
+
+        'seated-knee-tuck': function () {
+          return (
+            '<svg viewBox="0 0 220 150" role="img" aria-label="Складка сидя на краю стула или дивана">' +
+              '<line class="svg-floor" x1="14" y1="132" x2="206" y2="132"/>' +
+              /* Firm chair / sofa edge block */
+              '<rect class="svg-prop" x="26" y="84" width="70" height="48" rx="5"/>' +
+              '<line stroke="#4B5666" stroke-width="2" x1="26" y1="92" x2="96" y2="92"/>' +
+              /* Pose A: reclined seated, hands gripping edge behind hips, legs extended off floor */
+              '<g class="anim-pose-a">' +
+                '<line class="svg-torso" x1="88" y1="80" x2="62" y2="50"/>' +
+                '<circle class="svg-head" cx="54" cy="40" r="8"/>' +
+                '<line class="svg-limb-back" x1="66" y1="54" x2="58" y2="83"/>' +
+                '<path class="svg-limb" d="M88 80 L134 90 L176 98"/>' +
+              '</g>' +
+              /* Pose B: knees tucked to chest, slight crunch */
+              '<g class="anim-pose-b">' +
+                '<ellipse class="svg-muscle anim-muscle" cx="84" cy="68" rx="10" ry="13" transform="rotate(18 84 68)"/>' +
+                '<line class="svg-torso" x1="88" y1="80" x2="74" y2="46"/>' +
+                '<circle class="svg-head" cx="69" cy="34" r="8"/>' +
+                '<line class="svg-limb-back" x1="74" y1="54" x2="62" y2="83"/>' +
+                '<path class="svg-limb" d="M88 80 L118 58 L128 88"/>' +
+              '</g>' +
+              /* Curved tuck arrow */
+              '<path class="svg-arrow" d="M162 82 Q144 58 124 54 M130 50 L124 54 L129 59"/>' +
+              '<text x="176" y="72" fill="#9BA5B2" font-size="10" font-weight="700" text-anchor="middle">2с</text>' +
+            '</svg>'
+          );
+        }
+      };
+
+      /* ============================================================
+         3. WORKOUT DATA (100% PARITY WITH APPROVED PLAN)
+         ============================================================ */
+      const WORKOUTS = {
+        A: {
+          id: 'A',
+          name: 'Комплекс A',
+          durationLabel: '20-24 мин · 2 подхода · 2 спуска в связке 1',
+          supersets: [
+            {
+              id: 'A1',
+              title: 'Связка 1 · Ноги + Грудь',
+              cadence: '2 подхода · 30с / 60с',
+              intraRest: 30,
+              interRest: 60,
+              floorBadge: null,
+              exercises: [
+                {
+                  id: 'a-bss',
+                  name: 'Болгарские выпады с гантелями',
+                  reps: '8-12 / нога',
+                  meta: 'Стул/диван · 2×4 кг',
+                  tempo: '3-1-1',
+                  diagram: 'bulgarian-split-squat',
+                  cues: [
+                    'Опускание плавно за 3 сек',
+                    'Опора на всю переднюю стопу',
+                    'Корпус чуть наклонён, спина ровная'
+                  ],
+                  tip: 'Подъём задней стопы на край дивана или стула. Оставляй ~1 чистый повтор в запасе.'
+                },
+                {
+                  id: 'a-pushup',
+                  name: 'Классические отжимания от пола',
+                  isPushup: true,
+                  meta: 'Пол · Свой вес',
+                  tempo: '3-1-1',
+                  diagram: 'floor-pushup',
+                  cues: [
+                    'Локти ~45° к корпусу',
+                    'Корпус вытянут в прямую линию',
+                    'Грудь почти касается пола'
+                  ],
+                  tip: 'Дроп-сет во 2-м подходе: не хватает до цели -> сразу переставь руки на край дивана и доделай ещё 4-6 чистых повторов.'
+                }
+              ]
+            },
+            {
+              id: 'A2',
+              title: 'Связка 2 · Задняя бедра + Спина',
+              cadence: '2 подхода · 30с / 60с',
+              intraRest: 30,
+              interRest: 60,
+              floorBadge: null,
+              exercises: [
+                {
+                  id: 'a-rdl',
+                  name: 'Румынская тяга в разножке',
+                  reps: '10-12 / нога',
+                  meta: 'Стоя · 2×4 кг',
+                  tempo: '3-1-1',
+                  diagram: 'staggered-rdl',
+                  cues: [
+                    'Задняя стопа на носке для баланса',
+                    'Отводи таз назад с ровной спиной',
+                    'Гантели скользят вдоль голени'
+                  ],
+                  tip: 'Основной вес на передней чуть согнутой ноге. Опускай до растяжения задней бедра, затем мощно вверх.'
+                },
+                {
+                  id: 'a-row',
+                  name: 'Тяга гантелей к поясу в наклоне',
+                  reps: '12-15 повт.',
+                  meta: 'Стоя · 2×4 кг',
+                  tempo: '3-2-1',
+                  diagram: 'bent-over-row',
+                  cues: [
+                    'Наклон ~45°, плечи вниз от ушей',
+                    'Локти вдоль боков к тазу',
+                    'Пауза 2 сек наверху · вниз 3 сек'
+                  ],
+                  tip: 'В верхней точке своди лопатки на полные 2 секунды без рывка поясницей.'
+                }
+              ]
+            },
+            {
+              id: 'A3',
+              title: 'Связка 3 · Плечи + Бицепс',
+              cadence: '2 подхода · 30с / 45с',
+              intraRest: 30,
+              interRest: 45,
+              isFinal: true,
+              floorBadge: null,
+              exercises: [
+                {
+                  id: 'a-lat',
+                  name: 'Махи гантелями через стороны',
+                  reps: '12-15 повт.',
+                  meta: 'Стоя · 2×4 кг',
+                  tempo: '3-1-1',
+                  diagram: 'lateral-raise',
+                  cues: [
+                    'Локти слегка согнуты',
+                    'Подъём до уровня плеч без рывка',
+                    'Плечи не задирай к ушам'
+                  ],
+                  tip: 'Опускай гантели плавно за 3 секунды, сохраняя напряжение в средней дельте.'
+                },
+                {
+                  id: 'a-curl',
+                  name: 'Сгибания рук на бицепс',
+                  reps: '12-15 повт.',
+                  meta: 'Стоя · 2×4 кг',
+                  tempo: '3-1-1',
+                  diagram: 'bicep-curl',
+                  cues: [
+                    'Локти зафиксированы у боков',
+                    'Чёткий подъём без раскачки',
+                    'Подконтрольное опускание 3 сек'
+                  ],
+                  tip: 'После 2-го подхода сразу переходи к заминке 2:00 без лишнего отдыха.'
+                }
+              ]
+            }
+          ]
+        },
+
+        B: {
+          id: 'B',
+          name: 'Комплекс B',
+          durationLabel: '22-25 мин · 2 подхода · 1 спуск на пол',
+          supersets: [
+            {
+              id: 'B1',
+              title: 'Связка 1 · Грудь + Ягодицы',
+              cadence: '2 подхода · 30с / 60с',
+              intraRest: 30,
+              interRest: 60,
+              stayOnFloorHint: true,
+              floorBadge: '100% на полу · 1 спуск',
+              exercises: [
+                {
+                  id: 'b-pushup',
+                  name: 'Классические отжимания от пола',
+                  isPushup: true,
+                  meta: 'Пол · Свой вес',
+                  tempo: '3-1-1',
+                  diagram: 'floor-pushup',
+                  cues: [
+                    'Локти ~45°, грудь почти до пола',
+                    'Делай рядом с диваном',
+                    'Переворот на спину без вставания'
+                  ],
+                  tip: 'Дроп-сет во 2-м подходе: не хватает до цели -> руки на край дивана рядом и ещё 4-6 повторов. Затем переворот на спину.'
+                },
+                {
+                  id: 'b-bridge',
+                  name: 'Ягодичный мост на одной ноге',
+                  reps: '10-12 / нога',
+                  meta: 'Пол · 2×4 кг (8 кг)',
+                  tempo: '3-2-1',
+                  diagram: 'single-leg-bridge',
+                  cues: [
+                    'Обе гантели на тазу, 1 нога вытянута',
+                    'Толчок пяткой · пауза 1-2 сек',
+                    'Отдых 60 с на полу, встань 1 раз'
+                  ],
+                  tip: 'Без прогиба в пояснице. Выполни оба подхода связки на полу и встань один раз сразу с гантелями.'
+                }
+              ]
+            },
+            {
+              id: 'B2',
+              title: 'Связка 2 · Спина + Ноги',
+              cadence: '2 подхода · 30с / 60с',
+              intraRest: 30,
+              interRest: 60,
+              floorBadge: null,
+              exercises: [
+                {
+                  id: 'b-row1',
+                  name: 'Тяга гантели одной рукой в наклоне',
+                  reps: '12-15 / рука',
+                  meta: 'Стоя · 1×4 кг',
+                  tempo: '3-2-1',
+                  diagram: 'one-arm-row',
+                  cues: [
+                    'Свободная ладонь упирается в колено',
+                    'Локоть к тазу без скручивания',
+                    'Пауза 1-2 сек наверху'
+                  ],
+                  tip: 'Усложнение: когда 15 повт. станут лёгкими, добавляй сразу 8-10 отведений той же рукой в сторону в наклоне (задняя дельта).'
+                },
+                {
+                  id: 'b-lunge',
+                  name: 'Выпады назад с гантелями',
+                  reps: '10-12 / нога',
+                  meta: 'Стоя · 2×4 кг',
+                  tempo: '3-1-1',
+                  diagram: 'reverse-lunge',
+                  cues: [
+                    'Шаг назад · опускание 3 сек',
+                    'Заднее колено почти до пола',
+                    'Переднее колено по линии носка'
+                  ],
+                  tip: 'Корпус стабилен, вес на передней стопе, опускание без удара коленом.'
+                }
+              ]
+            },
+            {
+              id: 'B3',
+              title: 'Связка 3 · Плечи + Кор',
+              cadence: '2 подхода · 30с / 45с',
+              intraRest: 30,
+              interRest: 45,
+              isFinal: true,
+              floorBadge: null,
+              exercises: [
+                {
+                  id: 'b-ohp',
+                  name: 'Жим гантелей вверх стоя',
+                  reps: '12-15 повт.',
+                  meta: 'Стоя · 2×4 кг',
+                  tempo: '3-1-1',
+                  diagram: 'overhead-press',
+                  cues: [
+                    'Пресс и ягодицы напряжены',
+                    'Жми строго вверх от плеч',
+                    'Подконтрольное опускание 3 сек'
+                  ],
+                  tip: 'Не прогибай поясницу в верхней точке, держи рёбра собранными.'
+                },
+                {
+                  id: 'b-tuck',
+                  name: 'Складка сидя на краю стула или дивана',
+                  reps: '10-15 повт.',
+                  meta: 'Стул/диван · Свой вес',
+                  tempo: '3-2-1',
+                  diagram: 'seated-knee-tuck',
+                  cues: [
+                    'Таз слегка подкручен, без прогиба',
+                    'Колени к груди · пауза 1-2 сек',
+                    'Вытягивай ноги обратно за 3 сек'
+                  ],
+                  tip: 'Опора жёсткая, ладони позади бёдер. Проще (под рост 184 см): не выпрямлять колени до конца или слегка касаться пятками. Сложнее: зажать 4 кг между стопами.'
+                }
+              ]
+            }
+          ]
+        }
+      };
+
+      /* ============================================================
+         4. APPLICATION STATE
+         ============================================================ */
+      const saved = safeReadStorage() || {};
+      const recommendedComplex = saved.lastCompleted === 'A' ? 'B' : (saved.lastCompleted === 'B' ? 'A' : 'A');
+
+      const state = {
+        activeComplex: saved.activeComplex === 'A' || saved.activeComplex === 'B' ? saved.activeComplex : recommendedComplex,
+        lastCompleted: saved.lastCompleted || null,
+        pushupTarget: typeof saved.pushupTarget === 'number' && saved.pushupTarget >= 1 ? saved.pushupTarget : 4,
+        soundEnabled: typeof saved.soundEnabled === 'boolean' ? saved.soundEnabled : true,
+        checks: saved.checks && typeof saved.checks === 'object' ? saved.checks : { A: {}, B: {} },
+        warmupDone: Boolean(saved.warmupDone),
+        cooldownDone: Boolean(saved.cooldownDone),
+        sessionStartMs: null,
+        sessionElapsedSec: 0,
+        openTips: {},
+        pausedDiagrams: {}
+      };
+
+      if (!state.checks.A) state.checks.A = {};
+      if (!state.checks.B) state.checks.B = {};
+
+      function persistState() {
+        safeWriteStorage({
+          activeComplex: state.activeComplex,
+          lastCompleted: state.lastCompleted,
+          pushupTarget: state.pushupTarget,
+          soundEnabled: state.soundEnabled,
+          checks: state.checks,
+          warmupDone: state.warmupDone,
+          cooldownDone: state.cooldownDone
+        });
+      }
+
+      /* ============================================================
+         5. DOM REFERENCES
+         ============================================================ */
+      const dom = {
+        sessionClock: document.getElementById('sessionClock'),
+        tempoToggleBtn: document.getElementById('tempoToggleBtn'),
+        progressionBtn: document.getElementById('progressionBtn'),
+        soundToggleBtn: document.getElementById('soundToggleBtn'),
+        soundIconOn: document.getElementById('soundIconOn'),
+        soundIconOff: document.getElementById('soundIconOff'),
+        tabA: document.getElementById('tabA'),
+        tabB: document.getElementById('tabB'),
+        nextDotA: document.getElementById('nextDotA'),
+        nextDotB: document.getElementById('nextDotB'),
+        pushupDec: document.getElementById('pushupDec'),
+        pushupInc: document.getElementById('pushupInc'),
+        pushupVal: document.getElementById('pushupVal'),
+        resetBtn: document.getElementById('resetBtn'),
+        metaSummary: document.getElementById('metaSummary'),
+        progressFill: document.getElementById('progressFill'),
+        progressCount: document.getElementById('progressCount'),
+        tempoBar: document.getElementById('tempoBar'),
+        tempoPhaseLabel: document.getElementById('tempoPhaseLabel'),
+        tempoCountBig: document.getElementById('tempoCountBig'),
+        tempoReps: document.getElementById('tempoReps'),
+        tempoStartStopBtn: document.getElementById('tempoStartStopBtn'),
+        tempoFill: document.getElementById('tempoFill'),
+        warmupBar: document.getElementById('warmupBar'),
+        warmupToggleBtn: document.getElementById('warmupToggleBtn'),
+        warmupStartBtn: document.getElementById('warmupStartBtn'),
+        warmupList: document.getElementById('warmupList'),
+        workoutContainer: document.getElementById('workoutContainer'),
+        cooldownBar: document.getElementById('cooldownBar'),
+        cooldownStartBtn: document.getElementById('cooldownStartBtn'),
+        finishWorkoutBtn: document.getElementById('finishWorkoutBtn'),
+        timerDock: document.getElementById('timerDock'),
+        dockIdle: document.getElementById('dockIdle'),
+        dockIdleHint: document.getElementById('dockIdleHint'),
+        dockCooldownQuick: document.getElementById('dockCooldownQuick'),
+        dockActive: document.getElementById('dockActive'),
+        timerRingFg: document.getElementById('timerRingFg'),
+        timerRingPct: document.getElementById('timerRingPct'),
+        timerDigits: document.getElementById('timerDigits'),
+        timerContext: document.getElementById('timerContext'),
+        timerMinusBtn: document.getElementById('timerMinusBtn'),
+        timerPlusBtn: document.getElementById('timerPlusBtn'),
+        timerPauseBtn: document.getElementById('timerPauseBtn'),
+        timerSkipBtn: document.getElementById('timerSkipBtn'),
+        progressionModal: document.getElementById('progressionModal'),
+        summaryModal: document.getElementById('summaryModal'),
+        sumComplex: document.getElementById('sumComplex'),
+        sumSets: document.getElementById('sumSets'),
+        sumTime: document.getElementById('sumTime'),
+        bumpLabel: document.getElementById('bumpLabel'),
+        bumpPushupBtn: document.getElementById('bumpPushupBtn'),
+        nextRecommendText: document.getElementById('nextRecommendText'),
+        summaryNextBtn: document.getElementById('summaryNextBtn'),
+        summaryDoneBtn: document.getElementById('summaryDoneBtn'),
+        diagramModal: document.getElementById('diagramModal'),
+        diagramModalTitle: document.getElementById('diagramModalTitle'),
+        diagramModalCanvas: document.getElementById('diagramModalCanvas'),
+        diagramModalCues: document.getElementById('diagramModalCues')
+      };
+
+      /* ============================================================
+         6. SESSION STOPWATCH
+         ============================================================ */
+      let clockInterval = null;
+
+      function formatClock(totalSec) {
+        const s = Math.max(0, Math.floor(totalSec));
+        const mins = Math.floor(s / 60);
+        const secs = s % 60;
+        return String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+      }
+
+      function formatShortTimer(totalSec) {
+        const s = Math.max(0, Math.ceil(totalSec));
+        const mins = Math.floor(s / 60);
+        const secs = s % 60;
+        return mins + ':' + String(secs).padStart(2, '0');
+      }
+
+      function ensureSessionStarted() {
+        if (state.sessionStartMs !== null) return;
+        state.sessionStartMs = Date.now() - state.sessionElapsedSec * 1000;
+        dom.sessionClock.classList.add('active');
+        if (!clockInterval) {
+          clockInterval = setInterval(function () {
+            if (state.sessionStartMs === null) return;
+            state.sessionElapsedSec = Math.floor((Date.now() - state.sessionStartMs) / 1000);
+            dom.sessionClock.textContent = formatClock(state.sessionElapsedSec);
+          }, 1000);
+        }
+      }
+
+      function stopSessionClock(resetZero) {
+        if (clockInterval) {
+          clearInterval(clockInterval);
+          clockInterval = null;
+        }
+        state.sessionStartMs = null;
+        if (resetZero) {
+          state.sessionElapsedSec = 0;
+          dom.sessionClock.textContent = '00:00';
+          dom.sessionClock.classList.remove('active');
+        }
+      }
+
+      /* ============================================================
+         7. SMART REST / WARMUP / COOLDOWN TIMER ENGINE
+         ============================================================ */
+      const RING_CIRCUMFERENCE = 2 * Math.PI * 23; // ~144.51
+
+      const timer = {
+        active: false,
+        paused: false,
+        kind: 'rest', // 'rest' | 'warmup' | 'cooldown'
+        totalSec: 30,
+        remainingSec: 30,
+        endTimeMs: 0,
+        label: '',
+        lastBeepSec: -1,
+        intervalId: null
+      };
+
+      function startCountdown(seconds, label, kind) {
+        stopTempo();
+        ensureSessionStarted();
+        timer.active = true;
+        timer.paused = false;
+        timer.kind = kind || 'rest';
+        timer.totalSec = Math.max(5, seconds);
+        timer.remainingSec = timer.totalSec;
+        timer.endTimeMs = Date.now() + timer.remainingSec * 1000;
+        timer.label = label || 'Отдых';
+        timer.lastBeepSec = -1;
+
+        dom.dockIdle.hidden = true;
+        dom.dockActive.hidden = false;
+        dom.timerDock.classList.add('is-running');
+        dom.timerDock.classList.remove('is-finished', 'is-warning');
+        dom.timerPauseBtn.textContent = 'Пауза';
+        dom.timerContext.textContent = timer.label;
+
+        playTone(520, 0.08, 0.08, 'sine');
+        requestWakeLock();
+        updateTimerUI();
+        scheduleTimerTick();
+      }
+
+      function scheduleTimerTick() {
+        if (timer.intervalId) {
+          clearInterval(timer.intervalId);
+          timer.intervalId = null;
+        }
+        function tick() {
+          if (!timer.active || timer.paused) return;
+          const left = (timer.endTimeMs - Date.now()) / 1000;
+          if (left <= 0) {
+            finishCountdown();
+            return;
+          }
+          timer.remainingSec = left;
+          const wholeSec = Math.ceil(left);
+          if (wholeSec <= 3 && wholeSec >= 1 && wholeSec !== timer.lastBeepSec) {
+            timer.lastBeepSec = wholeSec;
+            playTone(440 + (4 - wholeSec) * 60, 0.09, 0.11, 'sine');
+          }
+          updateTimerUI();
+        }
+        timer.intervalId = setInterval(tick, 200);
+      }
+
+      function updateTimerUI() {
+        const clamped = Math.max(0, timer.remainingSec);
+        const ratio = timer.totalSec > 0 ? Math.min(1, clamped / timer.totalSec) : 0;
+        dom.timerDigits.textContent = formatShortTimer(clamped);
+        dom.timerRingPct.textContent = Math.round(ratio * 100) + '%';
+        dom.timerRingFg.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - ratio));
+        if (clamped <= 5 && clamped > 0) {
+          dom.timerDock.classList.add('is-warning');
+        } else {
+          dom.timerDock.classList.remove('is-warning');
+        }
+      }
+
+      function adjustCountdown(deltaSec) {
+        if (!timer.active) return;
+        const nextRem = Math.max(5, timer.remainingSec + deltaSec);
+        timer.remainingSec = nextRem;
+        if (nextRem > timer.totalSec) {
+          timer.totalSec = Math.ceil(nextRem);
+        }
+        if (!timer.paused) {
+          timer.endTimeMs = Date.now() + timer.remainingSec * 1000;
+        }
+        timer.lastBeepSec = -1;
+        updateTimerUI();
+      }
+
+      function togglePauseCountdown() {
+        if (!timer.active) return;
+        timer.paused = !timer.paused;
+        if (timer.paused) {
+          if (timer.intervalId) {
+            clearInterval(timer.intervalId);
+            timer.intervalId = null;
+          }
+          if (!isAnyTimerRunning()) releaseWakeLock();
+          dom.timerPauseBtn.textContent = 'Продолжить';
+        } else {
+          timer.endTimeMs = Date.now() + timer.remainingSec * 1000;
+          dom.timerPauseBtn.textContent = 'Пауза';
+          requestWakeLock();
+          scheduleTimerTick();
+        }
+      }
+
+      function stopCountdown(completedNaturally) {
+        if (timer.intervalId) {
+          clearInterval(timer.intervalId);
+          timer.intervalId = null;
+        }
+        const finishedKind = timer.kind;
+        timer.active = false;
+        timer.paused = false;
+        if (!isAnyTimerRunning()) releaseWakeLock();
+        dom.dockActive.hidden = true;
+        dom.dockIdle.hidden = false;
+        dom.timerDock.classList.remove('is-running', 'is-warning');
+        if (completedNaturally) {
+          dom.timerDock.classList.add('is-finished');
+          if (finishedKind === 'warmup') {
+            state.warmupDone = true;
+            dom.warmupList.hidden = true;
+            dom.warmupToggleBtn.setAttribute('aria-expanded', 'false');
+            persistState();
+            updatePhaseBars();
+          } else if (finishedKind === 'cooldown') {
+            state.cooldownDone = true;
+            persistState();
+            updatePhaseBars();
+            openSummaryModal();
+          }
+        }
+      }
+
+      function finishCountdown() {
+        timer.remainingSec = 0;
+        updateTimerUI();
+        playFinishChime();
+        stopCountdown(true);
+      }
+
+      /* ============================================================
+         8. TEMPO PACER ENGINE (3-1-1 / 3-2-1 / 4-2-1)
+         ============================================================ */
+      const tempo = {
+        running: false,
+        preset: '3-1-1',
+        downSec: 3,
+        pauseSec: 1,
+        upSec: 1,
+        rep: 0,
+        phaseIdx: 0, // 0: down, 1: pause, 2: up
+        secInPhase: 0,
+        intervalId: null
+      };
+
+      function setTempoPreset(presetStr) {
+        const parts = presetStr.split('-').map(Number);
+        if (parts.length !== 3) return;
+        tempo.preset = presetStr;
+        tempo.downSec = parts[0];
+        tempo.pauseSec = parts[1];
+        tempo.upSec = parts[2];
+
+        const btns = dom.tempoBar.querySelectorAll('.tempo-preset-btn');
+        btns.forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-tempo') === presetStr);
+        });
+
+        if (tempo.running) {
+          tempo.phaseIdx = 0;
+          tempo.secInPhase = 0;
+        } else {
+          dom.tempoPhaseLabel.textContent = 'Готов';
+          dom.tempoCountBig.textContent = String(tempo.downSec);
+          dom.tempoFill.style.width = '0%';
+          dom.tempoFill.className = 'tempo-fill';
+        }
+      }
+
+      function stepTempoTick() {
+        if (!tempo.running) return;
+        const phases = [
+          { name: 'Вниз', dur: tempo.downSec, cls: '', freq: 340 },
+          { name: 'Пауза', dur: tempo.pauseSec, cls: 'phase-pause', freq: 480 },
+          { name: 'Вверх', dur: tempo.upSec, cls: 'phase-up', freq: 640 }
+        ];
+
+        const cur = phases[tempo.phaseIdx];
+        const remaining = cur.dur - tempo.secInPhase;
+        dom.tempoPhaseLabel.textContent = cur.name;
+        dom.tempoCountBig.textContent = String(remaining);
+        dom.tempoReps.textContent = 'Повтор ' + tempo.rep;
+        dom.tempoFill.className = 'tempo-fill ' + cur.cls;
+        dom.tempoFill.style.width = Math.round(((tempo.secInPhase + 1) / cur.dur) * 100) + '%';
+
+        playTone(cur.freq, 0.07, tempo.secInPhase === 0 ? 0.11 : 0.06, 'sine');
+
+        tempo.secInPhase += 1;
+        if (tempo.secInPhase >= cur.dur) {
+          tempo.secInPhase = 0;
+          tempo.phaseIdx += 1;
+          if (tempo.phaseIdx >= phases.length) {
+            tempo.phaseIdx = 0;
+            tempo.rep += 1;
+          }
+        }
+      }
+
+      function startTempo() {
+        if (timer.active) stopCountdown(false);
+        ensureSessionStarted();
+        tempo.running = true;
+        tempo.rep = 1;
+        tempo.phaseIdx = 0;
+        tempo.secInPhase = 0;
+        dom.tempoStartStopBtn.textContent = 'Стоп';
+        requestWakeLock();
+        stepTempoTick();
+        tempo.intervalId = setInterval(stepTempoTick, 1000);
+      }
+
+      function stopTempo() {
+        tempo.running = false;
+        if (tempo.intervalId) {
+          clearInterval(tempo.intervalId);
+          tempo.intervalId = null;
+        }
+        if (!isAnyTimerRunning()) releaseWakeLock();
+        dom.tempoStartStopBtn.textContent = 'Старт';
+        dom.tempoPhaseLabel.textContent = 'Готов';
+        dom.tempoCountBig.textContent = String(tempo.downSec);
+        dom.tempoFill.style.width = '0%';
+        dom.tempoFill.className = 'tempo-fill';
+      }
+
+      function openTempoWithPreset(presetStr) {
+        dom.tempoBar.hidden = false;
+        dom.tempoToggleBtn.classList.add('is-active');
+        dom.tempoToggleBtn.setAttribute('aria-expanded', 'true');
+        if (presetStr) setTempoPreset(presetStr);
+        dom.tempoBar.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      /* ============================================================
+         9. RENDERING & INTERACTION LOGIC
+         ============================================================ */
+      function getCompletedSetCount(complexId) {
+        const map = state.checks[complexId] || {};
+        let count = 0;
+        const wk = WORKOUTS[complexId];
+        wk.supersets.forEach(function (ss) {
+          ss.exercises.forEach(function (ex) {
+            if (map[ex.id + ':1']) count += 1;
+            if (map[ex.id + ':2']) count += 1;
+          });
+        });
+        return count;
+      }
+
+      function updateProgressUI() {
+        const done = getCompletedSetCount(state.activeComplex);
+        const total = 12;
+        dom.progressCount.textContent = done + ' / ' + total;
+        dom.progressFill.style.width = Math.round((done / total) * 100) + '%';
+
+        const wk = WORKOUTS[state.activeComplex];
+        const nextRec = state.lastCompleted === 'A' ? 'B' : (state.lastCompleted === 'B' ? 'A' : 'A');
+        const nextSuffix = state.lastCompleted ? (' · последняя: ' + state.lastCompleted) : '';
+        dom.metaSummary.innerHTML = '<strong>' + wk.name + '</strong> · ' + wk.durationLabel + nextSuffix;
+
+        dom.nextDotA.hidden = !(state.lastCompleted && nextRec === 'A');
+        dom.nextDotB.hidden = !(state.lastCompleted && nextRec === 'B');
+
+        /* Highlight cool-down if final set of SS3 is done */
+        const finalSs = wk.supersets[2];
+        const finalEx = finalSs.exercises[1];
+        const finalSetDone = Boolean(state.checks[state.activeComplex][finalEx.id + ':2']);
+        dom.cooldownBar.classList.toggle('is-highlighted', finalSetDone && !state.cooldownDone);
+        dom.dockCooldownQuick.hidden = !finalSetDone;
+        dom.dockIdleHint.textContent = finalSetDone
+          ? 'Связка 3 завершена · переходи к заминке!'
+          : 'Таймер отдыха · старт по чекбоксу или вручную';
+      }
+
+      function updatePhaseBars() {
+        dom.warmupBar.classList.toggle('is-done', state.warmupDone);
+        dom.warmupStartBtn.textContent = state.warmupDone ? 'Повторить 3:00' : 'Старт 3:00';
+        dom.cooldownBar.classList.toggle('is-done', state.cooldownDone);
+        dom.cooldownStartBtn.textContent = state.cooldownDone ? 'Повторить 2:00' : 'Старт 2:00';
+      }
+
+      function updateSoundUI() {
+        dom.soundIconOn.hidden = !state.soundEnabled;
+        dom.soundIconOff.hidden = state.soundEnabled;
+        dom.soundToggleBtn.setAttribute('aria-pressed', String(state.soundEnabled));
+        dom.soundToggleBtn.classList.toggle('is-muted', !state.soundEnabled);
+      }
+
+      function renderWorkout() {
+        const wk = WORKOUTS[state.activeComplex];
+        const checks = state.checks[state.activeComplex] || {};
+
+        dom.tabA.setAttribute('aria-selected', String(state.activeComplex === 'A'));
+        dom.tabB.setAttribute('aria-selected', String(state.activeComplex === 'B'));
+        dom.pushupVal.textContent = String(state.pushupTarget);
+
+        let html = '';
+        wk.supersets.forEach(function (ss, ssIdx) {
+          html += '<section class="superset-section" aria-label="' + ss.title + '">';
+          html += '<div class="superset-head">';
+          html += '<div class="superset-title-wrap">';
+          html += '<h2 class="superset-title">' + ss.title + '</h2>';
+          if (ss.floorBadge) {
+            html += '<span class="floor-flow-badge">' + ss.floorBadge + '</span>';
+          }
+          html += '</div>';
+          html += '<span class="superset-cadence tabular">' + ss.cadence + '</span>';
+          html += '</div>';
+
+          html += '<div class="exercise-grid">';
+          ss.exercises.forEach(function (ex, exIdx) {
+            const s1 = Boolean(checks[ex.id + ':1']);
+            const s2 = Boolean(checks[ex.id + ':2']);
+            const allDone = s1 && s2;
+            const repsText = ex.isPushup ? (state.pushupTarget + ' повт.') : ex.reps;
+            const tipOpen = Boolean(state.openTips[ex.id]);
+            const isPaused = Boolean(state.pausedDiagrams[ex.id]);
+            const svgMarkup = DIAGRAMS[ex.diagram] ? DIAGRAMS[ex.diagram]() : '';
+
+            html += '<article class="ex-card' + (allDone ? ' all-done' : '') + '" data-ex-id="' + ex.id + '">';
+            html += '<div class="ex-visual' + (isPaused ? ' is-paused' : '') + '">';
+            html += '<span class="ex-order-tag tabular">' + (ssIdx + 1) + '.' + (exIdx + 1) + '</span>';
+            html += svgMarkup;
+            html += '<div class="visual-tools">';
+            html += '<button type="button" class="visual-tool-btn" data-action="pause-svg" data-ex-id="' + ex.id + '" title="' + (isPaused ? 'Воспроизвести анимацию' : 'Пауза анимации') + '" aria-label="' + (isPaused ? 'Воспроизвести анимацию' : 'Пауза анимации') + '">';
+            html += isPaused
+              ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>'
+              : '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+            html += '</button>';
+            html += '<button type="button" class="visual-tool-btn" data-action="expand-svg" data-ex-id="' + ex.id + '" data-ss-idx="' + ssIdx + '" data-ex-idx="' + exIdx + '" title="Увеличить схему" aria-label="Увеличить схему">';
+            html += '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>';
+            html += '</button>';
+            html += '</div>';
+            html += '</div>';
+
+            html += '<div class="ex-body">';
+            html += '<div class="ex-head">';
+            html += '<h3 class="ex-name">' + ex.name + '</h3>';
+            html += '<span class="ex-reps tabular">' + repsText + '</span>';
+            html += '</div>';
+
+            html += '<div class="ex-meta-row">';
+            html += '<span>' + ex.meta + '</span>';
+            html += '<div class="ex-meta-actions">';
+            html += '<button type="button" class="mini-link-btn tabular" data-action="use-tempo" data-tempo="' + ex.tempo + '" title="Запустить темп ' + ex.tempo + '">Темп ' + ex.tempo + '</button>';
+            html += '<button type="button" class="mini-link-btn' + (tipOpen ? ' active' : '') + '" data-action="toggle-tip" data-ex-id="' + ex.id + '" aria-expanded="' + String(tipOpen) + '">?</button>';
+            html += '</div>';
+            html += '</div>';
+
+            html += '<ul class="cue-list">';
+            ex.cues.forEach(function (cue) {
+              html += '<li>' + cue + '</li>';
+            });
+            html += '</ul>';
+
+            html += '<div class="ex-tip-box"' + (tipOpen ? '' : ' hidden') + '>' + ex.tip + '</div>';
+
+            html += '<div class="sets-row">';
+            [1, 2].forEach(function (setNum) {
+              const checked = setNum === 1 ? s1 : s2;
+              html += '<button type="button" class="set-btn' + (checked ? ' checked' : '') + '" ' +
+                'data-action="toggle-set" data-ex-id="' + ex.id + '" data-ss-idx="' + ssIdx + '" data-ex-idx="' + exIdx + '" data-set-num="' + setNum + '" ' +
+                'aria-pressed="' + String(checked) + '">';
+              html += '<span class="check-circle" aria-hidden="true">' +
+                (checked ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : '') +
+                '</span>';
+              html += '<span>Подход ' + setNum + '</span>';
+              html += '</button>';
+            });
+            html += '</div>';
+
+            html += '</div>';
+            html += '</article>';
+          });
+          html += '</div>';
+          html += '</section>';
+        });
+
+        dom.workoutContainer.innerHTML = html;
+        updateProgressUI();
+        updatePhaseBars();
+      }
+
+      function handleSetToggle(ssIdx, exIdx, setNum, exId) {
+        const wk = WORKOUTS[state.activeComplex];
+        const ss = wk.supersets[ssIdx];
+        const key = exId + ':' + setNum;
+        const nextChecked = !state.checks[state.activeComplex][key];
+        state.checks[state.activeComplex][key] = nextChecked;
+        persistState();
+
+        if (nextChecked) {
+          ensureSessionStarted();
+          /* Smart Rest Timer Trigger Rules */
+          if (exIdx === 0) {
+            const nextExName = ss.exercises[1].name;
+            startCountdown(ss.intraRest, 'Пауза 30с · далее: ' + nextExName, 'rest');
+          } else {
+            /* Exercise 2 of superset */
+            if (ss.isFinal && setNum === 2) {
+              /* SS3 Set 2 -> NO 45s rest! Immediately prompt Cool-down 2:00 */
+              if (timer.active) stopCountdown(false);
+              playFinishChime();
+              dom.dockIdleHint.textContent = 'Связка 3 завершена · переходи к заминке!';
+              dom.dockCooldownQuick.hidden = false;
+              dom.cooldownBar.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            } else if (ss.isFinal && setNum === 1) {
+              startCountdown(ss.interRest, 'Отдых 45с · перед 2-м подходом', 'rest');
+            } else if (setNum === 1) {
+              const floorMsg = ss.stayOnFloorHint ? 'Отдых 60с на полу · 2-й подход' : 'Отдых 60с · перед 2-м подходом';
+              startCountdown(ss.interRest, floorMsg, 'rest');
+            } else {
+              const nextSs = wk.supersets[ssIdx + 1];
+              const transMsg = ss.stayOnFloorHint
+                ? 'Встань с гантелями · 60с до ' + nextSs.title.split('·')[0].trim()
+                : 'Отдых 60с · далее ' + nextSs.title.split('·')[0].trim();
+              startCountdown(ss.interRest, transMsg, 'rest');
+            }
+          }
+        }
+
+        renderWorkout();
+      }
+
+      /* ============================================================
+         10. MODALS (PROGRESSION, SUMMARY, DIAGRAM LIGHTBOX)
+         ============================================================ */
+      function openModal(el) {
+        el.hidden = false;
+      }
+
+      function closeModal(el) {
+        el.hidden = true;
+      }
+
+      function openSummaryModal() {
+        const done = getCompletedSetCount(state.activeComplex);
+        const nextComplex = state.activeComplex === 'A' ? 'B' : 'A';
+        state.lastCompleted = state.activeComplex;
+        persistState();
+
+        dom.sumComplex.textContent = state.activeComplex;
+        dom.sumSets.textContent = done + '/12';
+        dom.sumTime.textContent = formatClock(state.sessionElapsedSec);
+        dom.bumpLabel.textContent = 'Отжимания (' + state.pushupTarget + ' повт.) оба подхода чисто?';
+        dom.bumpPushupBtn.textContent = '+1 к цели (' + (state.pushupTarget + 1) + ')';
+        dom.bumpPushupBtn.disabled = false;
+        dom.nextRecommendText.textContent = 'Следующая по графику: Комплекс ' + nextComplex;
+        dom.summaryNextBtn.textContent = 'Переключить на Комплекс ' + nextComplex;
+
+        updateProgressUI();
+        openModal(dom.summaryModal);
+      }
+
+      function openDiagramModal(ssIdx, exIdx) {
+        const ex = WORKOUTS[state.activeComplex].supersets[ssIdx].exercises[exIdx];
+        dom.diagramModalTitle.textContent = ex.name;
+        dom.diagramModalCanvas.innerHTML = DIAGRAMS[ex.diagram] ? DIAGRAMS[ex.diagram]() : '';
+        dom.diagramModalCues.innerHTML = ex.cues.map(function (c) {
+          return '<li>' + c + '</li>';
+        }).join('') + '<li>' + ex.tip + '</li>';
+        openModal(dom.diagramModal);
+      }
+
+      /* ============================================================
+         11. EVENT LISTENERS
+         ============================================================ */
+      dom.tabA.addEventListener('click', function () {
+        if (state.activeComplex === 'A') return;
+        state.activeComplex = 'A';
+        persistState();
+        renderWorkout();
+      });
+
+      dom.tabB.addEventListener('click', function () {
+        if (state.activeComplex === 'B') return;
+        state.activeComplex = 'B';
+        persistState();
+        renderWorkout();
+      });
+
+      dom.pushupDec.addEventListener('click', function () {
+        if (state.pushupTarget <= 1) return;
+        state.pushupTarget -= 1;
+        persistState();
+        renderWorkout();
+      });
+
+      dom.pushupInc.addEventListener('click', function () {
+        if (state.pushupTarget >= 50) return;
+        state.pushupTarget += 1;
+        persistState();
+        renderWorkout();
+      });
+
+      dom.resetBtn.addEventListener('click', function () {
+        const done = getCompletedSetCount(state.activeComplex);
+        if (done > 0 && !window.confirm('Сбросить отметки комплекса ' + state.activeComplex + ' и секундомер?')) {
+          return;
+        }
+        state.checks[state.activeComplex] = {};
+        state.warmupDone = false;
+        state.cooldownDone = false;
+        dom.dockIdleHint.textContent = 'Таймер отдыха · старт по чекбоксу или вручную';
+        stopCountdown(false);
+        stopTempo();
+        stopSessionClock(true);
+        persistState();
+        renderWorkout();
+      });
+
+      dom.soundToggleBtn.addEventListener('click', function () {
+        state.soundEnabled = !state.soundEnabled;
+        persistState();
+        updateSoundUI();
+        if (state.soundEnabled) playTone(560, 0.07, 0.08, 'sine');
+      });
+
+      dom.progressionBtn.addEventListener('click', function () {
+        openModal(dom.progressionModal);
+      });
+
+      dom.tempoToggleBtn.addEventListener('click', function () {
+        const willOpen = dom.tempoBar.hidden;
+        dom.tempoBar.hidden = !willOpen;
+        dom.tempoToggleBtn.classList.toggle('is-active', willOpen);
+        dom.tempoToggleBtn.setAttribute('aria-expanded', String(willOpen));
+        if (!willOpen && tempo.running) stopTempo();
+      });
+
+      dom.tempoBar.addEventListener('click', function (e) {
+        const btn = e.target.closest('.tempo-preset-btn');
+        if (!btn) return;
+        setTempoPreset(btn.getAttribute('data-tempo'));
+      });
+
+      dom.tempoStartStopBtn.addEventListener('click', function () {
+        if (tempo.running) {
+          stopTempo();
+        } else {
+          startTempo();
+        }
+      });
+
+      dom.warmupToggleBtn.addEventListener('click', function () {
+        const willOpen = dom.warmupList.hidden;
+        dom.warmupList.hidden = !willOpen;
+        dom.warmupToggleBtn.setAttribute('aria-expanded', String(willOpen));
+      });
+
+      dom.warmupStartBtn.addEventListener('click', function () {
+        startCountdown(180, 'Разминка · плечи, таз, присед, отжим.', 'warmup');
+      });
+
+      dom.cooldownStartBtn.addEventListener('click', function () {
+        startCountdown(120, 'Заминка · спокойная ходьба', 'cooldown');
+      });
+
+      dom.finishWorkoutBtn.addEventListener('click', function () {
+        stopCountdown(false);
+        stopTempo();
+        openSummaryModal();
+      });
+
+      /* Delegated events inside workout cards */
+      dom.workoutContainer.addEventListener('click', function (e) {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const action = btn.getAttribute('data-action');
+        const exId = btn.getAttribute('data-ex-id');
+
+        if (action === 'toggle-set') {
+          const ssIdx = Number(btn.getAttribute('data-ss-idx'));
+          const exIdx = Number(btn.getAttribute('data-ex-idx'));
+          const setNum = Number(btn.getAttribute('data-set-num'));
+          handleSetToggle(ssIdx, exIdx, setNum, exId);
+        } else if (action === 'toggle-tip') {
+          state.openTips[exId] = !state.openTips[exId];
+          renderWorkout();
+        } else if (action === 'pause-svg') {
+          state.pausedDiagrams[exId] = !state.pausedDiagrams[exId];
+          renderWorkout();
+        } else if (action === 'expand-svg') {
+          const ssIdx = Number(btn.getAttribute('data-ss-idx'));
+          const exIdx = Number(btn.getAttribute('data-ex-idx'));
+          openDiagramModal(ssIdx, exIdx);
+        } else if (action === 'use-tempo') {
+          openTempoWithPreset(btn.getAttribute('data-tempo'));
+        }
+      });
+
+      /* Dock Quick Timers & Controls */
+      dom.dockIdle.addEventListener('click', function (e) {
+        const btn = e.target.closest('.qt-btn');
+        if (!btn) return;
+        const sec = Number(btn.getAttribute('data-quick'));
+        const lbl = btn.getAttribute('data-label') || 'Отдых';
+        const kind = sec === 120 ? 'cooldown' : 'rest';
+        startCountdown(sec, lbl, kind);
+      });
+
+      dom.timerMinusBtn.addEventListener('click', function () { adjustCountdown(-15); });
+      dom.timerPlusBtn.addEventListener('click', function () { adjustCountdown(15); });
+      dom.timerPauseBtn.addEventListener('click', togglePauseCountdown);
+      dom.timerSkipBtn.addEventListener('click', function () { stopCountdown(false); });
+
+      /* Summary Modal Push-up Quick Bump */
+      dom.bumpPushupBtn.addEventListener('click', function () {
+        if (state.pushupTarget < 50) {
+          state.pushupTarget += 1;
+          persistState();
+          renderWorkout();
+          dom.bumpPushupBtn.textContent = 'Цель: ' + state.pushupTarget + ' ✓';
+          dom.bumpPushupBtn.disabled = true;
+        }
+      });
+
+      dom.summaryNextBtn.addEventListener('click', function () {
+        const nextComplex = state.activeComplex === 'A' ? 'B' : 'A';
+        state.checks[state.activeComplex] = {};
+        state.activeComplex = nextComplex;
+        state.warmupDone = false;
+        state.cooldownDone = false;
+        stopCountdown(false);
+        stopTempo();
+        stopSessionClock(true);
+        persistState();
+        renderWorkout();
+        closeModal(dom.summaryModal);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      dom.summaryDoneBtn.addEventListener('click', function () {
+        closeModal(dom.summaryModal);
+      });
+
+      /* Modal close handlers & Escape key */
+      document.addEventListener('click', function (e) {
+        const closeBtn = e.target.closest('[data-close-modal]');
+        if (closeBtn) {
+          const id = closeBtn.getAttribute('data-close-modal');
+          const el = document.getElementById(id);
+          if (el) closeModal(el);
+          return;
+        }
+        if (e.target.classList && e.target.classList.contains('modal-backdrop')) {
+          closeModal(e.target);
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeModal(dom.progressionModal);
+          closeModal(dom.summaryModal);
+          closeModal(dom.diagramModal);
+        }
+      });
+
+      /* ============================================================
+         12. INITIAL BOOT & SERVICE WORKER REGISTRATION
+         ============================================================ */
+      updateSoundUI();
+      setTempoPreset('3-1-1');
+      renderWorkout();
+
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible' && isAnyTimerRunning()) {
+          requestWakeLock();
+        }
+      });
+
+      window.addEventListener('load', function () {
+        try {
+          if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+            navigator.serviceWorker.register('./sw.js').catch(function () {});
+          }
+        } catch (err) {
+          /* Ignore SW registration failures */
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
