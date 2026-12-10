@@ -47,6 +47,10 @@
       padding: 0;
     }
 
+    [hidden] {
+      display: none !important;
+    }
+
     html {
       background-color: var(--bg);
       color: var(--text);
@@ -65,7 +69,7 @@
       line-height: 1.45;
       overflow-x: hidden;
       overscroll-behavior-y: none;
-      padding-bottom: calc(136px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
     }
 
     .tabular {
@@ -103,11 +107,11 @@
     .topbar-inner {
       max-width: 1040px;
       margin: 0 auto;
-      padding: 12px max(16px, env(safe-area-inset-right, 0px)) 12px max(16px, env(safe-area-inset-left, 0px));
+      padding: 10px max(14px, env(safe-area-inset-right, 0px)) 10px max(14px, env(safe-area-inset-left, 0px));
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .brand {
@@ -115,6 +119,8 @@
       align-items: center;
       gap: 10px;
       min-width: 0;
+      flex: 1;
+      overflow: hidden;
     }
 
     .brand-mark {
@@ -129,30 +135,27 @@
     }
 
     .brand-title {
-      font-size: 1.25rem;
+      font-size: 1.1875rem;
       font-weight: 800;
       letter-spacing: -0.03em;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       line-height: 1.1;
     }
 
     .session-clock {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background-color: var(--surface-elevated);
-      border: 1px solid var(--border);
       font-size: var(--text-sm);
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text-muted);
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .session-clock.active {
       color: var(--accent);
-      border-color: rgba(200, 255, 46, 0.35);
     }
 
     .topbar-actions {
@@ -163,8 +166,8 @@
     }
 
     .icon-btn {
-      min-height: 40px;
-      min-width: 40px;
+      min-height: 38px;
+      min-width: 38px;
       padding: 0 12px;
       border-radius: 10px;
       background-color: var(--surface);
@@ -176,7 +179,15 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
+      flex-shrink: 0;
       transition: background-color 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease), transform 140ms var(--ease);
+    }
+
+    .icon-btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      display: block;
     }
 
     .icon-btn:hover {
@@ -206,19 +217,31 @@
     .app-shell {
       max-width: 1040px;
       margin: 0 auto;
-      padding: 16px max(16px, env(safe-area-inset-right, 0px)) 24px max(16px, env(safe-area-inset-left, 0px));
+      padding: 12px max(14px, env(safe-area-inset-right, 0px)) 20px max(14px, env(safe-area-inset-left, 0px));
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 12px;
     }
 
-    /* Control Row: Complex Switcher + Pushup Target + Reset */
-    .control-row {
+    /* Unified Top Utility Cluster */
+    .top-cluster {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 760px) {
+      .top-cluster {
+        flex-direction: row;
+        align-items: stretch;
+        gap: 12px;
+      }
+      .top-cluster .segmented {
+        flex: 0 0 320px;
+      }
+      .top-cluster .utility-strip {
+        flex: 1;
+      }
     }
 
     .segmented {
@@ -227,15 +250,13 @@
       background-color: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 4px;
-      gap: 4px;
-      flex: 1 1 280px;
-      max-width: 380px;
+      padding: 3px;
+      gap: 3px;
     }
 
     .seg-btn {
-      min-height: 44px;
-      padding: 8px 14px;
+      min-height: 40px;
+      padding: 6px 12px;
       border-radius: 9px;
       font-size: var(--text-body);
       font-weight: 700;
@@ -243,7 +264,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       transition: background-color 180ms var(--ease), color 180ms var(--ease), transform 140ms var(--ease);
     }
 
@@ -269,28 +290,34 @@
       background-color: var(--accent-ink);
     }
 
-    .control-right {
+    /* Compact Unified Utility + Progress Strip */
+    .utility-strip {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 9px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .utility-top {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 8px;
-      flex-wrap: wrap;
     }
 
     .pushup-stepper {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 4px 6px 4px 12px;
-      min-height: 52px;
     }
 
     .stepper-label {
       font-size: var(--text-sm);
       color: var(--text-muted);
-      font-weight: 500;
+      font-weight: 600;
       white-space: nowrap;
     }
 
@@ -301,11 +328,11 @@
     }
 
     .step-btn {
-      width: 36px;
-      height: 36px;
+      width: 32px;
+      height: 32px;
       border-radius: 8px;
       background-color: var(--surface-elevated);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       color: var(--text);
       font-size: var(--text-heading);
       font-weight: 700;
@@ -324,71 +351,74 @@
     }
 
     .stepper-val {
-      min-width: 28px;
+      min-width: 24px;
       text-align: center;
       font-size: var(--text-heading);
       font-weight: 800;
       color: var(--accent);
     }
 
+    .utility-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
     .reset-btn {
-      min-height: 52px;
-      padding: 0 14px;
-      border-radius: var(--radius-md);
-      background-color: var(--surface);
+      height: 32px;
+      min-width: 32px;
+      padding: 0 9px;
+      border-radius: 8px;
+      background-color: var(--surface-elevated);
       border: 1px solid var(--border);
       color: var(--text-muted);
       font-size: var(--text-sm);
       font-weight: 600;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      justify-content: center;
+      gap: 5px;
+      flex-shrink: 0;
       transition: color 160ms var(--ease), border-color 160ms var(--ease), background-color 160ms var(--ease);
     }
 
     .reset-btn:hover {
       color: var(--text);
       border-color: var(--border-strong);
-      background-color: var(--surface-elevated);
     }
 
-    /* Progress Strip */
-    .session-meta-bar {
+    .utility-bottom {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding: 12px 16px;
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
+      gap: 10px;
     }
 
     .meta-summary {
       font-size: var(--text-sm);
       color: var(--text-muted);
-    }
-
-    .meta-summary strong {
-      color: var(--text);
-      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
     }
 
     .progress-wrap {
       display: flex;
       align-items: center;
-      gap: 10px;
-      flex: 1 1 180px;
-      max-width: 300px;
+      gap: 8px;
+      flex: 1 1 90px;
+      max-width: 180px;
     }
 
     .progress-track {
       flex: 1;
-      height: 8px;
+      height: 6px;
       border-radius: 999px;
       background-color: var(--surface-elevated);
       overflow: hidden;
+      min-width: 44px;
     }
 
     .progress-fill {
@@ -424,18 +454,18 @@
     }
 
     .phase-header {
-      padding: 14px 16px;
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      gap: 10px;
+      flex-wrap: nowrap;
     }
 
     .phase-info {
       display: flex;
-      align-items: center;
-      gap: 10px;
+      align-items: baseline;
+      gap: 8px;
       min-width: 0;
     }
 
@@ -443,17 +473,61 @@
       font-size: var(--text-heading);
       font-weight: 700;
       letter-spacing: -0.02em;
+      white-space: nowrap;
     }
 
     .phase-sub {
       font-size: var(--text-sm);
       color: var(--text-muted);
+      white-space: nowrap;
     }
 
     .phase-controls {
       display: flex;
       align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .warmup-bar .primary-pill-btn,
+    .warmup-bar .secondary-pill-btn {
+      min-height: 36px;
+      padding: 0 12px;
+      font-size: var(--text-sm);
+    }
+
+    .cooldown-card {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cooldown-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cooldown-sub {
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      margin-top: -4px;
+    }
+
+    .cooldown-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
+    }
+
+    .cooldown-actions .primary-pill-btn,
+    .cooldown-actions .secondary-pill-btn {
+      min-height: 46px;
+      justify-content: center;
+      width: 100%;
+      font-size: var(--text-body);
     }
 
     .primary-pill-btn {
@@ -708,15 +782,15 @@
       min-height: 158px;
     }
 
-    .ex-visual svg {
+    .ex-visual > svg {
       width: 100%;
       max-width: 240px;
-      height: 146px;
+      height: 142px;
       display: block;
     }
 
-    .ex-visual.is-paused svg *,
-    .ex-visual.is-paused svg {
+    .ex-visual.is-paused > svg *,
+    .ex-visual.is-paused > svg {
       animation-play-state: paused !important;
     }
 
@@ -725,19 +799,30 @@
       top: 8px;
       right: 8px;
       display: flex;
-      gap: 4px;
+      gap: 6px;
+      z-index: 2;
     }
 
     .visual-tool-btn {
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       border-radius: 8px;
-      background-color: rgba(21, 24, 28, 0.85);
+      background-color: rgba(21, 24, 28, 0.88);
       border: 1px solid var(--border);
       color: var(--text-muted);
       display: grid;
       place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
       transition: color 150ms var(--ease), border-color 150ms var(--ease);
+    }
+
+    .visual-tool-btn svg {
+      width: 15px;
+      height: 15px;
+      max-width: none;
+      display: block;
+      flex-shrink: 0;
     }
 
     .visual-tool-btn:hover {
@@ -937,44 +1022,49 @@
     .timer-dock-inner {
       max-width: 1040px;
       margin: 0 auto;
-      padding: 10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px));
+      padding: 10px max(14px, env(safe-area-inset-right, 0px)) 10px max(14px, env(safe-area-inset-left, 0px));
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .dock-idle {
       width: 100%;
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 10px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
     }
 
     .dock-idle-label {
       font-size: var(--text-sm);
       color: var(--text-muted);
-      font-weight: 600;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .quick-timers {
       display: flex;
       align-items: center;
       gap: 6px;
-      flex-wrap: wrap;
+      flex: 1;
+      min-width: 0;
     }
 
     .qt-btn {
-      min-height: 42px;
-      padding: 0 13px;
+      min-height: 44px;
+      padding: 0 10px;
       border-radius: 10px;
       background-color: var(--surface-elevated);
       border: 1px solid var(--border-strong);
       color: var(--text);
       font-size: var(--text-body);
       font-weight: 700;
+      flex: 1;
+      text-align: center;
+      white-space: nowrap;
       transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease), transform 120ms var(--ease);
     }
 
@@ -1380,8 +1470,21 @@
 
     @media (max-width: 560px) {
       .btn-label-desktop { display: none; }
-      .brand-title { font-size: 1.125rem; }
-      .timer-context { max-width: 170px; }
+      .icon-btn { width: 38px; height: 38px; padding: 0; }
+      .brand-title { font-size: 1.0625rem; }
+      .app-shell { gap: 10px; padding-top: 10px; }
+      .superset-section { gap: 8px; }
+      .superset-head { padding-top: 2px; gap: 6px; }
+      .ex-visual { min-height: 132px; padding: 6px 10px 4px; }
+      .ex-visual > svg { height: 124px; }
+      .ex-body { padding: 12px 14px 14px; gap: 10px; }
+      .set-btn { min-height: 46px; }
+      .dock-active { flex-direction: column; align-items: stretch; gap: 8px; }
+      .ring-wrap, .ring-wrap svg { width: 46px; height: 46px; }
+      .timer-digits { font-size: 1.375rem; }
+      .timer-context { max-width: none; }
+      .timer-controls { display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; }
+      .t-ctrl-btn { padding: 0 6px; min-height: 40px; }
       .summary-stats { grid-template-columns: 1fr; }
     }
 
@@ -1409,7 +1512,6 @@
           </svg>
         </div>
         <h1 class="brand-title">Силовая 2×4 кг</h1>
-        <span id="sessionClock" class="session-clock tabular" title="Время тренировки">00:00</span>
       </div>
 
       <div class="topbar-actions">
@@ -1446,8 +1548,8 @@
   </header>
 
   <main class="app-shell">
-    <!-- Top Controls: Complex Switcher + Push-up Target + Reset -->
-    <section class="control-row" aria-label="Выбор комплекса и цели">
+    <!-- Top Cluster: Complex Switcher + Compact Utility/Progress Strip -->
+    <section class="top-cluster" aria-label="Выбор комплекса, цель и прогресс">
       <div class="segmented" role="tablist" aria-label="Комплекс">
         <button id="tabA" type="button" class="seg-btn" role="tab" aria-selected="true" data-complex="A">
           <span>Комплекс A</span>
@@ -1459,34 +1561,38 @@
         </button>
       </div>
 
-      <div class="control-right">
-        <div class="pushup-stepper" aria-label="Цель отжиманий">
-          <span class="stepper-label">Отжимания</span>
-          <div class="stepper-controls">
-            <button id="pushupDec" type="button" class="step-btn" aria-label="Уменьшить цель отжиманий">-</button>
-            <span id="pushupVal" class="stepper-val tabular">4</span>
-            <button id="pushupInc" type="button" class="step-btn" aria-label="Увеличить цель отжиманий">+</button>
+      <div class="utility-strip">
+        <div class="utility-top">
+          <div class="pushup-stepper" aria-label="Цель отжиманий">
+            <span class="stepper-label">Отжимания</span>
+            <div class="stepper-controls">
+              <button id="pushupDec" type="button" class="step-btn" aria-label="Уменьшить цель отжиманий">-</button>
+              <span id="pushupVal" class="stepper-val tabular">4</span>
+              <button id="pushupInc" type="button" class="step-btn" aria-label="Увеличить цель отжиманий">+</button>
+            </div>
+          </div>
+
+          <div class="utility-right">
+            <span id="sessionClock" class="session-clock tabular" title="Время тренировки">00:00</span>
+            <button id="resetBtn" type="button" class="reset-btn" title="Сбросить отметки текущей тренировки" aria-label="Сбросить тренировку">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+                <path d="M3 3v5h5"/>
+              </svg>
+              <span class="btn-label-desktop">Сброс</span>
+            </button>
           </div>
         </div>
 
-        <button id="resetBtn" type="button" class="reset-btn" title="Сбросить отметки текущей тренировки">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
-            <path d="M3 3v5h5"/>
-          </svg>
-          <span>Сброс</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- Session Meta & Progress Bar -->
-    <section class="session-meta-bar" aria-label="Прогресс тренировки">
-      <div id="metaSummary" class="meta-summary"></div>
-      <div class="progress-wrap">
-        <div class="progress-track" aria-hidden="true">
-          <div id="progressFill" class="progress-fill"></div>
+        <div class="utility-bottom">
+          <div id="metaSummary" class="meta-summary"></div>
+          <div class="progress-wrap">
+            <div class="progress-track" aria-hidden="true">
+              <div id="progressFill" class="progress-fill"></div>
+            </div>
+            <span id="progressCount" class="progress-count tabular">0 / 12</span>
+          </div>
         </div>
-        <span id="progressCount" class="progress-count tabular">0 / 12</span>
       </div>
     </section>
 
@@ -1513,19 +1619,19 @@
       </div>
     </section>
 
-    <!-- Warm-up Bar -->
-    <section id="warmupBar" class="phase-bar" aria-label="Разминка">
+    <!-- Warm-up Bar (Collapsed by Default) -->
+    <section id="warmupBar" class="phase-bar warmup-bar" aria-label="Разминка">
       <div class="phase-header">
         <div class="phase-info">
           <h2 class="phase-title">Разминка</h2>
-          <span class="phase-sub tabular">3:00 · суставы и пульс</span>
+          <span class="phase-sub tabular">3:00</span>
         </div>
         <div class="phase-controls">
-          <button id="warmupToggleBtn" type="button" class="secondary-pill-btn" aria-expanded="true" aria-controls="warmupList">Состав</button>
-          <button id="warmupStartBtn" type="button" class="primary-pill-btn tabular">Старт 3:00</button>
+          <button id="warmupToggleBtn" type="button" class="secondary-pill-btn" aria-expanded="false" aria-controls="warmupList">Состав</button>
+          <button id="warmupStartBtn" type="button" class="primary-pill-btn tabular">Старт</button>
         </div>
       </div>
-      <div id="warmupList" class="warmup-list">
+      <div id="warmupList" class="warmup-list" hidden>
         <span class="warmup-item">Вращения плеч</span>
         <span class="warmup-item">Таз и повороты корпуса</span>
         <span class="warmup-item">6-8 приседаний без веса</span>
@@ -1537,16 +1643,15 @@
     <div id="workoutContainer"></div>
 
     <!-- Cool-down & Finish Section -->
-    <section id="cooldownBar" class="phase-bar" aria-label="Заминка и завершение">
-      <div class="phase-header">
-        <div class="phase-info">
-          <h2 class="phase-title">Заминка</h2>
-          <span class="phase-sub tabular">2:00 · спокойная ходьба и расслабление</span>
-        </div>
-        <div class="phase-controls">
-          <button id="cooldownStartBtn" type="button" class="secondary-pill-btn tabular">Старт 2:00</button>
-          <button id="finishWorkoutBtn" type="button" class="primary-pill-btn">Завершить</button>
-        </div>
+    <section id="cooldownBar" class="phase-bar cooldown-card" aria-label="Заминка и завершение">
+      <div class="cooldown-top">
+        <h2 class="phase-title">Заминка</h2>
+        <span class="phase-sub tabular">2:00</span>
+      </div>
+      <p class="cooldown-sub">Спокойная ходьба и расслабление</p>
+      <div class="cooldown-actions">
+        <button id="cooldownStartBtn" type="button" class="secondary-pill-btn tabular">Старт 2:00</button>
+        <button id="finishWorkoutBtn" type="button" class="primary-pill-btn">Завершить</button>
       </div>
     </section>
   </main>
@@ -1555,12 +1660,12 @@
   <aside id="timerDock" class="timer-dock" aria-label="Таймер отдыха">
     <div class="timer-dock-inner">
       <div id="dockIdle" class="dock-idle">
-        <span id="dockIdleHint" class="dock-idle-label">Таймер отдыха · старт по чекбоксу или вручную</span>
+        <span id="dockIdleHint" class="dock-idle-label">Отдых</span>
         <div class="quick-timers">
           <button type="button" class="qt-btn tabular" data-quick="30" data-label="Пауза внутри связки">30 с</button>
           <button type="button" class="qt-btn tabular" data-quick="45" data-label="Отдых в связке 3">45 с</button>
           <button type="button" class="qt-btn tabular" data-quick="60" data-label="Отдых между подходами">60 с</button>
-          <button id="dockCooldownQuick" type="button" class="qt-btn highlight tabular" data-quick="120" data-label="Заминка · спокойная ходьба" hidden>Заминка 2:00</button>
+          <button id="dockCooldownQuick" type="button" class="qt-btn highlight tabular" data-quick="120" data-label="Заминка · спокойная ходьба" hidden>2:00</button>
         </div>
       </div>
 
@@ -2812,8 +2917,8 @@
 
         const wk = WORKOUTS[state.activeComplex];
         const nextRec = state.lastCompleted === 'A' ? 'B' : (state.lastCompleted === 'B' ? 'A' : 'A');
-        const nextSuffix = state.lastCompleted ? (' · последняя: ' + state.lastCompleted) : '';
-        dom.metaSummary.innerHTML = '<strong>' + wk.name + '</strong> · ' + wk.durationLabel + nextSuffix;
+        const shortMeta = state.activeComplex === 'A' ? '20-24 мин · 2 спуска' : '22-25 мин · 1 спуск';
+        dom.metaSummary.textContent = shortMeta;
 
         dom.nextDotA.hidden = !(state.lastCompleted && nextRec === 'A');
         dom.nextDotB.hidden = !(state.lastCompleted && nextRec === 'B');
@@ -2824,14 +2929,12 @@
         const finalSetDone = Boolean(state.checks[state.activeComplex][finalEx.id + ':2']);
         dom.cooldownBar.classList.toggle('is-highlighted', finalSetDone && !state.cooldownDone);
         dom.dockCooldownQuick.hidden = !finalSetDone;
-        dom.dockIdleHint.textContent = finalSetDone
-          ? 'Связка 3 завершена · переходи к заминке!'
-          : 'Таймер отдыха · старт по чекбоксу или вручную';
+        dom.dockIdleHint.textContent = finalSetDone ? 'Заминка' : 'Отдых';
       }
 
       function updatePhaseBars() {
         dom.warmupBar.classList.toggle('is-done', state.warmupDone);
-        dom.warmupStartBtn.textContent = state.warmupDone ? 'Повторить 3:00' : 'Старт 3:00';
+        dom.warmupStartBtn.textContent = state.warmupDone ? 'Ещё раз' : 'Старт';
         dom.cooldownBar.classList.toggle('is-done', state.cooldownDone);
         dom.cooldownStartBtn.textContent = state.cooldownDone ? 'Повторить 2:00' : 'Старт 2:00';
       }
@@ -2958,7 +3061,7 @@
               /* SS3 Set 2 -> NO 45s rest! Immediately prompt Cool-down 2:00 */
               if (timer.active) stopCountdown(false);
               playFinishChime();
-              dom.dockIdleHint.textContent = 'Связка 3 завершена · переходи к заминке!';
+              dom.dockIdleHint.textContent = 'Заминка';
               dom.dockCooldownQuick.hidden = false;
               dom.cooldownBar.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             } else if (ss.isFinal && setNum === 1) {
@@ -3058,7 +3161,7 @@
         state.checks[state.activeComplex] = {};
         state.warmupDone = false;
         state.cooldownDone = false;
-        dom.dockIdleHint.textContent = 'Таймер отдыха · старт по чекбоксу или вручную';
+        dom.dockIdleHint.textContent = 'Отдых';
         stopCountdown(false);
         stopTempo();
         stopSessionClock(true);

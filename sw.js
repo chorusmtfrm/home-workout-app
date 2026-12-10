@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'silovaya-pwa-v1';
+const CACHE_NAME = 'workout-pwa-v2';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -43,6 +43,32 @@ self.addEventListener('fetch', function (event) {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
+  const isHtmlNav = req.mode === 'navigate' ||
+    url.pathname.endsWith('/') ||
+    url.pathname.endsWith('/index.html');
+
+  if (isHtmlNav) {
+    /* Network-first for HTML/navigation so updates appear immediately while staying offline-capable */
+    event.respondWith(
+      fetch(req).then(function (networkRes) {
+        if (networkRes && networkRes.status === 200) {
+          const copy = networkRes.clone();
+          caches.open(CACHE_NAME).then(function (cache) {
+            cache.put('./index.html', copy.clone());
+            cache.put(req, copy);
+          });
+        }
+        return networkRes;
+      }).catch(function () {
+        return caches.match(req, { ignoreSearch: true }).then(function (cached) {
+          return cached || caches.match('./index.html');
+        });
+      })
+    );
+    return;
+  }
+
+  /* Cache-first for static icons and manifest */
   event.respondWith(
     caches.match(req, { ignoreSearch: true }).then(function (cached) {
       if (cached) return cached;
@@ -54,11 +80,6 @@ self.addEventListener('fetch', function (event) {
           });
         }
         return networkRes;
-      }).catch(function () {
-        if (req.mode === 'navigate') {
-          return caches.match('./index.html');
-        }
-        return undefined;
       });
     })
   );
