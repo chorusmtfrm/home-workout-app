@@ -30,7 +30,7 @@ const ExerciseMotion = (() => {
     return polar(polar([x,-lift],rotation-90,9),rotation+180,19);
   }
   const notes = {
-    incline:['Упрись ладонями в устойчивый стол. Вытянись от пяток до макушки.','Согни локти назад и немного в стороны. Приблизь грудь к краю стола.','Оттолкнись ладонями. Грудь и таз поднимаются вместе.'],
+    'floor-pushup':['Поставь ладони чуть шире плеч. Упрись носками в пол и напряги живот.','Веди локти назад и слегка в стороны. Опусти грудь к полу, не провисая в пояснице.','Оттолкнись ладонями. Грудь и таз поднимаются вместе.'],
     squat:['Прижми гантель к груди. Поставь стопы примерно на ширине плеч.','Согни колени и тазобедренные суставы. Пятки остаются на полу.','Надави всей стопой на пол и встань. Колени движутся по линии носков.'],
     'bent-over-row':['Наклонись от таза и слегка согни колени. Гантели под плечами.','Тяни локти назад вдоль боков. Сохраняй наклон корпуса.','Плавно выпрями руки, сохраняя спину ровной.'],
     'lateral-raise':['Опусти плечи и немного согни локти. Держи кисти прямо.','Веди локти в стороны и чуть вперёд до уровня плеч или ниже.','Опускай руки без рывка. Сохраняй угол в локтях.'],
@@ -48,18 +48,19 @@ const ExerciseMotion = (() => {
     let legs, arms, table, mat=false, front=false, center=8, height=202, width=145;
     let s, headTilt;
     const floorMove = id==='deadbug'||id==='single-leg-bridge';
-    if (id==='incline') {
-      center=68; height=184; width=207;
-      table=[92,-78,66];
-      a=toe(0,48);
-      const axis=-54.85+21.05*t;
+    if (id==='floor-pushup') {
+      center=87; height=105; width=226;
+      // Keep toes and palms planted as the heels travel forward slightly.
+      const footAngle=60+26*t;
+      a=toe(0,footAngle);
+      const axis=-17.2+15.3*t;
       h=polar(a,axis,89);
       tilt=90+axis;
       s=polar(h,axis,56);
-      const w=[96,-82];
-      // Elbows travel partly out of the side plane at the bottom.
-      const e=joint(s,w,32-5*t,28-5*t,1);
-      legs=[leg(h,polar(a,axis,44),a,48)];
+      const w=[133,-4];
+      // The arms shorten in side projection as the elbows move outwards.
+      const e=joint(s,w,32-6*t,28-5*t,1);
+      legs=[leg(h,polar(a,axis,44),a,footAngle)];
       arms=[arm(s,e,w,'palm')];
     } else if (floorMove) {
       mat=true; s=[0,-14]; height=108;
@@ -172,7 +173,7 @@ const ExerciseMotion = (() => {
   const routes=new Map();
   function track(id,p,alternate) {
     switch (id) {
-      case 'incline': return [p.s];
+      case 'floor-pushup': return [p.s];
       case 'single-leg-bridge':
       case 'staggered-rdl':
       case 'squat': return [p.h];

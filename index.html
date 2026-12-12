@@ -399,7 +399,7 @@
             <span class="stepper-label">Цель отжиманий</span>
             <div class="stepper-controls">
               <button id="pushupDec" type="button" class="step-btn" aria-label="Уменьшить цель отжиманий">-</button>
-              <span id="pushupVal" class="stepper-val tabular">6</span>
+              <span id="pushupVal" class="stepper-val tabular">2</span>
               <button id="pushupInc" type="button" class="step-btn" aria-label="Увеличить цель отжиманий">+</button>
             </div>
           </div>
@@ -428,9 +428,10 @@
       </div>
       <ol class="rule-list">
         <li><strong>Недели 3–4.</strong> Пн A, ср B, пт A. На следующей неделе начни с B. Между занятиями оставляй хотя бы день отдыха. Если усталость накапливается, сделай два занятия в неделю.</li>
-        <li><strong>Как выполнять.</strong> В каждой паре сделай первое упражнение, отдохни 45 с, сделай второе и отдохни 75–90 с. Повтори круг. При необходимости продли отдых. Для односторонних движений начни со слабой стороны и повтори столько же другой. Запиши число на одну сторону.</li>
-        <li><strong>Сила и рост мышц.</strong> Начни с нижней границы. Если оба подхода получились чисто и остался запас в два повтора, в следующий раз добавь один повтор. Если техника нарушается, упрости движение. При острой боли остановись.</li>
-        <li><strong>Отжимания.</strong> При максимуме 3–4 от пола попробуй 2 × 6 от устойчивого стола. Если после разминки легко сделать одно отжимание от пола, можешь начать с него и отдохнуть 90 с перед рабочими подходами. Если на столе не получается шесть с запасом, используй стену. После двух уверенных занятий по 2 × 12 попробуй более низкую устойчивую опору и верни цель к 6. Сравнивай результаты на одинаковой высоте.</li>
+        <li><strong>Первая пара.</strong> Сделай один подход отжиманий от пола. Через 45 с переходи к приседаниям в A или мосту в B. Повтори только это второе упражнение после 90 с отдыха.</li>
+        <li><strong>Остальные пары.</strong> Чередуй упражнения два круга. Отдыхай 45 с между упражнениями и 75–90 с между кругами. При необходимости продли отдых. Для односторонних движений начни со слабой стороны и повтори столько же другой. Запиши число на одну сторону.</li>
+        <li><strong>Отжимания.</strong> Начни с 1 подхода по 2 повтора. Если второй повтор даётся с трудом, остановись на одном. Когда на двух тренировках подряд выполнишь цель с запасом в два повтора, добавь один повтор.</li>
+        <li><strong>Остальные упражнения.</strong> Начни с нижней границы. Если оба подхода получились чисто и остался запас в два повтора, в следующий раз добавь один повтор. При острой боли остановись.</li>
         <li><strong>Когда 4 кг мало.</strong> Если дважды достиг верхней границы с запасом, добавь паузу в трудной точке. Когда и это легко, для дальнейшего роста силы пригодятся более тяжёлые регулируемые гантели.</li>
       </ol>
       <div class="nutrition-strip">
@@ -456,7 +457,7 @@
           <div class="stat-lbl">Комплекс</div>
         </div>
         <div class="stat-box">
-          <div id="sumSets" class="stat-val tabular">12/12</div>
+          <div id="sumSets" class="stat-val tabular">11/11</div>
           <div class="stat-lbl">Подходы</div>
         </div>
         <div class="stat-box">
@@ -466,7 +467,7 @@
       </div>
 
       <div class="bump-box">
-        <span id="bumpLabel">Отжимания оба подхода с запасом в 2 повтора?</span>
+        <span id="bumpLabel">Остался запас в два повтора?</span>
         <button id="bumpPushupBtn" type="button" class="primary-pill-btn tabular">+1 к цели</button>
       </div>
 
@@ -516,7 +517,7 @@
     </div>
   </div>
 
-  <script src="./motion.js"></script>
+  <script src="./exercise-motion.js"></script>
   <script>
     (function () {
       'use strict';
@@ -665,24 +666,22 @@
       const animation = ExerciseMotion.create();
 
       function pair(title, first, second, rest = 90) {
-        return { title, exercises: [first, second], intraRest: 45, interRest: rest,
-          cadence: '2 круга · 45 / ' + rest + ' с' };
+        return { title, exercises: [first, second], intraRest: 45, interRest: rest };
       }
 
-      function pushup(id) {
-        return {
-          id, name: 'Отжимания от стола', isPushup: true, diagram: 'incline',
-          meta: 'Свой вес · 6–12', tempo: '2-1-1',
-          cues: ['Упрись в устойчивый стол, который не скользит и не опрокидывается',
-            'Держи корпус прямо, локти под углом около 45°',
-            'Подведи грудь к краю и оттолкнись'],
-          tip: 'Тяжело сделать 6 с запасом? Попробуй от стены. Если легко, добавляй повторы до 12. Для практики после разминки можно сделать 1 чистое отжимание от пола и отдохнуть 90 с.'
-        };
-      }
+      // Logs and checks are scoped to A/B. The shared ID lets both use the same history.
+      const floorPushup = {
+        id: 'floor-pushup', name: 'Отжимания от пола', sets: 1, isPushup: true, diagram: 'floor-pushup',
+        meta: 'Свой вес', tempo: '2-1-1',
+        cues: ['Держи корпус прямо. Поднимай грудь и таз одновременно.',
+          'Ладони чуть шире плеч, опора на носки.',
+          'Сгибай локти назад и немного в стороны. Опускайся до комфортной глубины.'],
+        tip: 'Если второй повтор требует рывка или прогиба в пояснице, запиши один. Повторять подход во втором круге не нужно.'
+      };
 
       const WORKOUTS = {
         A: { id: 'A', supersets: [
-          pair('Грудь и ноги', pushup('a-incline'), {
+          pair('Грудь и ноги', floorPushup, {
             id: 'a-squat', name: 'Присед с гантелью у груди', reps: '10–15', diagram: 'squat',
             meta: '1 × 4 кг', tempo: '2-1-1',
             cues: ['Держи гантель двумя руками у груди', 'Колени направляй по линии носков', 'Сохраняй опору на всю стопу'],
@@ -712,7 +711,7 @@
           }, 75)
         ] },
         B: { id: 'B', supersets: [
-          pair('Грудь и ягодицы', pushup('b-incline'), {
+          pair('Грудь и ягодицы', floorPushup, {
             id: 'b-bridge', name: 'Ягодичный мост на одной ноге', reps: '8–12 / нога', diagram: 'single-leg-bridge',
             meta: 'Коврик · свой вес', tempo: '2-1-1', liftFirst: true,
             cues: ['Упрись пяткой в пол', 'Подними таз без прогиба в пояснице', 'Держи таз ровно, задержись наверху'],
@@ -758,7 +757,7 @@
       const state = {
         activeComplex: saved.activeComplex === 'A' || saved.activeComplex === 'B' ? saved.activeComplex : recommendedComplex,
         lastCompleted: saved.lastCompleted || null,
-        pushupTarget: Number.isInteger(saved.inclineTarget) && saved.inclineTarget >= 6 && saved.inclineTarget <= 12 ? saved.inclineTarget : 6,
+        pushupTarget: Number.isInteger(saved.floorTarget) && saved.floorTarget >= 1 && saved.floorTarget <= 12 ? saved.floorTarget : 2,
         soundEnabled: typeof saved.soundEnabled === 'boolean' ? saved.soundEnabled : true,
         checks: saved.checks && typeof saved.checks === 'object' ? saved.checks : { A: {}, B: {} },
         warmupDone: Boolean(saved.warmupDone),
@@ -783,7 +782,7 @@
           logs: state.logs, drafts: state.drafts, history: state.history,
           activeComplex: state.activeComplex,
           lastCompleted: state.lastCompleted,
-          inclineTarget: state.pushupTarget,
+          floorTarget: state.pushupTarget,
           soundEnabled: state.soundEnabled,
           checks: state.checks,
           warmupDone: state.warmupDone,
@@ -1214,8 +1213,12 @@
       }
 
       function orderedSets(id) {
-        return WORKOUTS[id].supersets.flatMap(ss => [1, 2].flatMap(round =>
-          ss.exercises.map(ex => ({key: ex.id + ':' + round, ex, round, ss}))));
+        return WORKOUTS[id].supersets.flatMap(ss => {
+          const rounds = Math.max(...ss.exercises.map(ex => ex.sets ?? 2));
+          return Array.from({length: rounds}, (_,i) => i + 1).flatMap(round =>
+            ss.exercises.filter(ex => round <= (ex.sets ?? 2))
+              .map(ex => ({key: ex.id + ':' + round, ex, round, ss})));
+        });
       }
 
       function renderJournal() {
@@ -1243,7 +1246,7 @@
 
         dom.tabA.setAttribute('aria-selected', String(state.activeComplex === 'A'));
         dom.tabB.setAttribute('aria-selected', String(state.activeComplex === 'B'));
-        dom.pushupDec.disabled = state.pushupTarget <= 6;
+        dom.pushupDec.disabled = state.pushupTarget <= 1;
         dom.pushupInc.disabled = state.pushupTarget >= 12;
         dom.pushupVal.textContent = String(state.pushupTarget);
         dom.cooldownStartBtn.disabled = !getCompletedSetCount(wk.id);
@@ -1255,16 +1258,17 @@
           ss.exercises.map((ex,j) => {
             const active = current?.ex === ex;
             const key = ex.id + ':';
-            const target = !checks[key+'1'] ? 1 : 2;
+            const rounds = steps.filter(step => step.ex === ex).map(step => step.round);
+            const target = rounds.find(n => !checks[key+n]) ?? rounds[rounds.length-1];
             return `<div class="exercise ${active?'active':''}">
               <button data-select="${key+target}" class="name"><small>0${2*i+j+1}</small>${ex.name}</button>
-              ${[1,2].map(n=>`<button data-select="${key+n}" aria-label="${ex.name}, подход ${n}"
+              ${rounds.map(n=>`<button data-select="${key+n}" aria-label="${ex.name}, подход ${n}"
                  class="number ${current?.key===key+n?'now':''} ${checks[key+n]?'checked':''}">${checks[key+n]?'✓':n}</button>`).join('')}
             </div>`;
           }).join('')).join('');
         updateProgressUI();
         updatePhaseBars();
-        $('round').textContent = current ? 'Пара ' + (wk.supersets.indexOf(current.ss)+1) + ' из 3  ·  Круг ' + current.round + ' из 2' : 'Все подходы выполнены';
+        $('round').textContent = current ? 'Пара ' + (wk.supersets.indexOf(current.ss)+1) + ' из 3 · Подход ' + current.round + ' из ' + (current.ex.sets ?? 2) : 'Все подходы выполнены';
         $('focus').classList.toggle('finished', !current);
 
         if (tempo.running) stopTempo();
@@ -1280,8 +1284,7 @@
           return;
         }
         const {key,ex,round,ss} = current;
-        const previous = state.history.find(entry => entry.logs[key] || (ex.isPushup && entry.logs[(wk.id==='A'?'b':'a')+'-incline:'+round]));
-        const last = previous?.logs[key] || (ex.isPushup && previous?.logs[(wk.id==='A'?'b':'a')+'-incline:'+round]);
+        const last = state.history.find(entry => entry.logs[key])?.logs[key];
         const target = ex.isPushup ? state.pushupTarget : parseInt(ex.reps,10);
         reps = state.logs[wk.id][key] || (ex.isPushup ? target : last || target);
         const next = steps.find(step => !checks[step.key] && step.key!==key);
@@ -1289,7 +1292,7 @@
         const perSide = ex.reps?.includes('/');
         dom.workoutContainer.innerHTML = `
           <div class="title"><h1>${ex.name}</h1>
-          <p>${ex.isPushup?'Свой вес':ex.meta} <i>·</i> Цель ${ex.isPushup?target:ex.reps}${perSide?'':' повт.'}</p></div>
+          <p>${ex.meta} <i>·</i> Цель ${ex.isPushup?target:ex.reps}${perSide?'':' повт.'}</p></div>
           <div class="stage">
             <canvas id="demo" role="img"></canvas>
             <button id="motion" aria-label="Остановить анимацию">Ⅱ</button>
@@ -1298,7 +1301,7 @@
           <p class="cue">${ex.cues[0]}</p>`;
         $('controls').innerHTML = `
           <div class="row counter"><div><strong>Повторы${perSide?' на сторону':''}</strong>
-          <small>${last?'В прошлый раз · '+last:'Оставь 2 в запасе'}</small></div>
+          <small>${last?'В прошлый раз · '+last:ex.isPushup?'Оставь 1–2 в запасе':'Оставь 2 в запасе'}</small></div>
           <div class="stepper"><button id="minus" aria-label="На один меньше">−</button>
           <input aria-label="Фактические повторы" id="reps" inputmode="numeric" maxlength="2" value="${reps}">
           <button id="plus" aria-label="На один больше">+</button></div></div>
@@ -1387,8 +1390,10 @@
           logs[key] = state.logs[id][key] || null;
           lines.push(ex.name + ' · № ' + round + ' · ' + (logs[key] || '✓'));
         }
-        const pushups = steps.filter(step => step.ex.isPushup);
-        const canRaise = done === steps.length && pushups.length && pushups.every(step => logs[step.key] >= state.pushupTarget);
+        const pushupKey = steps.find(step => step.ex.isPushup).key;
+        const previous = state.history.find(entry => entry.logs[pushupKey]);
+        const canRaise = done === steps.length && logs[pushupKey] >= state.pushupTarget &&
+          previous?.logs[pushupKey] >= state.pushupTarget;
         dom.bumpPushupBtn.parentElement.hidden = !canRaise || state.pushupTarget >= 12;
         state.history.unshift({id, date: Date.now(), seconds: state.sessionElapsedSec, done, total: steps.length, logs, lines});
         state.lastCompleted = id;
@@ -1400,7 +1405,7 @@
         dom.sumComplex.textContent = state.activeComplex;
         dom.sumSets.textContent = done + '/' + steps.length;
         dom.sumTime.textContent = formatClock(state.sessionElapsedSec);
-        dom.bumpLabel.textContent = 'Отжимания (' + state.pushupTarget + ' повт.) оба подхода с запасом в 2 повтора?';
+        dom.bumpLabel.textContent = 'На обеих тренировках оставалось ещё два чистых отжимания в запасе?';
         dom.bumpPushupBtn.textContent = '+1 к цели (' + (state.pushupTarget + 1) + ')';
         dom.bumpPushupBtn.disabled = false;
         dom.nextRecommendText.textContent = 'Следующая по графику: Комплекс ' + nextComplex;
@@ -1449,7 +1454,7 @@
       dom.tabB.addEventListener('click', () => switchWorkout('B'));
 
       dom.pushupDec.addEventListener('click', function () {
-        if (state.pushupTarget <= 6) return;
+        if (state.pushupTarget <= 1) return;
         state.pushupTarget -= 1;
         persistState();
         renderWorkout();
