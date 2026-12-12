@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'workout-pwa-v5';
+const CACHE_NAME = 'workout-pwa-v6';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -25,7 +25,7 @@ self.addEventListener('activate', function (event) {
     caches.keys().then(function (keys) {
       return Promise.all(
         keys.filter(function (key) {
-          return key !== CACHE_NAME;
+          return key.startsWith('workout-pwa-') && key !== CACHE_NAME;
         }).map(function (oldKey) {
           return caches.delete(oldKey);
         })
@@ -43,44 +43,25 @@ self.addEventListener('fetch', function (event) {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  const isHtmlNav = req.mode === 'navigate' ||
-    url.pathname.endsWith('/') ||
-    url.pathname.endsWith('/index.html');
+  const asset = PRECACHE_ASSETS.find(path => new URL(path, self.registration.scope).pathname === url.pathname);
+  if (!asset) return;
 
-  if (isHtmlNav) {
-    /* Network-first for HTML/navigation so updates appear immediately while staying offline-capable */
-    event.respondWith(
-      fetch(req).then(function (networkRes) {
-        if (networkRes && networkRes.status === 200) {
-          const copy = networkRes.clone();
-          caches.open(CACHE_NAME).then(function (cache) {
-            cache.put('./index.html', copy.clone());
-            cache.put(req, copy);
-          });
-        }
-        return networkRes;
-      }).catch(function () {
-        return caches.match(req, { ignoreSearch: true }).then(function (cached) {
-          return cached || caches.match('./index.html');
-        });
-      })
-    );
-    return;
-  }
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    if (asset !== './' && asset !== './index.html') {
+      return (await cache.match(asset)) || fetch(req);
+    }
 
-  /* Cache-first for static icons and manifest */
-  event.respondWith(
-    caches.match(req, { ignoreSearch: true }).then(function (cached) {
-      if (cached) return cached;
-      return fetch(req).then(function (networkRes) {
-        if (networkRes && networkRes.status === 200 && networkRes.type === 'basic') {
-          const copy = networkRes.clone();
-          caches.open(CACHE_NAME).then(function (cache) {
-            cache.put(req, copy);
-          });
-        }
-        return networkRes;
-      });
-    })
-  );
+    // Both entry URLs should show the same last successful version offline.
+    let response;
+    try {
+      response = await fetch(req);
+    } catch (error) {
+      return (await cache.match('./index.html')) || Response.error();
+    }
+    if (response.ok && response.headers.get('content-type')?.includes('text/html')) {
+      await cache.put('./index.html', response.clone()).catch(() => {});
+    }
+    return response;
+  })());
 });

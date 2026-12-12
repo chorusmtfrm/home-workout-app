@@ -1509,9 +1509,9 @@
       45%, 72% { opacity: 0.62; }
     }
 
-    .anim-pose-a { animation: poseA 5.2s ease-in-out infinite; }
-    .anim-pose-b { animation: poseB 5.2s ease-in-out infinite; }
-    .anim-bss { animation: bssDrop 5.2s ease-in-out infinite; }
+    .anim-pose-a { animation: poseA 4s ease-in-out infinite; }
+    .anim-pose-b { animation: poseB 4s ease-in-out infinite; }
+    .anim-bss { animation: bssDrop 4s ease-in-out infinite; }
     .anim-pushup,
     .anim-rdl-torso,
     .anim-rdl-arm,
@@ -1521,17 +1521,17 @@
     .anim-bridge {
       transform-box: view-box;
     }
-    .anim-pushup { transform-origin: 40px 128px; animation: pushupDip 5.2s ease-in-out infinite; }
-    .anim-rdl-torso { transform-origin: 108px 78px; animation: rdlHinge 5.2s ease-in-out infinite; }
-    .anim-rdl-arm { transform-origin: 112px 44px; animation: rdlArmHang 5.2s ease-in-out infinite; }
-    .anim-row-pull { animation: rowPull 5.2s ease-in-out infinite; }
-    .anim-lat-l { transform-origin: 96px 48px; animation: latLeft 5.2s ease-in-out infinite; }
-    .anim-lat-r { transform-origin: 124px 48px; animation: latRight 5.2s ease-in-out infinite; }
-    .anim-curl { transform-origin: 112px 78px; animation: bicepCurl 5.2s ease-in-out infinite; }
-    .anim-bridge { transform-origin: 64px 124px; animation: bridgeLift 5.2s ease-in-out infinite; }
-    .anim-lunge { animation: lungeDrop 5.2s ease-in-out infinite; }
-    .anim-ohp { animation: ohpPress 5.2s ease-in-out infinite; }
-    .anim-muscle { animation: musclePulse 5.2s ease-in-out infinite; }
+    .anim-pushup { transform-origin: 40px 128px; animation: pushupDip 4s ease-in-out infinite; }
+    .anim-rdl-torso { transform-origin: 108px 78px; animation: rdlHinge 4s ease-in-out infinite; }
+    .anim-rdl-arm { transform-origin: 112px 44px; animation: rdlArmHang 4s ease-in-out infinite; }
+    .anim-row-pull { animation: rowPull 4s ease-in-out infinite; }
+    .anim-lat-l { transform-origin: 96px 48px; animation: latLeft 4s ease-in-out infinite; }
+    .anim-lat-r { transform-origin: 124px 48px; animation: latRight 4s ease-in-out infinite; }
+    .anim-curl { transform-origin: 112px 78px; animation: bicepCurl 4s ease-in-out infinite; }
+    .anim-bridge { transform-origin: 64px 124px; animation: bridgeLift 4s ease-in-out infinite; }
+    .anim-lunge { animation: lungeDrop 4s ease-in-out infinite; }
+    .anim-ohp { animation: ohpPress 4s ease-in-out infinite; }
+    .anim-muscle { animation: musclePulse 4s ease-in-out infinite; }
 
     @media (max-width: 560px) {
       .btn-label-desktop { display: none; }
@@ -1562,6 +1562,44 @@
       .anim-pose-a { opacity: 0.25 !important; }
       .anim-pose-b { opacity: 1 !important; }
     }
+    .journal, .guide, .log-label {font-size:var(--text-sm);color:var(--text-muted)}
+    .journal summary {display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer;padding:7px 2px}
+    .journal summary::after {content:"＋";color:var(--accent)}
+    .journal[open]>summary::after,.journal details[open]>summary::after {content:"−"}
+    #journalTitle {margin-left:auto;color:var(--text)}
+    #history {max-height:260px;overflow:auto;line-height:1.75}
+    #history summary {border-top:1px solid var(--border);color:var(--text)}
+    .guide b {color:var(--text)}
+    .log-label {display:flex;justify-content:space-between;margin-top:auto}
+    .sets-row {margin-top:-6px}
+    .set-cell {display:grid;grid-template-columns: minmax(40px, 1fr) 1.8fr;gap:4px}
+    .set-cell input {min-width:0;width:100%;border:1px solid var(--border-strong);color:var(--text);background:var(--bg);border-radius:10px;font:600 16px var(--font-sans);text-align:center}
+    .set-btn {padding:6px;white-space:nowrap;gap:5px}
+    .upcoming .set-btn {border-color:var(--accent);color:var(--accent)}
+    button:disabled {opacity:.45;cursor:default}
+    .ex-card {scroll-margin-top:80px}
+    .superset-section + .superset-section {margin-top:24px}
+    .superset-head {gap:4px 12px}
+    .superset-title {font-weight:700}
+    .ex-reps {font-size:16px}
+    @media(max-width:370px){.ex-head,.ex-meta-row{flex-wrap:wrap}.check-circle{width:15px;height:15px}.set-btn{font-size:13px}.journal summary{font-size:12px}.ex-body{padding:10px}}
+    @media(prefers-reduced-motion:reduce){.ex-visual svg *{animation-play-state:paused}}
+    #timerContext {display:block;text-align:left;color:var(--accent);white-space:normal;line-height:1.25}
+    .timer-text {min-width:0}
+    .phase-bar {scroll-margin-top:80px}
+    .quick-timers [data-quick="90"] {order:1}
+    .quick-timers [data-quick="120"] {order:2}
+    @media(max-width:365px){.qt-btn{padding:0 6px}.dock-idle{gap:6px}.quick-timers{gap:5px}}
+    @media (max-width:365px) {
+      .brand {gap:6px}
+      .brand-title {font-size:14px}
+      .brand-mark {width:26px;height:26px}
+      .phase-info {align-items:flex-start;flex-direction:column;gap:0}
+      .phase-title {font-size:16px}
+      .warmup-bar .phase-controls button {padding:0 9px}
+      .modal-card {padding:14px}
+    }
+    #guideBtn {font-weight:600;color:var(--accent);font-size:inherit;margin-left:4px}
   </style>
 </head>
 <body>
@@ -1579,7 +1617,7 @@
       </div>
 
       <div class="topbar-actions">
-        <button id="tempoToggleBtn" type="button" class="icon-btn" aria-expanded="false" aria-controls="tempoBar" title="Темп-метроном 3-1-1">
+        <button id="tempoToggleBtn" type="button" class="icon-btn" aria-expanded="false" aria-controls="tempoBar" title="Темп-метроном 2-1-1">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polygon points="12 3 4 21 20 21 12 3"/>
             <line x1="12" y1="15" x2="17" y2="8"/>
@@ -1631,7 +1669,7 @@
             <span class="stepper-label">Отжимания</span>
             <div class="stepper-controls">
               <button id="pushupDec" type="button" class="step-btn" aria-label="Уменьшить цель отжиманий">-</button>
-              <span id="pushupVal" class="stepper-val tabular">4</span>
+              <span id="pushupVal" class="stepper-val tabular">6</span>
               <button id="pushupInc" type="button" class="step-btn" aria-label="Увеличить цель отжиманий">+</button>
             </div>
           </div>
@@ -1660,6 +1698,12 @@
       </div>
     </section>
 
+    <p id="storageError" role="alert" hidden>Браузер блокирует сохранение. После закрытия страницы записи могут исчезнуть.</p>
+    <details class="journal">
+      <summary><span id="schedule">Пн · Ср · Пт &nbsp; / &nbsp; A → B → A → B</span><span id="journalTitle">Журнал</span></summary>
+      <div id="history"></div>
+    </details>
+
     <!-- Optional Live Tempo Pacer -->
     <section id="tempoBar" class="tempo-bar" hidden aria-label="Темп-метроном">
       <div class="tempo-top">
@@ -1671,7 +1715,7 @@
 
         <div class="phase-controls">
           <div class="tempo-presets" role="group" aria-label="Режим темпа">
-            <button type="button" class="tempo-preset-btn active" data-tempo="3-1-1">3-1-1</button>
+            <button type="button" class="tempo-preset-btn active" data-tempo="2-1-1">2-1-1</button>
             <button type="button" class="tempo-preset-btn" data-tempo="3-2-1">3-2-1</button>
             <button type="button" class="tempo-preset-btn" data-tempo="4-2-1">4-2-1</button>
           </div>
@@ -1688,7 +1732,7 @@
       <div class="phase-header">
         <div class="phase-info">
           <h2 class="phase-title">Разминка</h2>
-          <span class="phase-sub tabular">3:00</span>
+          <span class="phase-sub tabular">5:00</span>
         </div>
         <div class="phase-controls">
           <button id="warmupToggleBtn" type="button" class="secondary-pill-btn" aria-expanded="false" aria-controls="warmupList">Состав</button>
@@ -1696,13 +1740,14 @@
         </div>
       </div>
       <div id="warmupList" class="warmup-list" hidden>
-        <span class="warmup-item">Вращения плеч</span>
-        <span class="warmup-item">Таз и повороты корпуса</span>
+        <span class="warmup-item">2 мин ходьбы на месте и круги плечами</span>
+        <span class="warmup-item">8 наклонов с отведением таза</span>
         <span class="warmup-item">6-8 приседаний без веса</span>
-        <span class="warmup-item">Отжимания от стены</span>
+        <span class="warmup-item">5 лёгких отжиманий от стены</span>
       </div>
     </section>
 
+    <p class="guide">Чередуй два упражнения каждой пары. Оставляй <b>2 повтора в запасе</b>. Впиши результат и отметь подход. <button id="guideBtn" type="button">Как прогрессировать?</button></p>
     <!-- Dynamic Supersets Container -->
     <div id="workoutContainer"></div>
 
@@ -1729,8 +1774,8 @@
       <div id="dockIdle" class="dock-idle">
         <span id="dockIdleHint" class="dock-idle-label">Отдых</span>
         <div class="quick-timers">
-          <button type="button" class="qt-btn tabular" data-quick="30" data-label="Пауза внутри связки">30 с</button>
-          <button type="button" class="qt-btn tabular" data-quick="45" data-label="Отдых в связке 3">45 с</button>
+          <button type="button" class="qt-btn tabular" data-quick="90" data-label="Между кругами">90 с</button>
+          <button type="button" class="qt-btn tabular" data-quick="45" data-label="Между упражнениями">45 с</button>
           <button type="button" class="qt-btn tabular" data-quick="60" data-label="Отдых между подходами">60 с</button>
           <button id="dockCooldownQuick" type="button" class="qt-btn highlight tabular" data-quick="120" data-label="Заминка · спокойная ходьба" hidden>2:00</button>
         </div>
@@ -1750,7 +1795,7 @@
               <div id="timerDigits" class="timer-digits tabular">0:30</div>
               <div id="timerPhasePill" class="timer-phase-pill tabular">Отдых</div>
             </div>
-            <div id="timerContext" class="timer-context">Пауза внутри связки</div>
+            <button id="timerContext" type="button" class="timer-context">Далее</button>
           </div>
         </div>
 
@@ -1774,15 +1819,15 @@
         </button>
       </div>
       <ol class="rule-list">
-        <li><strong>1. Повторения:</strong> оба подхода (2 из 2) на верхнюю границу с чистой техникой -> усложняй дальше.</li>
-        <li><strong>2. Темп и паузы:</strong> опускание 3-4 сек + полная пауза 2 сек в самой тяжёлой точке.</li>
-        <li><strong>3. Отжимания:</strong> оба подхода чисто -> +1 к цели на следующей тренировке (добор во 2-м подходе отжиманиями с колен).</li>
-        <li><strong>4. Возврат к 3 подходам:</strong> когда 2 подхода даются легко, добавляй 3-й поэтапно: связка 1 -> связка 2 -> связка 3 (~30-35 мин).</li>
-        <li><strong>5. Апгрейд (6-10 нед.):</strong> разборные гантели 15-20 кг или дверной турник с резинками.</li>
+        <li><strong>Недели 3–4.</strong> Пн A, ср B, пт A. На следующей неделе начни с B. Между занятиями оставляй хотя бы день отдыха. Если усталость накапливается, сделай два занятия в неделю.</li>
+        <li><strong>Как выполнять.</strong> В каждой паре сделай первое упражнение, отдохни 45 с, сделай второе и отдохни 75–90 с. Повтори круг. При необходимости продли отдых. Для односторонних движений начни со слабой стороны и повтори столько же другой. Запиши число на одну сторону.</li>
+        <li><strong>Сила и рост мышц.</strong> Начни с нижней границы. Если оба подхода получились чисто и остался запас в два повтора, в следующий раз добавь один повтор. Если техника нарушается, упрости движение. При острой боли остановись.</li>
+        <li><strong>Отжимания.</strong> При максимуме 3–4 от пола попробуй 2 × 6 от устойчивого стола. Если после разминки легко сделать одно отжимание от пола, можешь начать с него и отдохнуть 90 с перед рабочими подходами. Если на столе не получается шесть с запасом, используй стену. После двух уверенных занятий по 2 × 12 попробуй более низкую устойчивую опору и верни цель к 6. Сравнивай результаты на одинаковой высоте.</li>
+        <li><strong>Когда 4 кг мало.</strong> Если дважды достиг верхней границы с запасом, добавь паузу в трудной точке. Когда и это легко, для дальнейшего роста силы пригодятся более тяжёлые регулируемые гантели.</li>
       </ol>
       <div class="nutrition-strip">
-        <strong>Ориентиры (74 кг / 184 см):</strong>
-        <span>120-135 г белка · +200-300 ккал · 7-8 ч сна · запас ~1 повтор (при усталости: 1 подход)</span>
+        <strong>Между занятиями</strong>
+        <span>Начни с 10–15 минут ходьбы в удобном темпе в свободные дни. Постепенно увеличивай продолжительность.</span>
       </div>
     </div>
   </div>
@@ -1813,7 +1858,7 @@
       </div>
 
       <div class="bump-box">
-        <span id="bumpLabel">Отжимания оба подхода чисто?</span>
+        <span id="bumpLabel">Отжимания оба подхода с запасом в 2 повтора?</span>
         <button id="bumpPushupBtn" type="button" class="primary-pill-btn tabular">+1 к цели</button>
       </div>
 
@@ -1850,11 +1895,11 @@
       /* ============================================================
          1. SAFE STORAGE & AUDIO UTILITIES
          ============================================================ */
-      const STORAGE_KEY = 'workout_app_2x4kg_v2';
+      const STORAGE_KEY = 'workout_app_2x4kg_v3';
 
       function safeReadStorage() {
         try {
-          const raw = window.localStorage.getItem(STORAGE_KEY);
+          const raw = window.localStorage.getItem(STORAGE_KEY) || window.localStorage.getItem('workout_app_2x4kg_v2');
           if (!raw) return null;
           const parsed = JSON.parse(raw);
           return parsed && typeof parsed === 'object' ? parsed : null;
@@ -1867,7 +1912,7 @@
         try {
           window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
         } catch (err) {
-          /* Ignore storage errors in restricted or private browsing modes */
+          document.getElementById('storageError').hidden = false;
         }
       }
 
@@ -1992,71 +2037,41 @@
          2. CUSTOM VECTOR EXERCISE DIAGRAMS (ALL 11 EXERCISES)
          ============================================================ */
       const DIAGRAMS = {
-        'bulgarian-split-squat': function () {
-          return (
-            '<svg viewBox="0 0 220 150" role="img" aria-label="Болгарские выпады с гантелями">' +
-              '<line class="svg-floor" x1="14" y1="132" x2="206" y2="132"/>' +
-              /* Support surface for rear foot */
-              '<rect class="svg-prop" x="18" y="76" width="52" height="56" rx="5"/>' +
-              '<line stroke="#4B5666" stroke-width="2" x1="18" y1="84" x2="70" y2="84"/>' +
-              /* Ghost top stance */
-              '<g class="svg-ghost">' +
-                '<circle cx="134" cy="24" r="8"/>' +
-                '<line x1="134" y1="32" x2="128" y2="68"/>' +
-                '<line x1="128" y1="68" x2="152" y2="130"/>' +
-                '<line x1="128" y1="68" x2="66" y2="76"/>' +
-              '</g>' +
-              /* Animated Pose A (top) & Pose B (bottom split squat) */
-              '<g class="anim-pose-a">' +
-                '<path class="svg-limb-back" d="M126 68 L98 88 L66 76"/>' +
-                '<path class="svg-limb" d="M128 68 L146 98 L152 130"/>' +
-                '<line class="svg-torso" x1="134" y1="34" x2="127" y2="68"/>' +
-                '<circle class="svg-head" cx="136" cy="22" r="8"/>' +
-                '<line class="svg-limb" x1="132" y1="40" x2="132" y2="78"/>' +
-                '<rect class="svg-db-plate" x="124" y="76" width="16" height="6" rx="2"/>' +
-              '</g>' +
-              '<g class="anim-pose-b">' +
-                '<ellipse class="svg-muscle anim-muscle" cx="138" cy="96" rx="14" ry="8" transform="rotate(14 138 96)"/>' +
-                '<path class="svg-limb-back" d="M120 92 L98 118 L66 76"/>' +
-                '<path class="svg-limb" d="M122 92 L152 94 L152 130"/>' +
-                '<line class="svg-torso" x1="130" y1="58" x2="121" y2="92"/>' +
-                '<circle class="svg-head" cx="132" cy="46" r="8"/>' +
-                '<line class="svg-limb" x1="128" y1="64" x2="128" y2="104"/>' +
-                '<rect class="svg-db-plate" x="120" y="102" width="16" height="6" rx="2"/>' +
-              '</g>' +
-              /* Motion arrow */
-              '<path class="svg-arrow" d="M184 54 L184 92 M179 86 L184 92 L189 86"/>' +
-              '<text x="184" y="46" fill="#9BA5B2" font-size="10" font-weight="700" text-anchor="middle">3с</text>' +
-            '</svg>'
-          );
-        },
-
-        'floor-pushup': function () {
-          return (
-            '<svg viewBox="0 0 220 150" role="img" aria-label="Классические отжимания от пола">' +
-              '<line class="svg-floor" x1="14" y1="132" x2="206" y2="132"/>' +
-              /* Top plank pose */
-              '<g class="anim-pose-a">' +
-                '<path class="svg-limb" d="M40 128 L100 104 L156 80"/>' +
-                '<line class="svg-torso" x1="100" y1="104" x2="156" y2="80"/>' +
-                '<circle class="svg-head" cx="171" cy="72" r="8"/>' +
-                '<path class="svg-limb" d="M154 83 L159 106 L160 130"/>' +
-              '</g>' +
-              /* Bottom push-up pose (chest near floor, ~45 deg elbow) */
-              '<g class="anim-pose-b">' +
-                '<ellipse class="svg-muscle anim-muscle" cx="152" cy="112" rx="14" ry="7"/>' +
-                '<path class="svg-limb" d="M40 128 L100 120 L156 112"/>' +
-                '<line class="svg-torso" x1="100" y1="120" x2="156" y2="112"/>' +
-                '<circle class="svg-head" cx="172" cy="109" r="8"/>' +
-                '<path class="svg-limb" d="M154 112 L139 98 L160 130"/>' +
-              '</g>' +
-              /* Vertical depth cue arrow */
-              '<path class="svg-arrow" d="M194 74 L194 114 M189 108 L194 114 L199 108"/>' +
-              '<text x="194" y="66" fill="#9BA5B2" font-size="10" font-weight="700" text-anchor="middle">45°</text>' +
-            '</svg>'
-          );
-        },
-
+        squat: () => `
+          <svg viewBox="0 0 220 150" role="img" aria-label="Присед с гантелью у груди">
+            <path class="svg-floor" d="M25 134H195"/>
+            <g class="anim-pose-a">
+              <path class="svg-limb" d="M122 130H108L109 98L104 65"/>
+              <path class="svg-torso" d="M104 65L104 26"/>
+              <circle class="svg-head" cx="105" cy="14" r="8"/>
+              <path class="svg-limb" d="M104 30L113 48L123 31"/>
+              <rect class="svg-db-plate" x="117" y="23" width="12" height="16" rx="3"/>
+            </g>
+            <g class="anim-pose-b">
+              <path class="svg-limb" d="M122 130H108L119 98L84 96"/>
+              <path class="svg-torso" d="M84 96L102 60"/>
+              <circle class="svg-head" cx="108" cy="49" r="8"/>
+              <path class="svg-limb" d="M102 62L107 82L119 70"/>
+              <rect class="svg-db-plate" x="113" y="62" width="12" height="16" rx="3"/>
+            </g>
+            <path class="svg-arrow" d="M68 55v40m-6 -6l6 6 6 -6"/>
+          </svg>`,
+        incline: () => `
+          <svg viewBox="0 0 220 150" role="img" aria-label="Отжимания от стола">
+            <path class="svg-floor" d="M15 132H203"/>
+            <path class="svg-prop" d="M142 78h57v7h-57zM150 85h6v46h-6zM187 85h6v46h-6z"/>
+            <g class="anim-pose-a">
+              <path class="svg-limb" d="M35 129L83 79M124 37L143 74"/>
+              <path class="svg-torso" d="M83 79L124 37"/>
+              <circle class="svg-head" cx="135" cy="29" r="8"/>
+            </g>
+            <g class="anim-pose-b">
+              <path class="svg-limb" d="M35 129L96 94M147 64L123 77L143 74"/>
+              <path class="svg-torso" d="M96 94L147 64"/>
+              <circle class="svg-head" cx="160" cy="59" r="8"/>
+            </g>
+            <path class="svg-arrow" d="M152 25l17 19m-9 -1l9 1 -1 -9"/>
+          </svg>`,
         'staggered-rdl': function () {
           return (
             '<svg viewBox="0 0 220 150" role="img" aria-label="Румынская тяга в разножке с гантелями">' +
@@ -2106,7 +2121,7 @@
               '</g>' +
               /* Pull arrow toward hip */
               '<path class="svg-arrow" d="M148 92 L126 74 M128 81 L126 74 L134 74"/>' +
-              '<text x="158" y="98" fill="#9BA5B2" font-size="10" font-weight="700" text-anchor="middle">2с</text>' +
+              '<text x="158" y="98" fill="#9BA5B2" font-size="10" font-weight="700" text-anchor="middle">1с</text>' +
             '</svg>'
           );
         },
@@ -2160,7 +2175,7 @@
               '</g>' +
               /* Curl arc arrow */
               '<path class="svg-arrow" d="M142 100 A32 32 0 0 0 144 62 M139 66 L144 62 L147 68"/>' +
-              '<text x="160" y="84" fill="#9BA5B2" font-size="10" font-weight="700" text-anchor="middle">3с↓</text>' +
+              '<text x="160" y="84" fill="#9BA5B2" font-size="10" font-weight="700" text-anchor="middle">2с↓</text>' +
             '</svg>'
           );
         },
@@ -2176,21 +2191,19 @@
                 '<line class="svg-torso" x1="56" y1="124" x2="106" y2="124"/>' +
                 '<path class="svg-limb" d="M106 124 L134 94 L152 130"/>' +
                 '<path class="svg-limb-back" d="M106 124 L162 96"/>' +
-                '<rect class="svg-db-plate" x="98" y="110" width="16" height="8" rx="2"/>' +
                 '<line class="svg-limb" x1="66" y1="124" x2="102" y2="114"/>' +
               '</g>' +
-              /* Top bridge pose (hips thrust up, straight line, 2 DBs on hips) */
+              /* Top bridge pose (hips thrust up, straight line) */
               '<g class="anim-pose-b">' +
                 '<ellipse class="svg-muscle anim-muscle" cx="114" cy="102" rx="14" ry="8" transform="rotate(-18 114 102)"/>' +
                 '<line class="svg-torso" x1="56" y1="124" x2="112" y2="96"/>' +
                 '<path class="svg-limb" d="M112 96 L146 84 L152 130"/>' +
                 '<path class="svg-limb-back" d="M112 96 L176 62"/>' +
-                '<rect class="svg-db-plate" x="102" y="82" width="17" height="8" rx="2" transform="rotate(-22 110 86)"/>' +
                 '<line class="svg-limb" x1="66" y1="122" x2="106" y2="90"/>' +
               '</g>' +
               /* Upward thrust arrow */
               '<path class="svg-arrow" d="M112 126 L112 108 M107 113 L112 108 L117 113"/>' +
-              '<text x="192" y="76" fill="#9BA5B2" font-size="10" font-weight="700" text-anchor="middle">2с</text>' +
+              '<text x="192" y="76" fill="#9BA5B2" font-size="10" font-weight="700" text-anchor="middle">1с</text>' +
             '</svg>'
           );
         },
@@ -2227,16 +2240,16 @@
 
         'reverse-lunge': function () {
           return (
-            '<svg viewBox="0 0 220 150" role="img" aria-label="Выпады назад с гантелями">' +
+            '<svg viewBox="0 0 220 150" role="img" aria-label="Выпад назад с опорой">' +
               '<line class="svg-floor" x1="14" y1="132" x2="206" y2="132"/>' +
-              /* Pose A: tall split stance */
+              '<path class="svg-prop" d="M153 75H205V82H153ZM160 82H166V132H160Z"/>' +
               '<g class="anim-pose-a">' +
                 '<path class="svg-limb-back" d="M116 74 L92 104 L76 130"/>' +
                 '<path class="svg-limb" d="M120 74 L134 102 L138 130"/>' +
                 '<line class="svg-torso" x1="118" y1="36" x2="118" y2="74"/>' +
                 '<circle class="svg-head" cx="119" cy="24" r="8"/>' +
                 '<line class="svg-limb" x1="118" y1="42" x2="118" y2="82"/>' +
-                '<rect class="svg-db-plate" x="110" y="80" width="16" height="6" rx="2"/>' +
+                '<path class="svg-limb-back" d="M118 42L138 65L156 72"/>' +
               '</g>' +
               /* Pose B: deep reverse lunge (back knee hovering near floor) */
               '<g class="anim-pose-b">' +
@@ -2246,11 +2259,11 @@
                 '<line class="svg-torso" x1="110" y1="60" x2="109" y2="96"/>' +
                 '<circle class="svg-head" cx="111" cy="48" r="8"/>' +
                 '<line class="svg-limb" x1="110" y1="66" x2="110" y2="106"/>' +
-                '<rect class="svg-db-plate" x="102" y="104" width="16" height="6" rx="2"/>' +
+                '<path class="svg-limb-back" d="M110 66L133 77L156 72"/>' +
               '</g>' +
               /* Motion arrow */
-              '<path class="svg-arrow" d="M174 58 L174 96 M169 90 L174 96 L179 90"/>' +
-              '<text x="174" y="50" fill="#9BA5B2" font-size="10" font-weight="700" text-anchor="middle">3с</text>' +
+              '<path class="svg-arrow" d="M45 52v40m-5 -5 5 5 5 -5"/>' +
+              '<text x="45" y="43" fill="#9BA5B2" font-size="10" font-weight="700" text-anchor="middle">2с</text>' +
             '</svg>'
           );
         },
@@ -2288,305 +2301,122 @@
           );
         },
 
-        'woodchopper': function () {
-          return (
-            '<svg viewBox="0 0 220 150" role="img" aria-label="Дровосек стоя с гантелью">' +
-              '<line class="svg-floor" x1="14" y1="132" x2="206" y2="132"/>' +
-              /* Wide athletic standing stance (zero chair/sofa, 100% standing) */
-              '<path class="svg-limb" d="M100 86 L88 108 L82 130"/>' +
-              '<path class="svg-limb" d="M120 86 L132 108 L138 130"/>' +
-              '<path fill="#262E38" stroke="#F3F5F7" stroke-width="2.4" d="M97 48 L123 48 L120 86 L100 86 Z"/>' +
-              '<circle class="svg-head" cx="110" cy="33" r="8.5"/>' +
-              /* Obliques & core active highlight */
-              '<ellipse class="svg-muscle anim-muscle" cx="110" cy="70" rx="12" ry="14" transform="rotate(-24 110 70)"/>' +
-              /* Pose A: both nearly-straight arms holding 1x4kg DB near right hip */
-              '<g class="anim-pose-a">' +
-                '<path class="svg-limb-back" d="M100 54 L126 76 L146 92"/>' +
-                '<path class="svg-limb" d="M120 54 L136 74 L148 92"/>' +
-                '<rect class="svg-db-plate" x="142" y="88" width="16" height="7" rx="2.5" transform="rotate(-38 150 91)"/>' +
-              '</g>' +
-              /* Pose B: diagonal swing up across body to left chest/shoulder height */
-              '<g class="anim-pose-b">' +
-                '<path class="svg-limb-back" d="M120 54 L94 48 L70 40"/>' +
-                '<path class="svg-limb" d="M100 54 L84 46 L68 40"/>' +
-                '<rect class="svg-db-plate" x="58" y="35" width="16" height="7" rx="2.5" transform="rotate(-38 66 38)"/>' +
-              '</g>' +
-              /* Diagonal chop arc arrow */
-              '<path class="svg-arrow" d="M158 82 Q132 42 84 32 M90 28 L84 32 L89 37"/>' +
-              '<text x="166" y="60" fill="#9BA5B2" font-size="10" font-weight="700" text-anchor="middle">1×4</text>' +
-            '</svg>'
-          );
-        }
+        deadbug: () => `
+          <svg viewBox="0 0 220 150" role="img" aria-label="Поочерёдное вытяжение руки и ноги лёжа">
+            <path class="svg-floor" d="M12 124H208"/>
+            <circle class="svg-head" cx="52" cy="114" r="8"/>
+            <path class="svg-torso" d="M65 118H116"/>
+            <path class="svg-limb-back" d="M68 116V72M116 117V78H154"/>
+            <path class="svg-limb anim-pose-a" d="M70 116V72M118 117V78H154"/>
+            <path class="svg-limb anim-pose-b" d="M68 116L23 94M116 117L155 106L193 99"/>
+            <path class="svg-arrow" d="M166 64l21 20m-10 0h10v-10"/>
+          </svg>`
       };
 
-      /* ============================================================
-         3. WORKOUT DATA (100% PARITY WITH APPROVED PLAN)
-         ============================================================ */
-      const WORKOUTS = {
-        A: {
-          id: 'A',
-          name: 'Комплекс A',
-          durationLabel: '20-24 мин · 2 подхода · 2 спуска в связке 1',
-          supersets: [
-            {
-              id: 'A1',
-              title: 'Связка 1 · Ноги + Грудь',
-              cadence: '2 подхода · 30с / 60с',
-              intraRest: 30,
-              interRest: 60,
-              floorBadge: null,
-              exercises: [
-                {
-                  id: 'a-bss',
-                  name: 'Болгарские выпады с гантелями',
-                  reps: '8-12 / нога',
-                  meta: 'Опора · 2×4 кг',
-                  tempo: '3-1-1',
-                  diagram: 'bulgarian-split-squat',
-                  cues: [
-                    'Опускание плавно за 3 сек',
-                    'Опора на всю переднюю стопу',
-                    'Спина ровная, без прогиба поясницы'
-                  ],
-                  tip: 'Край стола или другая удобная по высоте опора; при высокой опоре следи, чтобы поясница не прогибалась внизу.'
-                },
-                {
-                  id: 'a-pushup',
-                  name: 'Классические отжимания от пола',
-                  isPushup: true,
-                  meta: 'Пол · Свой вес',
-                  tempo: '3-1-1',
-                  diagram: 'floor-pushup',
-                  cues: [
-                    'Локти ~45° к корпусу',
-                    'Корпус вытянут в прямую линию',
-                    'Грудь почти касается пола'
-                  ],
-                  tip: 'Дроп-сет во 2-м подходе: не хватает до цели -> сразу опусти колени на пол и доделай ещё 4-6 чистых повторов с колен.'
-                }
-              ]
-            },
-            {
-              id: 'A2',
-              title: 'Связка 2 · Задняя бедра + Спина',
-              cadence: '2 подхода · 30с / 60с',
-              intraRest: 30,
-              interRest: 60,
-              floorBadge: null,
-              exercises: [
-                {
-                  id: 'a-rdl',
-                  name: 'Румынская тяга в разножке',
-                  reps: '10-12 / нога',
-                  meta: 'Стоя · 2×4 кг',
-                  tempo: '3-1-1',
-                  diagram: 'staggered-rdl',
-                  cues: [
-                    'Задняя стопа на носке для баланса',
-                    'Отводи таз назад с ровной спиной',
-                    'Гантели скользят вдоль голени'
-                  ],
-                  tip: 'Основной вес на передней чуть согнутой ноге. Опускай до растяжения задней бедра, затем мощно вверх.'
-                },
-                {
-                  id: 'a-row',
-                  name: 'Тяга гантелей к поясу в наклоне',
-                  reps: '12-15 повт.',
-                  meta: 'Стоя · 2×4 кг',
-                  tempo: '3-2-1',
-                  diagram: 'bent-over-row',
-                  cues: [
-                    'Наклон ~45°, плечи вниз от ушей',
-                    'Локти вдоль боков к тазу',
-                    'Пауза 2 сек наверху · вниз 3 сек'
-                  ],
-                  tip: 'В верхней точке своди лопатки на полные 2 секунды без рывка поясницей.'
-                }
-              ]
-            },
-            {
-              id: 'A3',
-              title: 'Связка 3 · Плечи + Бицепс',
-              cadence: '2 подхода · 30с / 45с',
-              intraRest: 30,
-              interRest: 45,
-              isFinal: true,
-              floorBadge: null,
-              exercises: [
-                {
-                  id: 'a-lat',
-                  name: 'Махи гантелями через стороны',
-                  reps: '12-15 повт.',
-                  meta: 'Стоя · 2×4 кг',
-                  tempo: '3-1-1',
-                  diagram: 'lateral-raise',
-                  cues: [
-                    'Локти слегка согнуты',
-                    'Подъём до уровня плеч без рывка',
-                    'Плечи не задирай к ушам'
-                  ],
-                  tip: 'Опускай гантели плавно за 3 секунды, сохраняя напряжение в средней дельте.'
-                },
-                {
-                  id: 'a-curl',
-                  name: 'Сгибания рук на бицепс',
-                  reps: '12-15 повт.',
-                  meta: 'Стоя · 2×4 кг',
-                  tempo: '3-1-1',
-                  diagram: 'bicep-curl',
-                  cues: [
-                    'Локти зафиксированы у боков',
-                    'Чёткий подъём без раскачки',
-                    'Подконтрольное опускание 3 сек'
-                  ],
-                  tip: 'После 2-го подхода сразу переходи к заминке 2:00 без лишнего отдыха.'
-                }
-              ]
-            }
-          ]
-        },
+      function pair(title, first, second, rest = 90) {
+        return { title, exercises: [first, second], intraRest: 45, interRest: rest,
+          cadence: '2 круга · 45 / ' + rest + ' с' };
+      }
 
-        B: {
-          id: 'B',
-          name: 'Комплекс B',
-          durationLabel: '22-25 мин · 2 подхода · 1 спуск на пол',
-          supersets: [
-            {
-              id: 'B1',
-              title: 'Связка 1 · Грудь + Ягодицы',
-              cadence: '2 подхода · 30с / 60с',
-              intraRest: 30,
-              interRest: 60,
-              stayOnFloorHint: true,
-              floorBadge: '100% на полу · 1 спуск',
-              exercises: [
-                {
-                  id: 'b-pushup',
-                  name: 'Классические отжимания от пола',
-                  isPushup: true,
-                  meta: 'Пол · Свой вес',
-                  tempo: '3-1-1',
-                  diagram: 'floor-pushup',
-                  cues: [
-                    'Локти ~45°, грудь почти до пола',
-                    'Корпус вытянут в прямую линию',
-                    'Переворот на спину без вставания'
-                  ],
-                  tip: 'Дроп-сет во 2-м подходе: не хватает до цели -> сразу опусти колени на пол и доделай ещё 4-6 чистых повторов с колен. Затем переворот на спину.'
-                },
-                {
-                  id: 'b-bridge',
-                  name: 'Ягодичный мост на одной ноге',
-                  reps: '10-12 / нога',
-                  meta: 'Пол · 2×4 кг (8 кг)',
-                  tempo: '3-2-1',
-                  diagram: 'single-leg-bridge',
-                  cues: [
-                    'Обе гантели на тазу, 1 нога вытянута',
-                    'Толчок пяткой · пауза 1-2 сек',
-                    'Отдых 60 с на полу, встань 1 раз'
-                  ],
-                  tip: 'Без прогиба в пояснице. Выполни оба подхода связки на полу и встань один раз сразу с гантелями.'
-                }
-              ]
-            },
-            {
-              id: 'B2',
-              title: 'Связка 2 · Спина + Ноги',
-              cadence: '2 подхода · 30с / 60с',
-              intraRest: 30,
-              interRest: 60,
-              floorBadge: null,
-              exercises: [
-                {
-                  id: 'b-row1',
-                  name: 'Тяга гантели одной рукой в наклоне',
-                  reps: '12-15 / рука',
-                  meta: 'Стоя · 1×4 кг',
-                  tempo: '3-2-1',
-                  diagram: 'one-arm-row',
-                  cues: [
-                    'Свободная ладонь упирается в колено',
-                    'Локоть к тазу без скручивания',
-                    'Пауза 1-2 сек наверху'
-                  ],
-                  tip: 'Усложнение: когда 15 повт. станут лёгкими, добавляй сразу 8-10 отведений той же рукой в сторону в наклоне (задняя дельта).'
-                },
-                {
-                  id: 'b-lunge',
-                  name: 'Выпады назад с гантелями',
-                  reps: '10-12 / нога',
-                  meta: 'Стоя · 2×4 кг',
-                  tempo: '3-1-1',
-                  diagram: 'reverse-lunge',
-                  cues: [
-                    'Шаг назад · опускание 3 сек',
-                    'Заднее колено почти до пола',
-                    'Переднее колено по линии носка'
-                  ],
-                  tip: 'Корпус стабилен, вес на передней стопе, опускание без удара коленом.'
-                }
-              ]
-            },
-            {
-              id: 'B3',
-              title: 'Связка 3 · Плечи + Кор',
-              cadence: '2 подхода · 30с / 45с',
-              intraRest: 30,
-              interRest: 45,
-              isFinal: true,
-              floorBadge: null,
-              exercises: [
-                {
-                  id: 'b-ohp',
-                  name: 'Жим гантелей вверх стоя',
-                  reps: '12-15 повт.',
-                  meta: 'Стоя · 2×4 кг',
-                  tempo: '3-1-1',
-                  diagram: 'overhead-press',
-                  cues: [
-                    'Пресс и ягодицы напряжены',
-                    'Жми строго вверх от плеч',
-                    'Подконтрольное опускание 3 сек'
-                  ],
-                  tip: 'Не прогибай поясницу в верхней точке, держи рёбра собранными.'
-                },
-                {
-                  id: 'b-tuck',
-                  name: '«Дровосек» стоя с гантелью',
-                  reps: '10-12 / сторону',
-                  meta: 'Стоя · 1×4 кг',
-                  tempo: '3-1-1',
-                  diagram: 'woodchopper',
-                  cues: [
-                    'Стопы шире плеч, руки почти прямые',
-                    'Диагональ от бедра до уровня груди',
-                    'Пауза 1 сек наверху, возврат за 3 сек'
-                  ],
-                  tip: 'Выполни все повторы на одну сторону, затем на другую. Усложнение: держи обе гантели (8 кг) вместе.'
-                }
-              ]
-            }
-          ]
-        }
+      function pushup(id) {
+        return {
+          id, name: 'Отжимания от стола', isPushup: true, diagram: 'incline',
+          meta: 'Свой вес · 6–12', tempo: '2-1-1',
+          cues: ['Упрись в устойчивый стол, который не скользит и не опрокидывается',
+            'Держи корпус прямо, локти под углом около 45°',
+            'Подведи грудь к краю и оттолкнись'],
+          tip: 'Тяжело сделать 6 с запасом? Попробуй от стены. Если легко, добавляй повторы до 12. Для практики после разминки можно сделать 1 чистое отжимание от пола и отдохнуть 90 с.'
+        };
+      }
+
+      const WORKOUTS = {
+        A: { id: 'A', supersets: [
+          pair('Грудь и ноги', pushup('a-incline'), {
+            id: 'a-squat', name: 'Присед с гантелью у груди', reps: '10–15', diagram: 'squat',
+            meta: '1 × 4 кг', tempo: '2-1-1',
+            cues: ['Держи гантель двумя руками у груди', 'Колени направляй по линии носков', 'Сохраняй опору на всю стопу'],
+            tip: 'Сначала отработай присед без веса до удобной глубины. Когда 15 повторов даются легко, возьми по гантели в каждую руку вдоль тела.'
+          }),
+          pair('Спина и плечи', {
+            id: 'a-row', name: 'Тяга гантелей к поясу', reps: '12–20', diagram: 'bent-over-row',
+            meta: '2 × 4 кг', tempo: '2-1-1', liftFirst: true,
+            cues: ['Отведи таз назад, слегка согни колени', 'Тяни локти к тазу без рывка', 'Задержись наверху на секунду'],
+            tip: 'Если устаёт поясница, тяни по одной гантели с опорой свободной рукой на устойчивый стол.'
+          }, {
+            id: 'a-lat', name: 'Подъём рук в стороны', reps: '8–15', diagram: 'lateral-raise',
+            meta: 'Без веса или 2 × 4 кг', tempo: '2-1-1', liftFirst: true,
+            cues: ['Согни локти, чтобы облегчить подъём', 'Поднимай локти до уровня плеч или ниже', 'Опускай плавно, без раскачки'],
+            tip: 'Если 4 кг тяжело даже с согнутыми локтями, начни с лёгких пластиковых бутылок с водой.'
+          }),
+          pair('Задняя поверхность бедра и руки', {
+            id: 'a-rdl', name: 'Румынская тяга в разножке', reps: '8–12 / нога', diagram: 'staggered-rdl',
+            meta: '2 × 4 кг', tempo: '2-1-1',
+            cues: ['Задняя стопа на носке для равновесия', 'Отводи таз назад, спина ровная', 'Веди гантели близко к передней ноге'],
+            tip: 'Остановись, когда почувствуешь натяжение сзади бедра. Если трудно держать баланс, поставь стопы параллельно.'
+          }, {
+            id: 'a-curl', name: 'Сгибание рук на бицепс', reps: '10–15', diagram: 'bicep-curl',
+            meta: '2 × 4 кг', tempo: '2-1-1', liftFirst: true,
+            cues: ['Прижми локти к бокам', 'Не помогай себе корпусом', 'Медленно разогни руки'],
+            tip: 'Можно поднимать гантели по очереди. Считай повторы на каждую руку.'
+          }, 75)
+        ] },
+        B: { id: 'B', supersets: [
+          pair('Грудь и ягодицы', pushup('b-incline'), {
+            id: 'b-bridge', name: 'Ягодичный мост на одной ноге', reps: '8–12 / нога', diagram: 'single-leg-bridge',
+            meta: 'Коврик · свой вес', tempo: '2-1-1', liftFirst: true,
+            cues: ['Упрись пяткой в пол', 'Подними таз без прогиба в пояснице', 'Держи таз ровно, задержись наверху'],
+            tip: 'Начни с двух ног, если таз перекашивается. Когда уверенно делаешь 12 на каждой ноге, можно придерживать одну гантель на тазу.'
+          }),
+          pair('Спина и ноги', {
+            id: 'b-row1', name: 'Тяга гантели одной рукой', reps: '12–20 / рука', diagram: 'one-arm-row',
+            meta: '1 × 4 кг', tempo: '2-1-1', liftFirst: true,
+            cues: ['Свободную ладонь поставь на устойчивую опору', 'Веди локоть к тазу', 'Не разворачивай корпус'],
+            tip: 'При лёгких 20 повторах задерживай гантель на 2 секунды в верхней точке.'
+          }, {
+            id: 'b-lunge', name: 'Выпад назад с опорой', reps: '6–10 / нога', diagram: 'reverse-lunge',
+            meta: 'Свой вес', tempo: '2-1-1',
+            cues: ['Слегка придерживайся за стол', 'Шагни назад и опустись на удобную глубину', 'Оттолкнись всей передней стопой'],
+            tip: 'Если неудобно, замени на 10–15 приседаний из A. Добавь одну гантель в свободную руку, когда движение станет уверенным.'
+          }),
+          pair('Плечи и корпус', {
+            id: 'b-ohp', name: 'Жим гантелей стоя', reps: '8–12', diagram: 'overhead-press',
+            meta: '2 × 4 кг', tempo: '2-1-1', liftFirst: true,
+            cues: ['Напряги живот и ягодицы', 'Жми от плеч вверх без толчка ногами', 'Не прогибай поясницу'],
+            tip: 'Если тяжело, удерживай одну гантель двумя руками. Выдыхай при жиме.'
+          }, {
+            id: 'b-core', name: 'Вытяжение руки и ноги лёжа', reps: '6–10 / бок', diagram: 'deadbug',
+            meta: 'Коврик · свой вес', tempo: '2-1-1',
+            cues: ['Лёжа на спине, подними руки и согни ноги под прямым углом', 'Вытяни противоположные руку и ногу', 'Вернись и поменяй сторону'],
+            tip: 'Если поясница отрывается от коврика, оставь руки вверх и по очереди касайся пола пятками.'
+          }, 75)
+        ] }
       };
 
       /* ============================================================
          4. APPLICATION STATE
          ============================================================ */
       const saved = safeReadStorage() || {};
+      // Legacy sets included different movements and cannot represent this plan.
+      if (!saved.logs) {
+        delete saved.checks;
+        delete saved.warmupDone;
+        delete saved.cooldownDone;
+      }
       const recommendedComplex = saved.lastCompleted === 'A' ? 'B' : (saved.lastCompleted === 'B' ? 'A' : 'A');
 
       const state = {
         activeComplex: saved.activeComplex === 'A' || saved.activeComplex === 'B' ? saved.activeComplex : recommendedComplex,
         lastCompleted: saved.lastCompleted || null,
-        pushupTarget: typeof saved.pushupTarget === 'number' && saved.pushupTarget >= 1 ? saved.pushupTarget : 4,
+        pushupTarget: Number.isInteger(saved.inclineTarget) && saved.inclineTarget >= 6 && saved.inclineTarget <= 12 ? saved.inclineTarget : 6,
         soundEnabled: typeof saved.soundEnabled === 'boolean' ? saved.soundEnabled : true,
         checks: saved.checks && typeof saved.checks === 'object' ? saved.checks : { A: {}, B: {} },
         warmupDone: Boolean(saved.warmupDone),
         cooldownDone: Boolean(saved.cooldownDone),
         sessionStartMs: null,
         sessionElapsedSec: 0,
+        logs: saved.logs || { A: {}, B: {} },
+        drafts: saved.drafts || {},
+        history: Array.isArray(saved.history) ? saved.history : [],
         openTips: {},
         pausedDiagrams: {}
       };
@@ -2595,10 +2425,14 @@
       if (!state.checks.B) state.checks.B = {};
 
       function persistState() {
+        state.drafts[state.activeComplex] = {
+          warmup: state.warmupDone, cooldown: state.cooldownDone, seconds: state.sessionElapsedSec
+        };
         safeWriteStorage({
+          logs: state.logs, drafts: state.drafts, history: state.history,
           activeComplex: state.activeComplex,
           lastCompleted: state.lastCompleted,
-          pushupTarget: state.pushupTarget,
+          inclineTarget: state.pushupTarget,
           soundEnabled: state.soundEnabled,
           checks: state.checks,
           warmupDone: state.warmupDone,
@@ -2714,8 +2548,8 @@
         if (resetZero) {
           state.sessionElapsedSec = 0;
           dom.sessionClock.textContent = '00:00';
-          dom.sessionClock.classList.remove('active');
         }
+        dom.sessionClock.classList.remove('active');
       }
 
       /* ============================================================
@@ -2756,7 +2590,12 @@
         dom.timerPauseBtn.textContent = 'Пауза';
         const phaseTitle = timer.kind === 'warmup' ? 'Разминка' : (timer.kind === 'cooldown' ? 'Заминка' : 'Отдых');
         dom.timerPhasePill.textContent = phaseTitle + ' · ' + formatShortTimer(timer.totalSec);
-        dom.timerContext.textContent = timer.label;
+        dom.timerContext.textContent = timer.label + ' →';
+        dom.timerContext.onclick = () => {
+          const card = document.querySelector('.upcoming')?.closest('article');
+          const target = kind === 'warmup' ? dom.warmupBar : kind === 'cooldown' ? dom.cooldownBar : card || dom.cooldownBar;
+          target.scrollIntoView({block: 'start'});
+        };
 
         playTone(520, 0.08, 0.08, 'sine');
         requestWakeLock();
@@ -2862,7 +2701,12 @@
             state.cooldownDone = true;
             persistState();
             updatePhaseBars();
-            openSummaryModal();
+            if (getCompletedSetCount(state.activeComplex) === orderedSets(state.activeComplex).length) {
+              openSummaryModal();
+            } else {
+              stopSessionClock(false);
+              persistState();
+            }
           }
         }
       }
@@ -2875,12 +2719,12 @@
       }
 
       /* ============================================================
-         8. TEMPO PACER ENGINE (3-1-1 / 3-2-1 / 4-2-1)
+         8. TEMPO PACER ENGINE (2-1-1 / 3-2-1 / 4-2-1)
          ============================================================ */
       const tempo = {
         running: false,
-        preset: '3-1-1',
-        downSec: 3,
+        preset: '2-1-1',
+        downSec: 2,
         pauseSec: 1,
         upSec: 1,
         rep: 0,
@@ -2915,7 +2759,11 @@
 
       function stepTempoTick() {
         if (!tempo.running) return;
-        const phases = [
+        const phases = tempo.liftFirst ? [
+          { name: 'Вверх', dur: tempo.upSec, cls: 'phase-up', freq: 640 },
+          { name: 'Пауза', dur: tempo.pauseSec, cls: 'phase-pause', freq: 480 },
+          { name: 'Вниз', dur: tempo.downSec, cls: '', freq: 340 }
+        ] : [
           { name: 'Вниз', dur: tempo.downSec, cls: '', freq: 340 },
           { name: 'Пауза', dur: tempo.pauseSec, cls: 'phase-pause', freq: 480 },
           { name: 'Вверх', dur: tempo.upSec, cls: 'phase-up', freq: 640 }
@@ -2981,38 +2829,26 @@
          9. RENDERING & INTERACTION LOGIC
          ============================================================ */
       function getCompletedSetCount(complexId) {
-        const map = state.checks[complexId] || {};
-        let count = 0;
-        const wk = WORKOUTS[complexId];
-        wk.supersets.forEach(function (ss) {
-          ss.exercises.forEach(function (ex) {
-            if (map[ex.id + ':1']) count += 1;
-            if (map[ex.id + ':2']) count += 1;
-          });
-        });
-        return count;
+        return orderedSets(complexId).filter(step => state.checks[complexId][step.key]).length;
       }
 
       function updateProgressUI() {
         const done = getCompletedSetCount(state.activeComplex);
-        const total = 12;
+        const total = orderedSets(state.activeComplex).length;
         dom.progressCount.textContent = done + ' / ' + total;
         dom.progressFill.style.width = Math.round((done / total) * 100) + '%';
 
-        const wk = WORKOUTS[state.activeComplex];
         const nextRec = state.lastCompleted === 'A' ? 'B' : (state.lastCompleted === 'B' ? 'A' : 'A');
-        const shortMeta = state.activeComplex === 'A' ? '20-24 мин · 2 спуска' : '22-25 мин · 1 спуск';
-        dom.metaSummary.textContent = shortMeta;
+        dom.metaSummary.textContent = '≈ 30–40 мин · 2 круга';
 
         dom.nextDotA.hidden = !(state.lastCompleted && nextRec === 'A');
         dom.nextDotB.hidden = !(state.lastCompleted && nextRec === 'B');
 
-        /* Highlight cool-down if final set of SS3 is done */
-        const finalSs = wk.supersets[2];
-        const finalEx = finalSs.exercises[1];
-        const finalSetDone = Boolean(state.checks[state.activeComplex][finalEx.id + ':2']);
+        dom.finishWorkoutBtn.disabled = done === 0;
+        const finalSetDone = done === total;
         dom.cooldownBar.classList.toggle('is-highlighted', finalSetDone && !state.cooldownDone);
         dom.dockCooldownQuick.hidden = !finalSetDone;
+        dom.dockIdle.querySelector('[data-quick="45"]').hidden = finalSetDone;
         dom.dockIdleHint.textContent = finalSetDone ? 'Заминка' : 'Отдых';
       }
 
@@ -3030,23 +2866,50 @@
         dom.soundToggleBtn.classList.toggle('is-muted', !state.soundEnabled);
       }
 
+      function orderedSets(id) {
+        return WORKOUTS[id].supersets.flatMap(ss => [1, 2].flatMap(round =>
+          ss.exercises.map(ex => ({key: ex.id + ':' + round, ex, round, ss}))));
+      }
+
+      function renderJournal() {
+        const history = document.getElementById('history');
+        history.replaceChildren();
+        document.getElementById('journalTitle').textContent = 'Журнал · ' + state.history.length;
+        if (!state.history.length) history.textContent = 'После завершения здесь появятся дата, время и повторы. Записи хранятся в этом браузере.';
+        for (const entry of state.history) {
+          const row = document.createElement('details');
+          const summary = document.createElement('summary');
+          summary.textContent = new Date(entry.date).toLocaleDateString('ru-RU') + ' · ' + entry.id + ' · ' + entry.done + '/' + entry.total + ' · ' + formatClock(entry.seconds);
+          row.append(summary);
+          for (const line of entry.lines) {
+            const item = document.createElement('p');
+            item.textContent = line;
+            row.append(item);
+          }
+          history.append(row);
+        }
+      }
+
       function renderWorkout() {
         const wk = WORKOUTS[state.activeComplex];
         const checks = state.checks[state.activeComplex] || {};
 
         dom.tabA.setAttribute('aria-selected', String(state.activeComplex === 'A'));
         dom.tabB.setAttribute('aria-selected', String(state.activeComplex === 'B'));
+        dom.pushupDec.disabled = state.pushupTarget <= 6;
+        dom.pushupInc.disabled = state.pushupTarget >= 12;
         dom.pushupVal.textContent = String(state.pushupTarget);
 
+        const previous = state.history.find(entry => entry.id === state.activeComplex);
+        const previousPushups = state.history.find(entry => Object.keys(entry.logs).some(key => key.includes('-incline:')));
+        const next = orderedSets(wk.id).find(step => !checks[step.key]);
+        renderJournal();
         let html = '';
         wk.supersets.forEach(function (ss, ssIdx) {
           html += '<section class="superset-section" aria-label="' + ss.title + '">';
           html += '<div class="superset-head">';
           html += '<div class="superset-title-wrap">';
           html += '<h2 class="superset-title">' + ss.title + '</h2>';
-          if (ss.floorBadge) {
-            html += '<span class="floor-flow-badge">' + ss.floorBadge + '</span>';
-          }
           html += '</div>';
           html += '<span class="superset-cadence tabular">' + ss.cadence + '</span>';
           html += '</div>';
@@ -3086,8 +2949,8 @@
             html += '<div class="ex-meta-row">';
             html += '<span>' + ex.meta + '</span>';
             html += '<div class="ex-meta-actions">';
-            html += '<button type="button" class="mini-link-btn tabular" data-action="use-tempo" data-tempo="' + ex.tempo + '" title="Запустить темп ' + ex.tempo + '">Темп ' + ex.tempo + '</button>';
-            html += '<button type="button" class="mini-link-btn' + (tipOpen ? ' active' : '') + '" data-action="toggle-tip" data-ex-id="' + ex.id + '" aria-expanded="' + String(tipOpen) + '">?</button>';
+            html += '<button type="button" class="mini-link-btn tabular" data-action="use-tempo" data-lift="' + Boolean(ex.liftFirst) + '" data-tempo="' + ex.tempo + '" title="Запустить темп ' + ex.tempo + '">Темп ' + ex.tempo + '</button>';
+            html += '<button type="button" class="mini-link-btn' + (tipOpen ? ' active' : '') + '" data-action="toggle-tip" data-ex-id="' + ex.id + '" aria-expanded="' + String(tipOpen) + '" aria-label="Советы по технике">?</button>';
             html += '</div>';
             html += '</div>';
 
@@ -3099,17 +2962,26 @@
 
             html += '<div class="ex-tip-box"' + (tipOpen ? '' : ' hidden') + '>' + ex.tip + '</div>';
 
+            const last = (ex.isPushup ? previousPushups : previous)?.logs || {};
+            const prior = [1,2].map(n => Number(ex.isPushup ? last['a-incline:' + n] || last['b-incline:' + n] : last[ex.id + ':' + n]) || '–');
+            html += '<div class="log-label">Повторы' + (ex.reps?.includes('/') ? ' на сторону' : '') +
+              (prior.some(Number) ? '<span>Было ' + prior.join(' / ') + '</span>' : '') + '</div>';
             html += '<div class="sets-row">';
             [1, 2].forEach(function (setNum) {
               const checked = setNum === 1 ? s1 : s2;
+              const key = ex.id + ':' + setNum;
+              const value = Number(state.logs[wk.id][key]) || '';
+              html += '<div class="set-cell' + (next?.key === key ? ' upcoming' : '') + '">' +
+                '<input type="text" inputmode="numeric" maxlength="2" placeholder="–" data-key="' + key +
+                '" aria-label="' + ex.name + ', повторы в подходе ' + setNum + '" value="' + value + '">';
               html += '<button type="button" class="set-btn' + (checked ? ' checked' : '') + '" ' +
                 'data-action="toggle-set" data-ex-id="' + ex.id + '" data-ss-idx="' + ssIdx + '" data-ex-idx="' + exIdx + '" data-set-num="' + setNum + '" ' +
                 'aria-pressed="' + String(checked) + '">';
               html += '<span class="check-circle" aria-hidden="true">' +
                 (checked ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : '') +
                 '</span>';
-              html += '<span>Подход ' + setNum + '</span>';
-              html += '</button>';
+              html += '<span>№ ' + setNum + '</span>';
+              html += '</button></div>';
             });
             html += '</div>';
 
@@ -3135,32 +3007,18 @@
 
         if (nextChecked) {
           ensureSessionStarted();
-          /* Smart Rest Timer Trigger Rules */
-          if (exIdx === 0) {
-            const nextExName = ss.exercises[1].name;
-            startCountdown(ss.intraRest, 'Пауза 30с · далее: ' + nextExName, 'rest');
+          const next = orderedSets(wk.id).find(step => !state.checks[wk.id][step.key]);
+          if (next) {
+            const rest = exIdx === 0 && next.ss === ss && next.round === setNum ? ss.intraRest : ss.interRest;
+            startCountdown(rest, next.ex.name + ' · № ' + next.round, 'rest');
           } else {
-            /* Exercise 2 of superset */
-            if (ss.isFinal && setNum === 2) {
-              /* SS3 Set 2 -> NO 45s rest! Immediately prompt Cool-down 2:00 */
-              if (timer.active) stopCountdown(false);
-              playFinishChime();
-              dom.dockIdleHint.textContent = 'Заминка';
-              dom.dockCooldownQuick.hidden = false;
-              dom.cooldownBar.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            } else if (ss.isFinal && setNum === 1) {
-              startCountdown(ss.interRest, 'Отдых 45с · перед 2-м подходом', 'rest');
-            } else if (setNum === 1) {
-              const floorMsg = ss.stayOnFloorHint ? 'Отдых 60с на полу · 2-й подход' : 'Отдых 60с · перед 2-м подходом';
-              startCountdown(ss.interRest, floorMsg, 'rest');
-            } else {
-              const nextSs = wk.supersets[ssIdx + 1];
-              const transMsg = ss.stayOnFloorHint
-                ? 'Встань с гантелями · 60с до ' + nextSs.title.split('·')[0].trim()
-                : 'Отдых 60с · далее ' + nextSs.title.split('·')[0].trim();
-              startCountdown(ss.interRest, transMsg, 'rest');
-            }
+            stopTempo();
+            stopCountdown(false);
+            playFinishChime();
+            dom.cooldownBar.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
           }
+        } else {
+          if (timer.kind === 'rest' && timer.active) stopCountdown(false);
         }
 
         renderWorkout();
@@ -3180,19 +3038,38 @@
       function openSummaryModal() {
         const done = getCompletedSetCount(state.activeComplex);
         const nextComplex = state.activeComplex === 'A' ? 'B' : 'A';
-        state.lastCompleted = state.activeComplex;
-        persistState();
+        if (!done) return;
+        stopSessionClock(false);
+        const id = state.activeComplex;
+        const steps = orderedSets(id);
+        const logs = {};
+        const lines = [];
+        for (const {key, ex, round} of steps) {
+          if (!state.checks[id][key]) continue;
+          logs[key] = state.logs[id][key] || null;
+          lines.push(ex.name + ' · № ' + round + ' · ' + (logs[key] || '✓'));
+        }
+        const pushups = steps.filter(step => step.ex.isPushup);
+        const canRaise = done === steps.length && pushups.length && pushups.every(step => logs[step.key] >= state.pushupTarget);
+        dom.bumpPushupBtn.parentElement.hidden = !canRaise || state.pushupTarget >= 12;
+        state.history.unshift({id, date: Date.now(), seconds: state.sessionElapsedSec, done, total: steps.length, logs, lines});
+        state.lastCompleted = id;
+        state.checks[id] = {};
+        state.logs[id] = {};
+        state.warmupDone = state.cooldownDone = false;
 
         dom.sumComplex.textContent = state.activeComplex;
-        dom.sumSets.textContent = done + '/12';
+        dom.sumSets.textContent = done + '/' + steps.length;
         dom.sumTime.textContent = formatClock(state.sessionElapsedSec);
-        dom.bumpLabel.textContent = 'Отжимания (' + state.pushupTarget + ' повт.) оба подхода чисто?';
+        dom.bumpLabel.textContent = 'Отжимания (' + state.pushupTarget + ' повт.) оба подхода с запасом в 2 повтора?';
         dom.bumpPushupBtn.textContent = '+1 к цели (' + (state.pushupTarget + 1) + ')';
         dom.bumpPushupBtn.disabled = false;
         dom.nextRecommendText.textContent = 'Следующая по графику: Комплекс ' + nextComplex;
         dom.summaryNextBtn.textContent = 'Переключить на Комплекс ' + nextComplex;
 
-        updateProgressUI();
+        stopSessionClock(true);
+        persistState();
+        renderWorkout();
         openModal(dom.summaryModal);
       }
 
@@ -3209,29 +3086,35 @@
       /* ============================================================
          11. EVENT LISTENERS
          ============================================================ */
-      dom.tabA.addEventListener('click', function () {
-        if (state.activeComplex === 'A') return;
-        state.activeComplex = 'A';
+      function switchWorkout(id) {
+        if (id === state.activeComplex) return;
+        stopCountdown(false);
+        stopTempo();
+        stopSessionClock(false);
+        persistState();
+        state.activeComplex = id;
+        const draft = state.drafts[id] || {};
+        state.warmupDone = !!draft.warmup;
+        state.cooldownDone = !!draft.cooldown;
+        state.sessionElapsedSec = draft.seconds || 0;
+        dom.sessionClock.textContent = formatClock(state.sessionElapsedSec);
+        dom.sessionClock.classList.remove('active');
         persistState();
         renderWorkout();
-      });
+      }
 
-      dom.tabB.addEventListener('click', function () {
-        if (state.activeComplex === 'B') return;
-        state.activeComplex = 'B';
-        persistState();
-        renderWorkout();
-      });
+      dom.tabA.addEventListener('click', () => switchWorkout('A'));
+      dom.tabB.addEventListener('click', () => switchWorkout('B'));
 
       dom.pushupDec.addEventListener('click', function () {
-        if (state.pushupTarget <= 1) return;
+        if (state.pushupTarget <= 6) return;
         state.pushupTarget -= 1;
         persistState();
         renderWorkout();
       });
 
       dom.pushupInc.addEventListener('click', function () {
-        if (state.pushupTarget >= 50) return;
+        if (state.pushupTarget >= 12) return;
         state.pushupTarget += 1;
         persistState();
         renderWorkout();
@@ -3239,9 +3122,10 @@
 
       dom.resetBtn.addEventListener('click', function () {
         const done = getCompletedSetCount(state.activeComplex);
-        if (done > 0 && !window.confirm('Сбросить отметки комплекса ' + state.activeComplex + ' и секундомер?')) {
+        if ((done || Object.keys(state.logs[state.activeComplex]).length) && !window.confirm('Сбросить отметки комплекса ' + state.activeComplex + ' и секундомер?')) {
           return;
         }
+        state.logs[state.activeComplex] = {};
         state.checks[state.activeComplex] = {};
         state.warmupDone = false;
         state.cooldownDone = false;
@@ -3260,6 +3144,7 @@
         if (state.soundEnabled) playTone(560, 0.07, 0.08, 'sine');
       });
 
+      document.getElementById('guideBtn').onclick = () => openModal(dom.progressionModal);
       dom.progressionBtn.addEventListener('click', function () {
         openModal(dom.progressionModal);
       });
@@ -3293,7 +3178,7 @@
       });
 
       dom.warmupStartBtn.addEventListener('click', function () {
-        startCountdown(180, 'Разминка · плечи, таз, присед, отжим.', 'warmup');
+        startCountdown(300, 'Разминка · плечи, таз, присед, отжим.', 'warmup');
       });
 
       dom.cooldownStartBtn.addEventListener('click', function () {
@@ -3301,9 +3186,21 @@
       });
 
       dom.finishWorkoutBtn.addEventListener('click', function () {
+        if (getCompletedSetCount(state.activeComplex) < orderedSets(state.activeComplex).length &&
+            !confirm('Сохранить неполную тренировку и очистить её отметки?')) return;
         stopCountdown(false);
         stopTempo();
         openSummaryModal();
+      });
+
+      dom.workoutContainer.addEventListener('input', e => {
+        const input = e.target;
+        if (!input.dataset.key) return;
+        input.value = input.value.replace(/[^0-9]/g, '').replace(/^0+/, '').slice(0, 2);
+        const log = state.logs[state.activeComplex];
+        if (input.value) log[input.dataset.key] = Number(input.value);
+        else delete log[input.dataset.key];
+        persistState();
       });
 
       /* Delegated events inside workout cards */
@@ -3329,6 +3226,7 @@
           const exIdx = Number(btn.getAttribute('data-ex-idx'));
           openDiagramModal(ssIdx, exIdx);
         } else if (action === 'use-tempo') {
+          tempo.liftFirst = btn.dataset.lift === 'true';
           openTempoWithPreset(btn.getAttribute('data-tempo'));
         }
       });
@@ -3350,7 +3248,7 @@
 
       /* Summary Modal Push-up Quick Bump */
       dom.bumpPushupBtn.addEventListener('click', function () {
-        if (state.pushupTarget < 50) {
+        if (state.pushupTarget < 12) {
           state.pushupTarget += 1;
           persistState();
           renderWorkout();
@@ -3361,15 +3259,7 @@
 
       dom.summaryNextBtn.addEventListener('click', function () {
         const nextComplex = state.activeComplex === 'A' ? 'B' : 'A';
-        state.checks[state.activeComplex] = {};
-        state.activeComplex = nextComplex;
-        state.warmupDone = false;
-        state.cooldownDone = false;
-        stopCountdown(false);
-        stopTempo();
-        stopSessionClock(true);
-        persistState();
-        renderWorkout();
+        switchWorkout(nextComplex);
         closeModal(dom.summaryModal);
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
@@ -3403,11 +3293,15 @@
       /* ============================================================
          12. INITIAL BOOT & SERVICE WORKER REGISTRATION
          ============================================================ */
+      state.sessionElapsedSec = state.drafts[state.activeComplex]?.seconds || 0;
+      dom.sessionClock.textContent = formatClock(state.sessionElapsedSec);
+      window.addEventListener('pagehide', persistState);
       updateSoundUI();
-      setTempoPreset('3-1-1');
+      setTempoPreset('2-1-1');
       renderWorkout();
 
       document.addEventListener('visibilitychange', function () {
+        if (document.hidden) persistState();
         if (document.visibilityState === 'visible' && isAnyTimerRunning()) {
           requestWakeLock();
         }
@@ -3415,7 +3309,7 @@
 
       window.addEventListener('load', function () {
         try {
-          if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+          if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || ['localhost', '127.0.0.1'].includes(window.location.hostname))) {
             navigator.serviceWorker.register('./sw.js').catch(function () {});
           }
         } catch (err) {
