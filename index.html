@@ -13,1418 +13,211 @@
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
   <title>Силовая 2×4 кг · Тренировка</title>
   <style>
-    :root {
-      --bg: #0D0F11;
-      --surface: #15181C;
-      --surface-elevated: #1C2127;
-      --surface-canvas: #101317;
-      --border: #262C34;
-      --border-strong: #343C47;
-      --text: #F3F5F7;
-      --text-muted: #9BA5B2;
-      --accent: #C8FF2E;
-      --accent-dim: rgba(200, 255, 46, 0.14);
-      --accent-ink: #0B0E09;
-      --amber: #FFB020;
-      --amber-dim: rgba(255, 176, 32, 0.14);
-      --danger: #FF5C5C;
-
-      /* Strict 3-size body scale */
-      --text-heading: 1.125rem;
-      --text-body: 0.9375rem;
-      --text-sm: 0.8125rem;
-
-      --radius-lg: 16px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
-      --font-sans: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    [hidden] {
-      display: none !important;
-    }
-
-    html {
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: var(--font-sans);
-      font-size: 16px;
-      -webkit-font-smoothing: antialiased;
-      -webkit-tap-highlight-color: transparent;
-      scroll-behavior: smooth;
-      overscroll-behavior-y: none;
-    }
-
-    body {
-      min-height: 100dvh;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.45;
-      overflow-x: hidden;
-      overscroll-behavior-y: none;
-      padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
-    }
-
-    body.timer-active {
-      padding-bottom: calc(184px + env(safe-area-inset-bottom, 0px));
-    }
-
-    .tabular {
-      font-variant-numeric: tabular-nums;
-    }
-
-    button {
-      font-family: inherit;
-      font-size: var(--text-body);
-      color: inherit;
-      background: none;
-      border: none;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-
-    button:focus-visible,
-    [tabindex]:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    /* Sticky Top Header */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      padding-top: env(safe-area-inset-top, 0px);
-      background-color: rgba(13, 15, 17, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .topbar-inner {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 10px max(14px, env(safe-area-inset-right, 0px)) 10px max(14px, env(safe-area-inset-left, 0px));
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-      flex: 1;
-      overflow: hidden;
-    }
-
-    .brand-mark {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      background-color: var(--accent);
-      color: var(--accent-ink);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    .brand-title {
-      font-size: 1.1875rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      line-height: 1.1;
-    }
-
-    .session-clock {
-      display: inline-flex;
-      align-items: center;
-      font-size: var(--text-sm);
-      font-weight: 700;
-      color: var(--text-muted);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .session-clock.active {
-      color: var(--accent);
-    }
-
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .icon-btn {
-      min-height: 38px;
-      min-width: 38px;
-      padding: 0 12px;
-      border-radius: 10px;
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-size: var(--text-sm);
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      flex-shrink: 0;
-      transition: background-color 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease), transform 140ms var(--ease);
-    }
-
-    .icon-btn svg {
-      width: 17px;
-      height: 17px;
-      flex-shrink: 0;
-      display: block;
-    }
-
-    .icon-btn:hover {
-      background-color: var(--surface-elevated);
-      border-color: var(--border-strong);
-    }
-
-    .icon-btn:active {
-      transform: scale(0.97);
-    }
-
-    .icon-btn.is-active {
-      background-color: var(--accent-dim);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .icon-btn.is-muted {
-      color: var(--text-muted);
-    }
-
-    .btn-label-desktop {
-      display: inline;
-    }
-
-    /* Main Layout */
-    .app-shell {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 12px max(14px, env(safe-area-inset-right, 0px)) 20px max(14px, env(safe-area-inset-left, 0px));
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    /* Unified Top Utility Cluster */
-    .top-cluster {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    @media (min-width: 760px) {
-      .top-cluster {
-        flex-direction: row;
-        align-items: stretch;
-        gap: 12px;
-      }
-      .top-cluster .segmented {
-        flex: 0 0 320px;
-      }
-      .top-cluster .utility-strip {
-        flex: 1;
-      }
-    }
-
-    .segmented {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 3px;
-      gap: 3px;
-    }
-
-    .seg-btn {
-      min-height: 40px;
-      padding: 6px 12px;
-      border-radius: 9px;
-      font-size: var(--text-body);
-      font-weight: 700;
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      transition: background-color 180ms var(--ease), color 180ms var(--ease), transform 140ms var(--ease);
-    }
-
-    .seg-btn[aria-selected="true"] {
-      background-color: var(--accent);
-      color: var(--accent-ink);
-    }
-
-    .seg-btn:not([aria-selected="true"]):hover {
-      color: var(--text);
-      background-color: var(--surface-elevated);
-    }
-
-    .next-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background-color: var(--amber);
-      flex-shrink: 0;
-    }
-
-    .seg-btn[aria-selected="true"] .next-dot {
-      background-color: var(--accent-ink);
-    }
-
-    /* Compact Unified Utility + Progress Strip */
-    .utility-strip {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 9px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .utility-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .pushup-stepper {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .stepper-label {
-      font-size: var(--text-sm);
-      color: var(--text-muted);
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    .stepper-controls {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .step-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      background-color: var(--surface-elevated);
-      border: 1px solid var(--border-strong);
-      color: var(--text);
-      font-size: var(--text-heading);
-      font-weight: 700;
-      display: grid;
-      place-items: center;
-      transition: background-color 150ms var(--ease), border-color 150ms var(--ease), transform 120ms var(--ease);
-    }
-
-    .step-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .step-btn:active {
-      transform: scale(0.94);
-    }
-
-    .stepper-val {
-      min-width: 24px;
-      text-align: center;
-      font-size: var(--text-heading);
-      font-weight: 800;
-      color: var(--accent);
-    }
-
-    .utility-right {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .reset-btn {
-      height: 32px;
-      min-width: 32px;
-      padding: 0 9px;
-      border-radius: 8px;
-      background-color: var(--surface-elevated);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      font-size: var(--text-sm);
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      flex-shrink: 0;
-      transition: color 160ms var(--ease), border-color 160ms var(--ease), background-color 160ms var(--ease);
-    }
-
-    .reset-btn:hover {
-      color: var(--text);
-      border-color: var(--border-strong);
-    }
-
-    .utility-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .meta-summary {
-      font-size: var(--text-sm);
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      min-width: 0;
-    }
-
-    .progress-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex: 1 1 90px;
-      max-width: 180px;
-    }
-
-    .progress-track {
-      flex: 1;
-      height: 6px;
-      border-radius: 999px;
-      background-color: var(--surface-elevated);
-      overflow: hidden;
-      min-width: 44px;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background-color: var(--accent);
-      border-radius: 999px;
-      transition: width 240ms var(--ease);
-    }
-
-    .progress-count {
-      font-size: var(--text-sm);
-      font-weight: 700;
-      color: var(--text);
-      white-space: nowrap;
-    }
-
-    /* Warmup / Cooldown Utility Bars */
-    .phase-bar {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-    }
-
-    .phase-bar.is-done {
-      border-color: rgba(200, 255, 46, 0.32);
-    }
-
-    .phase-bar.is-highlighted {
-      border-color: var(--amber);
-      background-color: rgba(255, 176, 32, 0.06);
-    }
-
-    .phase-header {
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: nowrap;
-    }
-
-    .phase-info {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .phase-title {
-      font-size: var(--text-heading);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      white-space: nowrap;
-    }
-
-    .phase-sub {
-      font-size: var(--text-sm);
-      color: var(--text-muted);
-      white-space: nowrap;
-    }
-
-    .phase-controls {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .warmup-bar .primary-pill-btn,
-    .warmup-bar .secondary-pill-btn {
-      min-height: 36px;
-      padding: 0 12px;
-      font-size: var(--text-sm);
-    }
-
-    .cooldown-card {
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .cooldown-top {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .cooldown-sub {
-      font-size: var(--text-sm);
-      color: var(--text-muted);
-      margin-top: -4px;
-    }
-
-    .cooldown-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .cooldown-actions .primary-pill-btn,
-    .cooldown-actions .secondary-pill-btn {
-      min-height: 46px;
-      justify-content: center;
-      width: 100%;
-      font-size: var(--text-body);
-    }
-
-    .primary-pill-btn {
-      min-height: 42px;
-      padding: 0 16px;
-      border-radius: 10px;
-      background-color: var(--accent);
-      color: var(--accent-ink);
-      font-size: var(--text-body);
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: opacity 150ms var(--ease), transform 140ms var(--ease);
-    }
-
-    .primary-pill-btn:hover {
-      opacity: 0.92;
-    }
-
-    .primary-pill-btn:active {
-      transform: scale(0.97);
-    }
-
-    .secondary-pill-btn {
-      min-height: 42px;
-      padding: 0 14px;
-      border-radius: 10px;
-      background-color: var(--surface-elevated);
-      border: 1px solid var(--border-strong);
-      color: var(--text);
-      font-size: var(--text-sm);
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
-    }
-
-    .secondary-pill-btn:hover {
-      border-color: var(--accent);
-    }
-
-    .warmup-list {
-      padding: 0 16px 14px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 16px;
-      border-top: 1px solid var(--border);
-      padding-top: 12px;
-      font-size: var(--text-sm);
-      color: var(--text-muted);
-    }
-
-    .warmup-list[hidden] {
-      display: none;
-    }
-
-    .warmup-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .warmup-item::before {
-      content: "";
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background-color: var(--accent);
-      flex-shrink: 0;
-    }
-
-    /* Tempo Pacer Inline Bar */
-    .tempo-bar {
-      background-color: var(--surface);
-      border: 1px solid var(--accent);
-      border-radius: var(--radius-lg);
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .tempo-bar[hidden] {
-      display: none;
-    }
-
-    .tempo-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .tempo-readout {
-      display: flex;
-      align-items: baseline;
-      gap: 12px;
-    }
-
-    .tempo-phase-label {
-      font-size: var(--text-heading);
-      font-weight: 800;
-      color: var(--accent);
-      min-width: 96px;
-    }
-
-    .tempo-count-big {
-      font-size: 1.75rem;
-      font-weight: 800;
-      line-height: 1;
-      color: var(--text);
-    }
-
-    .tempo-reps {
-      font-size: var(--text-sm);
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .tempo-presets {
-      display: inline-flex;
-      background-color: var(--surface-canvas);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 3px;
-      gap: 3px;
-    }
-
-    .tempo-preset-btn {
-      min-height: 34px;
-      padding: 0 10px;
-      border-radius: 7px;
-      font-size: var(--text-sm);
-      font-weight: 700;
-      color: var(--text-muted);
-      transition: background-color 150ms var(--ease), color 150ms var(--ease);
-    }
-
-    .tempo-preset-btn.active {
-      background-color: var(--surface-elevated);
-      color: var(--accent);
-    }
-
-    .tempo-track {
-      height: 8px;
-      border-radius: 999px;
-      background-color: var(--surface-canvas);
-      overflow: hidden;
-    }
-
-    .tempo-fill {
-      height: 100%;
-      width: 0%;
-      background-color: var(--accent);
-      transition: width 120ms linear, background-color 150ms var(--ease);
-    }
-
-    .tempo-fill.phase-pause {
-      background-color: var(--amber);
-    }
-
-    .tempo-fill.phase-up {
-      background-color: #5EEAD4;
-    }
-
-    /* Superset Sections */
-    .superset-section {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .superset-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      padding-top: 6px;
-    }
-
-    .superset-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .superset-title {
-      font-size: var(--text-heading);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .floor-flow-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 8px;
-      background-color: var(--amber-dim);
-      border: 1px solid rgba(255, 176, 32, 0.45);
-      color: var(--amber);
-      font-size: var(--text-sm);
-      font-weight: 700;
-    }
-
-    .superset-cadence {
-      font-size: var(--text-sm);
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .exercise-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    @media (min-width: 820px) {
-      .exercise-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    /* Exercise Card */
-    .ex-card {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: border-color 180ms var(--ease);
-    }
-
-    .ex-card.all-done {
-      border-color: rgba(200, 255, 46, 0.42);
-    }
-
-    .ex-visual {
-      position: relative;
-      background-color: var(--surface-canvas);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 12px 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 158px;
-    }
-
-    .ex-visual > svg {
-      width: 100%;
-      max-width: 240px;
-      height: 142px;
-      display: block;
-    }
-
-    .ex-visual.is-paused > svg *,
-    .ex-visual.is-paused > svg {
-      animation-play-state: paused !important;
-    }
-
-    .visual-tools {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      display: flex;
-      gap: 6px;
-      z-index: 2;
-    }
-
-    .visual-tool-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      background-color: rgba(21, 24, 28, 0.88);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      flex-shrink: 0;
-      transition: color 150ms var(--ease), border-color 150ms var(--ease);
-    }
-
-    .visual-tool-btn svg {
-      width: 15px;
-      height: 15px;
-      max-width: none;
-      display: block;
-      flex-shrink: 0;
-    }
-
-    .visual-tool-btn:hover {
-      color: var(--accent);
-      border-color: var(--border-strong);
-    }
-
-    .ex-order-tag {
-      position: absolute;
-      top: 10px;
-      left: 12px;
-      font-size: var(--text-sm);
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    .ex-body {
-      padding: 14px 16px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      flex: 1;
-    }
-
-    .ex-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .ex-name {
-      font-size: var(--text-heading);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.25;
-    }
-
-    .ex-reps {
-      font-size: var(--text-heading);
-      font-weight: 800;
-      color: var(--accent);
-      white-space: nowrap;
-      line-height: 1.25;
-    }
-
-    .ex-meta-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: var(--text-sm);
-      color: var(--text-muted);
-    }
-
-    .ex-meta-actions {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .mini-link-btn {
-      padding: 4px 9px;
-      border-radius: 7px;
-      background-color: var(--surface-elevated);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      font-size: var(--text-sm);
-      font-weight: 600;
-      transition: color 150ms var(--ease), border-color 150ms var(--ease);
-    }
-
-    .mini-link-btn:hover,
-    .mini-link-btn.active {
-      color: var(--accent);
-      border-color: rgba(200, 255, 46, 0.45);
-    }
-
-    .cue-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .cue-list li {
-      font-size: var(--text-body);
-      color: var(--text);
-      padding-left: 14px;
-      position: relative;
-      line-height: 1.35;
-    }
-
-    .cue-list li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 8px;
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background-color: var(--accent);
-    }
-
-    .ex-tip-box {
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      background-color: var(--surface-elevated);
-      border-left: 3px solid var(--amber);
-      font-size: var(--text-sm);
-      color: var(--text-muted);
-      line-height: 1.45;
-    }
-
-    .ex-tip-box[hidden] {
-      display: none;
-    }
-
-    /* Set Checkboxes */
-    .sets-row {
-      margin-top: auto;
-      padding-top: 4px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .set-btn {
-      min-height: 48px;
-      padding: 10px 12px;
-      border-radius: var(--radius-md);
-      background-color: var(--surface-elevated);
-      border: 1px solid var(--border-strong);
-      color: var(--text);
-      font-size: var(--text-body);
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: background-color 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease), transform 120ms var(--ease);
-    }
-
-    .set-btn:hover {
-      border-color: var(--accent);
-    }
-
-    .set-btn:active {
-      transform: scale(0.97);
-    }
-
-    .set-btn.checked {
-      background-color: var(--accent);
-      border-color: var(--accent);
-      color: var(--accent-ink);
-    }
-
-    .check-circle {
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      border: 2px solid var(--text-muted);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      transition: border-color 150ms var(--ease), background-color 150ms var(--ease);
-    }
-
-    .set-btn.checked .check-circle {
-      border-color: var(--accent-ink);
-      background-color: var(--accent-ink);
-      color: var(--accent);
-    }
-
-    /* Sticky Bottom Rest Timer Dock */
-    .timer-dock {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 50;
-      background-color: rgba(21, 24, 28, 0.96);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-top: 1px solid var(--border-strong);
-      padding-bottom: env(safe-area-inset-bottom, 0px);
-      transition: background-color 180ms var(--ease), border-color 180ms var(--ease), box-shadow 180ms var(--ease);
-    }
-
-    .timer-dock.is-running {
-      background-color: rgba(21, 25, 31, 0.98);
-      border-top-color: rgba(200, 255, 46, 0.42);
-      box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.58);
-    }
-
-    .timer-dock.is-warning {
-      border-top-color: rgba(255, 176, 32, 0.7);
-    }
-
-    .timer-dock.is-finished {
-      border-top-color: var(--amber);
-    }
-
-    .dock-top-progress {
-      width: 100%;
-      height: 4px;
-      background-color: rgba(255, 255, 255, 0.08);
-      overflow: hidden;
-    }
-
-    .dock-top-progress-fill {
-      height: 100%;
-      width: 100%;
-      background-color: var(--accent);
-      transition: width 220ms linear, background-color 180ms var(--ease);
-    }
-
-    .timer-dock.is-warning .dock-top-progress-fill {
-      background-color: var(--amber);
-    }
-
-    .timer-dock-inner {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 10px max(14px, env(safe-area-inset-right, 0px)) 10px max(14px, env(safe-area-inset-left, 0px));
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .timer-dock.is-running .timer-dock-inner {
-      padding-top: 12px;
-      padding-bottom: 12px;
-    }
-
-    .dock-idle {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: nowrap;
-    }
-
-    .dock-idle-label {
-      font-size: var(--text-sm);
-      color: var(--text-muted);
-      font-weight: 700;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .quick-timers {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex: 1;
-      min-width: 0;
-    }
-
-    .qt-btn {
-      min-height: 46px;
-      padding: 0 10px;
-      border-radius: 10px;
-      background-color: var(--surface-elevated);
-      border: 1px solid var(--border-strong);
-      color: var(--text);
-      font-size: 0.95rem;
-      font-weight: 700;
-      flex: 1;
-      text-align: center;
-      white-space: nowrap;
-      transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease), transform 120ms var(--ease);
-    }
-
-    .qt-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .qt-btn:active {
-      transform: scale(0.96);
-    }
-
-    .qt-btn.highlight {
-      background-color: var(--accent);
-      border-color: var(--accent);
-      color: var(--accent-ink);
-    }
-
-    .dock-active {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .dock-active[hidden],
-    .dock-idle[hidden] {
-      display: none;
-    }
-
-    .timer-ring-group {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .ring-wrap {
-      position: relative;
-      width: 68px;
-      height: 68px;
-      flex-shrink: 0;
-    }
-
-    .ring-wrap svg {
-      width: 68px;
-      height: 68px;
-      transform: rotate(-90deg);
-      display: block;
-    }
-
-    .ring-bg {
-      fill: none;
-      stroke: var(--border-strong);
-      stroke-width: 5.5;
-    }
-
-    .ring-fg {
-      fill: none;
-      stroke: var(--accent);
-      stroke-width: 5.5;
-      stroke-linecap: round;
-      transition: stroke-dashoffset 220ms linear, stroke 180ms var(--ease);
-    }
-
-    .timer-dock.is-warning .ring-fg {
-      stroke: var(--amber);
-    }
-
-    .ring-center {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      font-size: var(--text-sm);
-      font-weight: 800;
-      color: var(--text-muted);
-    }
-
-    .timer-text {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .timer-headline {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .timer-digits {
-      font-size: clamp(2.75rem, 12vw, 3.375rem);
-      font-weight: 800;
-      line-height: 0.95;
-      letter-spacing: -0.03em;
-      color: var(--text);
-      white-space: nowrap;
-    }
-
-    .timer-dock.is-warning .timer-digits {
-      color: var(--amber);
-    }
-
-    .timer-phase-pill {
-      font-size: var(--text-sm);
-      font-weight: 700;
-      color: var(--accent);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .timer-dock.is-warning .timer-phase-pill {
-      color: var(--amber);
-    }
-
-    .timer-context {
-      font-size: var(--text-sm);
-      color: var(--text-muted);
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .timer-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .t-ctrl-btn {
-      min-height: 48px;
-      padding: 0 14px;
-      border-radius: 11px;
-      background-color: var(--surface-elevated);
-      border: 1px solid var(--border-strong);
-      color: var(--text);
-      font-size: var(--text-body);
-      font-weight: 700;
-      white-space: nowrap;
-      text-align: center;
-      transition: border-color 150ms var(--ease), color 150ms var(--ease), background-color 150ms var(--ease), transform 120ms var(--ease);
-    }
-
-    .t-ctrl-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .t-ctrl-btn:active {
-      transform: scale(0.97);
-    }
-
-    .t-ctrl-btn.primary {
-      background-color: var(--accent);
-      border-color: var(--accent);
-      color: var(--accent-ink);
-    }
-
-    /* Modals */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 80;
-      background-color: rgba(5, 7, 9, 0.78);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .modal-backdrop[hidden] {
-      display: none;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 520px;
-      max-height: 88dvh;
-      overflow-y: auto;
-      background-color: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .modal-title {
-      font-size: var(--text-heading);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .close-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 9px;
-      background-color: var(--surface-elevated);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      display: grid;
-      place-items: center;
-    }
-
-    .close-btn:hover {
-      color: var(--text);
-      border-color: var(--border-strong);
-    }
-
-    .rule-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .rule-list li {
-      padding: 10px 12px;
-      border-radius: var(--radius-md);
-      background-color: var(--surface-elevated);
-      font-size: var(--text-body);
-      line-height: 1.4;
-    }
-
-    .rule-list strong {
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    .nutrition-strip {
-      padding: 12px 14px;
-      border-radius: var(--radius-md);
-      background-color: var(--surface-canvas);
-      border: 1px solid var(--border);
-      font-size: var(--text-sm);
-      color: var(--text-muted);
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .nutrition-strip strong {
-      color: var(--text);
-    }
-
-    .summary-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    .stat-box {
-      padding: 12px;
-      border-radius: var(--radius-md);
-      background-color: var(--surface-elevated);
-      text-align: center;
-    }
-
-    .stat-val {
-      font-size: 1.375rem;
-      font-weight: 800;
-      color: var(--accent);
-      line-height: 1.2;
-    }
-
-    .stat-lbl {
-      font-size: var(--text-sm);
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .bump-box {
-      padding: 14px;
-      border-radius: var(--radius-md);
-      background-color: var(--accent-dim);
-      border: 1px solid rgba(200, 255, 46, 0.38);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .bump-box span {
-      font-size: var(--text-body);
-      font-weight: 600;
-    }
-
-    .lightbox-svg-wrap {
-      background-color: var(--surface-canvas);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 16px;
-      display: grid;
-      place-items: center;
-    }
-
-    .lightbox-svg-wrap svg {
-      width: 100%;
-      max-width: 440px;
-      height: auto;
-    }
-
-    /* ============================================================
-       CUSTOM VECTOR EXERCISE ANIMATIONS (3s down · 1.5s hold · 1s up)
-       ============================================================ */
+    :root{color-scheme:dark;--accent:#c0fa51;--line:#303435;--muted:#a5abad;--panel:#191c1e;--ink:#f7f8f6}
+    *{box-sizing:border-box}
+    [hidden]{display:none!important}
+    body{margin:0;background:#101213;color:var(--ink);font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+    button,input{font:inherit;color:inherit;border:0;background:none}
+    button,summary{cursor:pointer;touch-action:manipulation}
+    button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 12px;border-radius:10px;font-weight:550}
+    button:hover{background:#ffffff0b}
+    button:active{transform:scale(.97)}
+    button:disabled{opacity:.42}
+    :focus-visible{outline:2px solid var(--accent)}
+    h1,h2,h3,p{margin:0}
+    h1{font-size:clamp(24px,3vw,34px);line-height:1.13;letter-spacing:-.04em}
+    h2{font-size:20px;letter-spacing:-.03em}
+    h3{font-size:12px;color:var(--muted);font-weight:550;margin:19px 0 6px}
+    small{display:block;color:var(--muted);font-size:13px}
+    .row,.topbar-inner,.overview,.exercise,.modal-head,.phase-header,.counter,.timer-headline,.tempo-top,.bump-box{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .brand,.topbar-actions,.clock,.segmented,.phase-info,.phase-controls,.stepper,.stepper-controls,.tempo-readout,.pushup-stepper,.quick-timers{display:flex;align-items:center;gap:8px}
+    .topbar-inner,main{max-width:1136px;margin:auto;padding:0 32px}
+    header{border-bottom:1px solid var(--line)}
+    .topbar-inner{height:68px}
+    .brand-mark{background:var(--accent);color:#101213;display:grid;place-items:center;width:34px;height:34px;border-radius:10px}
+    .brand-mark svg{width:24px;height:24px;transform:rotate(-30deg)}
+    .brand-title{font-size:19px}
+    .topbar-actions{gap:0}
+    .topbar-actions svg{width:20px;height:20px}
+    .overview{padding:20px 0;gap:18px}
+    .segmented,.stepper,.stepper-controls{border:1px solid var(--line);border-radius:13px;background:var(--panel);padding:3px;gap:2px}
+    .seg-btn{font-size:14px;min-height:38px;color:var(--muted)}
+    .seg-btn[aria-selected=true],.tempo-preset-btn.active{background:#373c3e;color:white}
+    .next-dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+    #metaSummary,.status,.title p,.next,.extras,.phase-sub,.nutrition-strip,.stat-lbl{font-size:14px;color:var(--muted)}
+    .clock{margin-left:auto;font-weight:600;font-size:18px}
+    .clock svg,.status #round,.is-done h2,.is-active,.timer-phase-pill{color:var(--accent)}
+    .layout{display:grid;grid-template-columns: minmax(320px, .87fr) minmax(0,1.53fr);gap:24px;align-items:start;padding-bottom:32px}
+    #plan,#focus,.modal-card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px}
+    #plan{padding:22px}
+    #planBtn,#closePlan,#quickWarm{display:none}
+    .phase-header{margin-top:14px}
+    .phase-title,#cooldownStartBtn{font-size:15px;font-weight:600}
+    #warmupToggleBtn,#warmupStartBtn{font-size:13px;padding:0 8px}
+    #warmupStartBtn{color:var(--accent)}
+    .warmup-item{display:block;margin-bottom:6px;font-size:14px;color:var(--muted)}
+    .exercise{gap:1px;margin:0;padding:4px 0;border-radius:10px;min-height:62px}
+    .exercise.active{background:#c0fa5110;color:var(--accent)}
+    .name{flex:1;text-align:left;justify-content:flex-start;padding:0 6px;gap:10px;line-height:1.3;font-size:14px}
+    .number{padding:0;width:36px;font-size:13px;color:var(--muted);position:relative}
+    .number:before{content:'';position:absolute;inset:7px 3px;border:1px solid #44494a;border-radius:50%}
+    .number.now:before{border-color:var(--accent)}
+    .number.now,.number.checked{color:var(--accent)}
+    .number.checked:before{background:#c0fa511a;border-color:transparent}
+    #cooldownBar{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+    #cooldownStartBtn{padding:0}
+    #focus{padding:24px 30px}
+    .status{font-size:13px;font-weight:550}
+    .status b,.next b{color:var(--ink);font-weight:550}
+    .track,.tempo-track{height:5px;border-radius:6px;background:#363b3e;overflow:hidden;margin-top:12px}
+    .track>div,.tempo-fill{height:100%;background:var(--accent);transition:width .2s}
+    .title{text-align:center;margin:24px 0 16px}
+    .title p{margin-top:8px}
+    i{margin:0 5px}
+    .stage{height:clamp(190px,29vh,315px);position:relative;background:radial-gradient(ellipse at 50% 70%,#23292b,transparent 70%),radial-gradient(#303538 .8px,transparent 1px) center/18px 18px,#111416;border-radius:15px}
+    .stage>svg{width:100%;height:100%}
+    .stage button{position:absolute;right:6px;top:6px;width:44px;color:#c3cacc}
+    .stage #motion{right:auto;left:6px}
+    .paused *{animation-play-state:paused!important}
+    .cue{text-align:center;font-size:15px;margin:14px 0 4px;line-height:1.35}
+    .extras{justify-content:center;gap:20px}
+    .extras button{padding:0 6px}
+    .counter{border-top:1px solid var(--line);padding:16px 0;margin-top:8px}
+    .counter strong{font-size:18px;letter-spacing:-.02em}
+    .stepper,.stepper-controls{background:#111416}
+    .stepper button,.step-btn{font-size:24px;min-width:48px;min-height:46px;background:#292e30}
+    input{width:60px;font-size:26px;font-weight:650;text-align:center;padding:0}
+    .primary,.primary-pill-btn{background:var(--accent);color:#10140c;font-weight:700;min-height:48px}
+    .primary:hover,.primary-pill-btn:hover{background:#d4ff87}
+    #controls>.primary{width:100%;min-height:58px;font-size:18px;border-radius:14px}
+    .next{text-align:center;margin-top:14px}
+    .next b{margin-left:6px}
+    #remove,#save{width:100%;margin-top:8px}
+    .final{padding:60px 0;text-align:center}
+    .final p{max-width:340px;margin:16px auto}
+    .finished .extras,.timer-active #controls,.timer-active #quickWarm,.timer-active .extras,.timer-active #tempoBar{display:none!important}
+    .timer-headline{justify-content:center;gap:20px}
+    #timerDigits{font-size:44px;letter-spacing:-.04em;font-weight:700}
+    .timer-controls{display:grid;grid-template-columns:1fr 1fr 1.2fr 1.4fr;gap:6px}
+    .timer-controls button,.qt-btn,.secondary-pill-btn{background:#323739;padding:0 10px}
+    .timer-controls .primary{background:var(--accent)}
+    #undo{display:flex;margin:auto;font-size:14px;min-height:36px}
+    #undo{color:var(--muted);text-decoration:underline}
+    .ring-wrap{display:none}
+    .timer-active #timerDock{margin-top:16px}
+    .timer-active .timer-controls{margin-top:10px}
+    .timer-active #timerDigits{font-size:52px}
+    .timer-active #undo{min-height:44px}
+    .timer-active #timerSkipBtn{min-height:52px}
+    .preparing #workoutContainer,.preparing .status,.preparing #focus>.track{display:none}
+    #preparation{padding:24px 6px 8px}
+    #preparation .warmup-item{display:flex;align-items:center;gap:14px;font-size:16px;color:var(--ink);padding:16px 0;border-bottom:1px solid var(--line);counter-increment:movement}
+    #preparation .warmup-item:before{content:counter(movement,decimal-leading-zero);color:var(--accent);font-weight:600}
+    #preparation h1{margin-bottom:20px}
+    #preparation p{margin-top:16px}
+    .timer-controls button{min-height:48px}
+    .tempo-readout{flex:1;justify-content:center}
+    .tempo-top,.tempo-top .phase-controls{justify-content:center}
+    @media(max-height:740px) and (max-width:560px){
+      .stage{height:clamp(125px,22dvh,162px)}
+      .title{margin:10px 0}
+      .title h1{font-size:22px}
+      .cue{margin-top:8px;font-size:13px}
+      .counter{padding:8px 0}
+      .next{margin-top:8px}
+    }
+    .tempo-top,.phase-controls,.pushup-stepper,.bump-box{flex-wrap:wrap}
+    .tempo-top{padding:10px 0}
+    .tempo-presets button{padding:0 8px}
+    .tempo-count-big{font-size:26px;color:var(--accent)}
+    .modal-backdrop,#shade{position:fixed;inset:0;z-index:10;background:#030505b8;display:grid;place-items:center;padding:16px}
+    .modal-card{width:min(500px,100%);max-height:90dvh;overflow:auto;display:flex;flex-direction:column;gap:18px}
+    .modal-head{align-items:flex-start}
+    .close-btn,#closePlan{font-size:26px;width:44px;flex-shrink:0}
+    ul,ol{padding-left:22px;margin:0}
+    li{margin:0 0 10px}
+    li::marker{color:var(--accent)}
+    .lightbox-svg-wrap svg{width:100%;max-height:38vh}
+    #history summary{padding:14px 0;border-top:1px solid var(--line)}
+    #history p{margin-bottom:10px;color:var(--muted)}
+    .pushup-stepper,.quick-timers{justify-content:space-between}
+    .stepper-val{min-width:34px;text-align:center}
+    .qt-btn{flex:1}
+    .quick-timers{margin-top:8px}
+    #resetBtn{color:#ffa092}
+    .summary-stats{display:flex;justify-content:space-around;text-align:center}
+    .stat-val{font-size:24px;font-weight:700}
+    .nutrition-strip span{display:block;margin-top:6px}
+    body:has(.modal-backdrop:not([hidden])),body.planning{overflow:hidden}
+    @media(max-width:980px){
+      .topbar-inner,main{padding:0 16px}
+      .layout{gap:14px}
+      #plan,#focus{padding:16px}
+    }
+    @media(max-width:860px){
+      #plan{display:none}
+      .planning #plan{display:block;position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);max-height:92dvh;overflow:auto;z-index:6;border-radius:20px 20px 0 0;padding:20px 20px max(20px,env(safe-area-inset-bottom))}
+      #shade{z-index:5}
+      .layout{display:block}
+      #planBtn,#closePlan,#quickWarm{display:inline-flex}
+      #quickWarm{width:100%;background:#272c2d;font-size:14px;margin-top:14px}
+      main,.topbar-inner{max-width:660px}
+      #metaSummary{display:none}
+      .overview{gap:8px;padding:12px 0}
+      .topbar-inner{height:56px}
+      .clock{font-size:15px;gap:5px}
+      #planBtn{font-size:14px;padding:0 6px}
+      .seg-btn{padding:0 9px}
+      .status{font-size:12px}
+      .stage{height:clamp(160px,26dvh,255px)}
+    }
+    @media(max-width:560px){
+      .topbar-actions span,.clock svg{display:none}
+      .brand-title{font-size:16px}
+      .brand-mark{width:30px;height:30px}
+      .topbar-inner{padding:0 8px 0 16px}
+      main{padding:0 14px}
+      .layout{padding-bottom:max(16px,env(safe-area-inset-bottom))}
+      #focus{background:none;border:none;padding:0}
+      .extras{gap:12px;font-size:13px}
+      .title{margin:16px 0 12px}
+      .title p{margin-top:6px}
+      .cue{font-size:14px;margin:12px 4px 0}
+      .counter{margin:4px 0 0;padding:12px 0}
+      .counter strong{font-size:16px}
+      .stepper button{min-width:44px}
+      input{width:50px}
+      .seg-btn{font-size:13px;padding:0 7px;gap:4px}
+      .stage{background-color:#191d1f}
+      .modal-card{padding:16px}
+      .next{font-size:13px}
+      .timer-controls button{font-size:13px;padding:0 6px}
+      .extras button{padding:0 3px;gap:5px}
+      .track{margin-top:8px}
+      .overview{padding:8px 0 12px}
+      #quickWarm{margin-top:12px}
+    }
+    @media(max-width:380px){
+      #planBtn svg{display:none}
+      .seg-btn{font-size:12px;padding:0 5px}
+      .brand{gap:4px}
+      .topbar-actions button{padding:0 10px}
+      .extras{gap:6px}
+      .number{width:32px}
+      .stepper button{min-width:40px;padding:0 8px}
+      .counter small{font-size:12px}
+      .timer-controls button{padding:0 3px}
+    }
+    @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.anim-pose-b{opacity:.2}}
+    #warmupStartBtn{color:#111;min-height:40px;padding:0 12px}
+    .athlete{transform-origin:22px 130px;animation:lean 4s infinite}
+    .elbow{animation:bend 4s infinite}
+    @keyframes lean{0%,100%{transform:rotate(0)}50%,75%{transform:rotate(16deg)}}
+    @keyframes bend{
+      0%,100%{d:path("M125 34L140 54L154 73")}
+      50%,75%{d:path("M147.5 66L124 74L154 73")}
+    }
+    @media(prefers-reduced-motion:reduce){.athlete,.elbow{animation:none}}
     .svg-floor { stroke: #2D3540; stroke-width: 2; stroke-linecap: round; }
     .svg-prop { fill: #1D232B; stroke: #3A4452; stroke-width: 1.8; }
     .svg-ghost { stroke: #4B5666; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; fill: none; opacity: 0.24; stroke-dasharray: 4 3; }
@@ -1533,78 +326,10 @@
     .anim-ohp { animation: ohpPress 4s ease-in-out infinite; }
     .anim-muscle { animation: musclePulse 4s ease-in-out infinite; }
 
-    @media (max-width: 560px) {
-      .btn-label-desktop { display: none; }
-      .icon-btn { width: 38px; height: 38px; padding: 0; }
-      .brand-title { font-size: 1.0625rem; }
-      .app-shell { gap: 10px; padding-top: 10px; }
-      .superset-section { gap: 8px; }
-      .superset-head { padding-top: 2px; gap: 6px; }
-      .ex-visual { min-height: 132px; padding: 6px 10px 4px; }
-      .ex-visual > svg { height: 124px; }
-      .ex-body { padding: 12px 14px 14px; gap: 10px; }
-      .set-btn { min-height: 46px; }
-      .dock-active { flex-direction: column; align-items: stretch; gap: 12px; }
-      .ring-wrap, .ring-wrap svg { width: 64px; height: 64px; }
-      .timer-ring-group { gap: 12px; }
-      .timer-controls { display: grid; grid-template-columns: 1fr 1fr 1.25fr 1.25fr; width: 100%; gap: 6px; }
-      .t-ctrl-btn { padding: 0 6px; min-height: 46px; font-size: var(--text-sm); }
-      .summary-stats { grid-template-columns: 1fr; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-      }
-      .anim-pose-a { opacity: 0.25 !important; }
-      .anim-pose-b { opacity: 1 !important; }
-    }
-    .journal, .guide, .log-label {font-size:var(--text-sm);color:var(--text-muted)}
-    .journal summary {display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer;padding:7px 2px}
-    .journal summary::after {content:"＋";color:var(--accent)}
-    .journal[open]>summary::after,.journal details[open]>summary::after {content:"−"}
-    #journalTitle {margin-left:auto;color:var(--text)}
-    #history {max-height:260px;overflow:auto;line-height:1.75}
-    #history summary {border-top:1px solid var(--border);color:var(--text)}
-    .guide b {color:var(--text)}
-    .log-label {display:flex;justify-content:space-between;margin-top:auto}
-    .sets-row {margin-top:-6px}
-    .set-cell {display:grid;grid-template-columns: minmax(40px, 1fr) 1.8fr;gap:4px}
-    .set-cell input {min-width:0;width:100%;border:1px solid var(--border-strong);color:var(--text);background:var(--bg);border-radius:10px;font:600 16px var(--font-sans);text-align:center}
-    .set-btn {padding:6px;white-space:nowrap;gap:5px}
-    .upcoming .set-btn {border-color:var(--accent);color:var(--accent)}
-    button:disabled {opacity:.45;cursor:default}
-    .ex-card {scroll-margin-top:80px}
-    .superset-section + .superset-section {margin-top:24px}
-    .superset-head {gap:4px 12px}
-    .superset-title {font-weight:700}
-    .ex-reps {font-size:16px}
-    @media(max-width:370px){.ex-head,.ex-meta-row{flex-wrap:wrap}.check-circle{width:15px;height:15px}.set-btn{font-size:13px}.journal summary{font-size:12px}.ex-body{padding:10px}}
-    @media(prefers-reduced-motion:reduce){.ex-visual svg *{animation-play-state:paused}}
-    #timerContext {display:block;text-align:left;color:var(--accent);white-space:normal;line-height:1.25}
-    .timer-text {min-width:0}
-    .phase-bar {scroll-margin-top:80px}
-    .quick-timers [data-quick="90"] {order:1}
-    .quick-timers [data-quick="120"] {order:2}
-    @media(max-width:365px){.qt-btn{padding:0 6px}.dock-idle{gap:6px}.quick-timers{gap:5px}}
-    @media (max-width:365px) {
-      .brand {gap:6px}
-      .brand-title {font-size:14px}
-      .brand-mark {width:26px;height:26px}
-      .phase-info {align-items:flex-start;flex-direction:column;gap:0}
-      .phase-title {font-size:16px}
-      .warmup-bar .phase-controls button {padding:0 9px}
-      .modal-card {padding:14px}
-    }
-    #guideBtn {font-weight:600;color:var(--accent);font-size:inherit;margin-left:4px}
   </style>
 </head>
 <body>
 
-  <!-- Compact Sticky Header -->
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
@@ -1617,22 +342,8 @@
       </div>
 
       <div class="topbar-actions">
-        <button id="tempoToggleBtn" type="button" class="icon-btn" aria-expanded="false" aria-controls="tempoBar" title="Темп-метроном 2-1-1">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polygon points="12 3 4 21 20 21 12 3"/>
-            <line x1="12" y1="15" x2="17" y2="8"/>
-          </svg>
-          <span class="btn-label-desktop">Темп</span>
-        </button>
 
-        <button id="progressionBtn" type="button" class="icon-btn" title="Прогрессия и ориентиры">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
-            <polyline points="16 7 22 7 22 13"/>
-          </svg>
-          <span class="btn-label-desktop">Прогрессия</span>
-        </button>
-
+<button aria-label="Журнал" id="journalBtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 1 1 2 8 M4 4v6h6 M12 8v5l3 2"/></svg><span>Журнал</span></button>
         <button id="soundToggleBtn" type="button" class="icon-btn" aria-pressed="true" title="Звук таймера">
           <svg id="soundIconOn" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
@@ -1644,15 +355,14 @@
             <line x1="23" y1="9" x2="17" y2="15"/>
             <line x1="17" y1="9" x2="23" y2="15"/>
           </svg>
-        </button>
-      </div>
+        </button><button id="settingsBtn" aria-label="Настройки и прогрессия"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3m4 0h11M3 17h11m4 0h3M10 7a2 2 0 1 1 -4 0 2 2 0 0 1 4 0M18 17a2 2 0 1 1 -4 0 2 2 0 0 1 4 0"/></svg></button>
+</div>
     </div>
   </header>
-
-  <main class="app-shell">
-    <!-- Top Cluster: Complex Switcher + Compact Utility/Progress Strip -->
-    <section class="top-cluster" aria-label="Выбор комплекса, цель и прогресс">
-      <div class="segmented" role="tablist" aria-label="Комплекс">
+  <main>
+    <p id="storageError" hidden>Не удалось сохранить тренировку в браузере.</p>
+    <div class="overview">
+            <div class="segmented" role="tablist" aria-label="Комплекс">
         <button id="tabA" type="button" class="seg-btn" role="tab" aria-selected="true" data-complex="A">
           <span>Комплекс A</span>
           <span id="nextDotA" class="next-dot" hidden title="Следующий по графику"></span>
@@ -1663,49 +373,55 @@
         </button>
       </div>
 
-      <div class="utility-strip">
-        <div class="utility-top">
-          <div class="pushup-stepper" aria-label="Цель отжиманий">
-            <span class="stepper-label">Отжимания</span>
-            <div class="stepper-controls">
-              <button id="pushupDec" type="button" class="step-btn" aria-label="Уменьшить цель отжиманий">-</button>
-              <span id="pushupVal" class="stepper-val tabular">6</span>
-              <button id="pushupInc" type="button" class="step-btn" aria-label="Увеличить цель отжиманий">+</button>
-            </div>
-          </div>
 
-          <div class="utility-right">
-            <span id="sessionClock" class="session-clock tabular" title="Время тренировки">00:00</span>
-            <button id="resetBtn" type="button" class="reset-btn" title="Сбросить отметки текущей тренировки" aria-label="Сбросить тренировку">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
-                <path d="M3 3v5h5"/>
-              </svg>
-              <span class="btn-label-desktop">Сброс</span>
-            </button>
-          </div>
+      <span id="metaSummary"></span>
+      <button id="planBtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11"/></svg> План</button>
+      <span class="clock"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14a8 8 0 1 1 -16 0 8 8 0 1 1 16 0M10 2h4M12 14l3-4M18 7l2-2"/></svg><span id="sessionClock">00:00</span></span>
+    </div>
+    <div class="layout">
+      <aside id="plan">
+        <div class="row"><h2>План тренировки</h2><button id="closePlan" aria-label="Закрыть план">×</button></div>
+            <section id="warmupBar" class="phase-bar warmup-bar" aria-label="Разминка">
+      <div class="phase-header">
+        <div class="phase-info">
+          <h2 class="phase-title">Разминка</h2>
+          <span class="phase-sub tabular">5:00</span>
         </div>
-
-        <div class="utility-bottom">
-          <div id="metaSummary" class="meta-summary"></div>
-          <div class="progress-wrap">
-            <div class="progress-track" aria-hidden="true">
-              <div id="progressFill" class="progress-fill"></div>
-            </div>
-            <span id="progressCount" class="progress-count tabular">0 / 12</span>
-          </div>
+        <div class="phase-controls">
+          <button id="warmupToggleBtn" type="button" class="secondary-pill-btn" aria-expanded="false" aria-controls="warmupList">Состав</button>
+          <button id="warmupStartBtn" type="button" class="primary-pill-btn tabular">Старт</button>
         </div>
+      </div>
+      <div id="warmupList" class="warmup-list" hidden>
+        <span class="warmup-item">2 мин ходьбы на месте и круги плечами</span>
+        <span class="warmup-item">8 наклонов с отведением таза</span>
+        <span class="warmup-item">6-8 приседаний без веса</span>
+        <span class="warmup-item">5 лёгких отжиманий от стены</span>
       </div>
     </section>
 
-    <p id="storageError" role="alert" hidden>Браузер блокирует сохранение. После закрытия страницы записи могут исчезнуть.</p>
-    <details class="journal">
-      <summary><span id="schedule">Пн · Ср · Пт &nbsp; / &nbsp; A → B → A → B</span><span id="journalTitle">Журнал</span></summary>
-      <div id="history"></div>
-    </details>
 
-    <!-- Optional Live Tempo Pacer -->
-    <section id="tempoBar" class="tempo-bar" hidden aria-label="Темп-метроном">
+        <div id="steps"></div>
+        <div id="cooldownBar"><button id="cooldownStartBtn">Заминка</button></div>
+      </aside>
+      <section id="focus">
+        <div class="row status"><span id="round"></span><span><b id="progressCount"></b> подходов</span></div>
+        <div class="track"><div id="progressFill"></div></div>
+        <button id="quickWarm">▷　Разминка · 5 мин</button><div id="preparation" hidden></div><div id="workoutContainer"></div>
+        <div class="row extras">
+          <button id="how"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1zM12 6v14"/></svg>Техника</button>
+                  <button id="tempoToggleBtn" type="button" class="icon-btn" aria-expanded="false" aria-controls="tempoBar" title="Темп-метроном 2-1-1">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 3 4 21 20 21 12 3"/>
+            <line x1="12" y1="15" x2="17" y2="8"/>
+          </svg>
+          <span class="btn-label-desktop">Темп</span>
+        </button>
+
+
+          <button id="restBtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14a8 8 0 1 1 -16 0 8 8 0 1 1 16 0M10 2h4M12 14v-4"/></svg>Отдых</button>
+        </div>
+            <section id="tempoBar" class="tempo-bar" hidden aria-label="Темп-метроном">
       <div class="tempo-top">
         <div class="tempo-readout">
           <span id="tempoPhaseLabel" class="tempo-phase-label">Готов</span>
@@ -1727,60 +443,10 @@
       </div>
     </section>
 
-    <!-- Warm-up Bar (Collapsed by Default) -->
-    <section id="warmupBar" class="phase-bar warmup-bar" aria-label="Разминка">
-      <div class="phase-header">
-        <div class="phase-info">
-          <h2 class="phase-title">Разминка</h2>
-          <span class="phase-sub tabular">5:00</span>
-        </div>
-        <div class="phase-controls">
-          <button id="warmupToggleBtn" type="button" class="secondary-pill-btn" aria-expanded="false" aria-controls="warmupList">Состав</button>
-          <button id="warmupStartBtn" type="button" class="primary-pill-btn tabular">Старт</button>
-        </div>
-      </div>
-      <div id="warmupList" class="warmup-list" hidden>
-        <span class="warmup-item">2 мин ходьбы на месте и круги плечами</span>
-        <span class="warmup-item">8 наклонов с отведением таза</span>
-        <span class="warmup-item">6-8 приседаний без веса</span>
-        <span class="warmup-item">5 лёгких отжиманий от стены</span>
-      </div>
-    </section>
 
-    <p class="guide">Чередуй два упражнения каждой пары. Оставляй <b>2 повтора в запасе</b>. Впиши результат и отметь подход. <button id="guideBtn" type="button">Как прогрессировать?</button></p>
-    <!-- Dynamic Supersets Container -->
-    <div id="workoutContainer"></div>
-
-    <!-- Cool-down & Finish Section -->
-    <section id="cooldownBar" class="phase-bar cooldown-card" aria-label="Заминка и завершение">
-      <div class="cooldown-top">
-        <h2 class="phase-title">Заминка</h2>
-        <span class="phase-sub tabular">2:00</span>
-      </div>
-      <p class="cooldown-sub">Спокойная ходьба и расслабление</p>
-      <div class="cooldown-actions">
-        <button id="cooldownStartBtn" type="button" class="secondary-pill-btn tabular">Старт 2:00</button>
-        <button id="finishWorkoutBtn" type="button" class="primary-pill-btn">Завершить</button>
-      </div>
-    </section>
-  </main>
-
-  <!-- Sticky Smart Rest Timer Dock -->
-  <aside id="timerDock" class="timer-dock" aria-label="Таймер отдыха">
-    <div id="dockTopProgress" class="dock-top-progress" hidden aria-hidden="true">
-      <div id="dockTopProgressFill" class="dock-top-progress-fill"></div>
-    </div>
-    <div class="timer-dock-inner">
-      <div id="dockIdle" class="dock-idle">
-        <span id="dockIdleHint" class="dock-idle-label">Отдых</span>
-        <div class="quick-timers">
-          <button type="button" class="qt-btn tabular" data-quick="90" data-label="Между кругами">90 с</button>
-          <button type="button" class="qt-btn tabular" data-quick="45" data-label="Между упражнениями">45 с</button>
-          <button type="button" class="qt-btn tabular" data-quick="60" data-label="Отдых между подходами">60 с</button>
-          <button id="dockCooldownQuick" type="button" class="qt-btn highlight tabular" data-quick="120" data-label="Заминка · спокойная ходьба" hidden>2:00</button>
-        </div>
-      </div>
-
+        <div id="controls"></div>
+        <div id="timerDock">
+          <div id="dockTopProgress" hidden class="track"><div id="dockTopProgressFill"></div></div>
       <div id="dockActive" class="dock-active" hidden>
         <div class="timer-ring-group">
           <div class="ring-wrap" aria-hidden="true">
@@ -1795,21 +461,46 @@
               <div id="timerDigits" class="timer-digits tabular">0:30</div>
               <div id="timerPhasePill" class="timer-phase-pill tabular">Отдых</div>
             </div>
-            <button id="timerContext" type="button" class="timer-context">Далее</button>
+
           </div>
         </div>
 
-        <div class="timer-controls">
+        <button id="undo">Отменить подход</button><div class="timer-controls">
           <button id="timerMinusBtn" type="button" class="t-ctrl-btn tabular">-15с</button>
           <button id="timerPlusBtn" type="button" class="t-ctrl-btn tabular">+15с</button>
           <button id="timerPauseBtn" type="button" class="t-ctrl-btn">Пауза</button>
-          <button id="timerSkipBtn" type="button" class="t-ctrl-btn primary">Пропуск</button>
+          <button id="timerSkipBtn" type="button" class="t-ctrl-btn primary">Пропустить</button>
         </div>
       </div>
     </div>
-  </aside>
 
-  <!-- Progression & Recovery Modal -->
+      </section>
+    </div>
+  </main>
+  <div id="shade" hidden></div>
+<div id="settings" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Настройки" hidden><div class="modal-card"><div class="modal-head"><h2>Настройки</h2><button class="close-btn" aria-label="Закрыть" data-close-modal="settings">×</button></div>          <div class="pushup-stepper" aria-label="Цель отжиманий">
+            <span class="stepper-label">Цель отжиманий</span>
+            <div class="stepper-controls">
+              <button id="pushupDec" type="button" class="step-btn" aria-label="Уменьшить цель отжиманий">-</button>
+              <span id="pushupVal" class="stepper-val tabular">6</span>
+              <button id="pushupInc" type="button" class="step-btn" aria-label="Увеличить цель отжиманий">+</button>
+            </div>
+          </div>
+
+      <div id="dockIdle" class="dock-idle">
+        <span id="dockIdleHint" class="dock-idle-label">Отдых</span>
+        <div class="quick-timers">
+          <button type="button" class="qt-btn tabular" data-quick="90" data-label="Между кругами">90 с</button>
+          <button type="button" class="qt-btn tabular" data-quick="45" data-label="Между упражнениями">45 с</button>
+          <button type="button" class="qt-btn tabular" data-quick="60" data-label="Отдых между подходами">60 с</button>
+          <button id="dockCooldownQuick" type="button" class="qt-btn highlight tabular" data-quick="120" data-label="Заминка · спокойная ходьба" hidden>2:00</button>
+        </div>
+      </div>
+
+
+<button id="progressionBtn">Как повышать нагрузку →</button>
+<button id="resetBtn">Сбросить текущую тренировку</button>
+<button id="finishWorkoutBtn">Завершить досрочно</button></div></div><div id="journal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Журнал" hidden><div class="modal-card"><div class="modal-head"><h2>Журнал</h2><button class="close-btn" aria-label="Закрыть" data-close-modal="journal">×</button></div><div id="history"></div></div></div>  <!-- Progression & Recovery Modal -->
   <div id="progressionModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="progModalTitle">
     <div class="modal-card">
       <div class="modal-head">
@@ -2057,20 +748,28 @@
             <path class="svg-arrow" d="M68 55v40m-6 -6l6 6 6 -6"/>
           </svg>`,
         incline: () => `
-          <svg viewBox="0 0 220 150" role="img" aria-label="Отжимания от стола">
-            <path class="svg-floor" d="M15 132H203"/>
-            <path class="svg-prop" d="M142 78h57v7h-57zM150 85h6v46h-6zM187 85h6v46h-6z"/>
-            <g class="anim-pose-a">
-              <path class="svg-limb" d="M35 129L83 79M124 37L143 74"/>
-              <path class="svg-torso" d="M83 79L124 37"/>
-              <circle class="svg-head" cx="135" cy="29" r="8"/>
+          <svg viewBox="0 0 240 150" role="img" aria-label="Отжимание от устойчивого стола">
+            <path d="M12 134H227" stroke="#52595c"/>
+            <path d="M155 80h7v53h-7zM209 80h7v53h-7z" fill="#394248"/>
+            <path d="M149 76h73v6h-73z" fill="#68747a"/>
+            <path d="M149 76h73" stroke="#aab3b7"/>
+            <g class="athlete">
+              <path d="M17 128Q15 124 23 119L30 116L37 117L35 124L23 130Z" fill="#e1e6e9"/>
+              <path d="M24 128L36 122" stroke="#adf351" stroke-width="2"/>
+              <path d="M32 117L61 92L92 62" fill="none" stroke="#bac5cc" stroke-width="10" stroke-linejoin="round"/>
+              <path d="M28 119l11-10 7 8-11 9Z" fill="#fafafa"/>
+              <path d="M61 84L83 61Q91 53 98 62L104 70L76 98Z" fill="#546068"/>
+              <path d="M75 92L98 69" stroke="#a9b5b9" stroke-width="2"/>
+              <path d="M129 29l13-8" stroke="#cad3d9" stroke-width="9"/>
+              <path d="M137 15q6-8 13-1l4 4-1 6-5 5q-5 3-10-4Z" fill="#e8ecef"/>
+              <path d="M137 24q-8-7 0-13t16 3l-8 5-3 5Z" fill="#65717a"/>
+              <path d="M83 58Q100 36 122 22Q128 17 134 25L140 33Q140 39 134 44L119 55L104 74Z" fill="#bef752"/>
+              <path d="M93 65l26-24 13 4-28 29Z" fill="#95c340"/>
             </g>
-            <g class="anim-pose-b">
-              <path class="svg-limb" d="M35 129L96 94M147 64L123 77L143 74"/>
-              <path class="svg-torso" d="M96 94L147 64"/>
-              <circle class="svg-head" cx="160" cy="59" r="8"/>
-            </g>
-            <path class="svg-arrow" d="M152 25l17 19m-9 -1l9 1 -1 -9"/>
+            <path d="M125 34L140 54L154 73" fill="none" class="elbow" stroke="#e9eef0" stroke-linejoin="round" stroke-linecap="round" stroke-width="9"/>
+            <path d="M125 34L140 54L154 73" fill="none" class="elbow" stroke="#a4d943" stroke-width="13" stroke-dasharray="14 90"/>
+            <path d="M151 74h10" stroke="#f4f7f8" stroke-width="5" stroke-linecap="round"/>
+            <path class="svg-arrow" d="M174 21l15 23m-10-3 10 3 2-10"/>
           </svg>`,
         'staggered-rdl': function () {
           return (
@@ -2417,8 +1116,8 @@
         logs: saved.logs || { A: {}, B: {} },
         drafts: saved.drafts || {},
         history: Array.isArray(saved.history) ? saved.history : [],
-        openTips: {},
-        pausedDiagrams: {}
+
+
       };
 
       if (!state.checks.A) state.checks.A = {};
@@ -2486,7 +1185,7 @@
         timerRingPct: document.getElementById('timerRingPct'),
         timerDigits: document.getElementById('timerDigits'),
         timerPhasePill: document.getElementById('timerPhasePill'),
-        timerContext: document.getElementById('timerContext'),
+
         timerMinusBtn: document.getElementById('timerMinusBtn'),
         timerPlusBtn: document.getElementById('timerPlusBtn'),
         timerPauseBtn: document.getElementById('timerPauseBtn'),
@@ -2569,7 +1268,7 @@
         intervalId: null
       };
 
-      function startCountdown(seconds, label, kind) {
+      function startCountdown(seconds, label, kind, allowUndo = false) {
         stopTempo();
         ensureSessionStarted();
         timer.active = true;
@@ -2579,9 +1278,10 @@
         timer.remainingSec = timer.totalSec;
         timer.endTimeMs = Date.now() + timer.remainingSec * 1000;
         timer.label = label || 'Отдых';
+        $('undo').hidden = !undoKey || !allowUndo;
         timer.lastBeepSec = -1;
 
-        dom.dockIdle.hidden = true;
+
         dom.dockActive.hidden = false;
         dom.dockTopProgress.hidden = false;
         dom.timerDock.classList.add('is-running');
@@ -2589,14 +1289,14 @@
         document.body.classList.add('timer-active');
         dom.timerPauseBtn.textContent = 'Пауза';
         const phaseTitle = timer.kind === 'warmup' ? 'Разминка' : (timer.kind === 'cooldown' ? 'Заминка' : 'Отдых');
-        dom.timerPhasePill.textContent = phaseTitle + ' · ' + formatShortTimer(timer.totalSec);
-        dom.timerContext.textContent = timer.label + ' →';
-        dom.timerContext.onclick = () => {
-          const card = document.querySelector('.upcoming')?.closest('article');
-          const target = kind === 'warmup' ? dom.warmupBar : kind === 'cooldown' ? dom.cooldownBar : card || dom.cooldownBar;
-          target.scrollIntoView({block: 'start'});
-        };
-
+        dom.timerPhasePill.textContent = phaseTitle;
+        const warm = kind === 'warmup';
+        const cool = kind === 'cooldown';
+        $('focus').classList.toggle('preparing', warm || cool);
+        $('preparation').hidden = !(warm || cool);
+        $('preparation').innerHTML = warm ? '<h1>Разминка</h1>' + dom.warmupList.innerHTML :
+          cool ? '<h1>Заминка</h1><p>Спокойно походи и восстанови дыхание.</p>' : '';
+        requestAnimationFrame(() => dom.timerDock.scrollIntoView({block:'nearest'}));
         playTone(520, 0.08, 0.08, 'sine');
         requestWakeLock();
         updateTimerUI();
@@ -2648,7 +1348,7 @@
         if (nextRem > timer.totalSec) {
           timer.totalSec = Math.ceil(nextRem);
           const phaseTitle = timer.kind === 'warmup' ? 'Разминка' : (timer.kind === 'cooldown' ? 'Заминка' : 'Отдых');
-          dom.timerPhasePill.textContent = phaseTitle + ' · ' + formatShortTimer(timer.totalSec);
+          dom.timerPhasePill.textContent = phaseTitle;
         }
         if (!timer.paused) {
           timer.endTimeMs = Date.now() + timer.remainingSec * 1000;
@@ -2686,9 +1386,11 @@
         if (!isAnyTimerRunning()) releaseWakeLock();
         dom.dockActive.hidden = true;
         dom.dockTopProgress.hidden = true;
-        dom.dockIdle.hidden = false;
+
         dom.timerDock.classList.remove('is-running', 'is-warning');
         document.body.classList.remove('timer-active');
+        $('focus').classList.remove('preparing');
+        $('preparation').hidden=true;
         if (completedNaturally) {
           dom.timerDock.classList.add('is-finished');
           if (finishedKind === 'warmup') {
@@ -2817,14 +1519,6 @@
         dom.tempoFill.className = 'tempo-fill';
       }
 
-      function openTempoWithPreset(presetStr) {
-        dom.tempoBar.hidden = false;
-        dom.tempoToggleBtn.classList.add('is-active');
-        dom.tempoToggleBtn.setAttribute('aria-expanded', 'true');
-        if (presetStr) setTempoPreset(presetStr);
-        dom.tempoBar.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-
       /* ============================================================
          9. RENDERING & INTERACTION LOGIC
          ============================================================ */
@@ -2839,7 +1533,7 @@
         dom.progressFill.style.width = Math.round((done / total) * 100) + '%';
 
         const nextRec = state.lastCompleted === 'A' ? 'B' : (state.lastCompleted === 'B' ? 'A' : 'A');
-        dom.metaSummary.textContent = '≈ 30–40 мин · 2 круга';
+        dom.metaSummary.textContent = '30–40 мин · 6 упражнений';
 
         dom.nextDotA.hidden = !(state.lastCompleted && nextRec === 'A');
         dom.nextDotB.hidden = !(state.lastCompleted && nextRec === 'B');
@@ -2849,19 +1543,20 @@
         dom.cooldownBar.classList.toggle('is-highlighted', finalSetDone && !state.cooldownDone);
         dom.dockCooldownQuick.hidden = !finalSetDone;
         dom.dockIdle.querySelector('[data-quick="45"]').hidden = finalSetDone;
-        dom.dockIdleHint.textContent = finalSetDone ? 'Заминка' : 'Отдых';
+        dom.dockIdleHint.textContent = 'Таймер отдыха';
       }
 
       function updatePhaseBars() {
+        $('quickWarm').hidden = state.warmupDone || getCompletedSetCount(state.activeComplex)>0;
         dom.warmupBar.classList.toggle('is-done', state.warmupDone);
         dom.warmupStartBtn.textContent = state.warmupDone ? 'Ещё раз' : 'Старт';
         dom.cooldownBar.classList.toggle('is-done', state.cooldownDone);
-        dom.cooldownStartBtn.textContent = state.cooldownDone ? 'Повторить 2:00' : 'Старт 2:00';
+        dom.cooldownStartBtn.textContent = state.cooldownDone ? 'Заминка ✓' : 'Заминка · 2 мин';
       }
 
       function updateSoundUI() {
-        dom.soundIconOn.hidden = !state.soundEnabled;
-        dom.soundIconOff.hidden = state.soundEnabled;
+        dom.soundIconOn.toggleAttribute('hidden', !state.soundEnabled);
+        dom.soundIconOff.toggleAttribute('hidden', state.soundEnabled);
         dom.soundToggleBtn.setAttribute('aria-pressed', String(state.soundEnabled));
         dom.soundToggleBtn.classList.toggle('is-muted', !state.soundEnabled);
       }
@@ -2874,7 +1569,7 @@
       function renderJournal() {
         const history = document.getElementById('history');
         history.replaceChildren();
-        document.getElementById('journalTitle').textContent = 'Журнал · ' + state.history.length;
+        
         if (!state.history.length) history.textContent = 'После завершения здесь появятся дата, время и повторы. Записи хранятся в этом браузере.';
         for (const entry of state.history) {
           const row = document.createElement('details');
@@ -2899,102 +1594,93 @@
         dom.pushupDec.disabled = state.pushupTarget <= 6;
         dom.pushupInc.disabled = state.pushupTarget >= 12;
         dom.pushupVal.textContent = String(state.pushupTarget);
+        dom.cooldownStartBtn.disabled = !getCompletedSetCount(wk.id);
 
-        const previous = state.history.find(entry => entry.id === state.activeComplex);
-        const previousPushups = state.history.find(entry => Object.keys(entry.logs).some(key => key.includes('-incline:')));
-        const next = orderedSets(wk.id).find(step => !checks[step.key]);
-        renderJournal();
-        let html = '';
-        wk.supersets.forEach(function (ss, ssIdx) {
-          html += '<section class="superset-section" aria-label="' + ss.title + '">';
-          html += '<div class="superset-head">';
-          html += '<div class="superset-title-wrap">';
-          html += '<h2 class="superset-title">' + ss.title + '</h2>';
-          html += '</div>';
-          html += '<span class="superset-cadence tabular">' + ss.cadence + '</span>';
-          html += '</div>';
-
-          html += '<div class="exercise-grid">';
-          ss.exercises.forEach(function (ex, exIdx) {
-            const s1 = Boolean(checks[ex.id + ':1']);
-            const s2 = Boolean(checks[ex.id + ':2']);
-            const allDone = s1 && s2;
-            const repsText = ex.isPushup ? (state.pushupTarget + ' повт.') : ex.reps;
-            const tipOpen = Boolean(state.openTips[ex.id]);
-            const isPaused = Boolean(state.pausedDiagrams[ex.id]);
-            const svgMarkup = DIAGRAMS[ex.diagram] ? DIAGRAMS[ex.diagram]() : '';
-
-            html += '<article class="ex-card' + (allDone ? ' all-done' : '') + '" data-ex-id="' + ex.id + '">';
-            html += '<div class="ex-visual' + (isPaused ? ' is-paused' : '') + '">';
-            html += '<span class="ex-order-tag tabular">' + (ssIdx + 1) + '.' + (exIdx + 1) + '</span>';
-            html += svgMarkup;
-            html += '<div class="visual-tools">';
-            html += '<button type="button" class="visual-tool-btn" data-action="pause-svg" data-ex-id="' + ex.id + '" title="' + (isPaused ? 'Воспроизвести анимацию' : 'Пауза анимации') + '" aria-label="' + (isPaused ? 'Воспроизвести анимацию' : 'Пауза анимации') + '">';
-            html += isPaused
-              ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>'
-              : '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
-            html += '</button>';
-            html += '<button type="button" class="visual-tool-btn" data-action="expand-svg" data-ex-id="' + ex.id + '" data-ss-idx="' + ssIdx + '" data-ex-idx="' + exIdx + '" title="Увеличить схему" aria-label="Увеличить схему">';
-            html += '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>';
-            html += '</button>';
-            html += '</div>';
-            html += '</div>';
-
-            html += '<div class="ex-body">';
-            html += '<div class="ex-head">';
-            html += '<h3 class="ex-name">' + ex.name + '</h3>';
-            html += '<span class="ex-reps tabular">' + repsText + '</span>';
-            html += '</div>';
-
-            html += '<div class="ex-meta-row">';
-            html += '<span>' + ex.meta + '</span>';
-            html += '<div class="ex-meta-actions">';
-            html += '<button type="button" class="mini-link-btn tabular" data-action="use-tempo" data-lift="' + Boolean(ex.liftFirst) + '" data-tempo="' + ex.tempo + '" title="Запустить темп ' + ex.tempo + '">Темп ' + ex.tempo + '</button>';
-            html += '<button type="button" class="mini-link-btn' + (tipOpen ? ' active' : '') + '" data-action="toggle-tip" data-ex-id="' + ex.id + '" aria-expanded="' + String(tipOpen) + '" aria-label="Советы по технике">?</button>';
-            html += '</div>';
-            html += '</div>';
-
-            html += '<ul class="cue-list">';
-            ex.cues.forEach(function (cue) {
-              html += '<li>' + cue + '</li>';
-            });
-            html += '</ul>';
-
-            html += '<div class="ex-tip-box"' + (tipOpen ? '' : ' hidden') + '>' + ex.tip + '</div>';
-
-            const last = (ex.isPushup ? previousPushups : previous)?.logs || {};
-            const prior = [1,2].map(n => Number(ex.isPushup ? last['a-incline:' + n] || last['b-incline:' + n] : last[ex.id + ':' + n]) || '–');
-            html += '<div class="log-label">Повторы' + (ex.reps?.includes('/') ? ' на сторону' : '') +
-              (prior.some(Number) ? '<span>Было ' + prior.join(' / ') + '</span>' : '') + '</div>';
-            html += '<div class="sets-row">';
-            [1, 2].forEach(function (setNum) {
-              const checked = setNum === 1 ? s1 : s2;
-              const key = ex.id + ':' + setNum;
-              const value = Number(state.logs[wk.id][key]) || '';
-              html += '<div class="set-cell' + (next?.key === key ? ' upcoming' : '') + '">' +
-                '<input type="text" inputmode="numeric" maxlength="2" placeholder="–" data-key="' + key +
-                '" aria-label="' + ex.name + ', повторы в подходе ' + setNum + '" value="' + value + '">';
-              html += '<button type="button" class="set-btn' + (checked ? ' checked' : '') + '" ' +
-                'data-action="toggle-set" data-ex-id="' + ex.id + '" data-ss-idx="' + ssIdx + '" data-ex-idx="' + exIdx + '" data-set-num="' + setNum + '" ' +
-                'aria-pressed="' + String(checked) + '">';
-              html += '<span class="check-circle" aria-hidden="true">' +
-                (checked ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : '') +
-                '</span>';
-              html += '<span>№ ' + setNum + '</span>';
-              html += '</button></div>';
-            });
-            html += '</div>';
-
-            html += '</div>';
-            html += '</article>';
-          });
-          html += '</div>';
-          html += '</section>';
-        });
-
-        dom.workoutContainer.innerHTML = html;
+        const steps = orderedSets(wk.id);
+        current = steps.find(step => step.key === selected) || steps.find(step => !checks[step.key]);
+        $('steps').innerHTML = wk.supersets.map((ss,i) =>
+          '<h3>Пара ' + (i+1) + ' · ' + ss.interRest + ' с между кругами</h3>' +
+          ss.exercises.map((ex,j) => {
+            const active = current?.ex === ex;
+            const key = ex.id + ':';
+            const target = !checks[key+'1'] ? 1 : 2;
+            return `<div class="exercise ${active?'active':''}">
+              <button data-select="${key+target}" class="name"><small>0${2*i+j+1}</small>${ex.name}</button>
+              ${[1,2].map(n=>`<button data-select="${key+n}" aria-label="${ex.name}, подход ${n}"
+                 class="number ${current?.key===key+n?'now':''} ${checks[key+n]?'checked':''}">${checks[key+n]?'✓':n}</button>`).join('')}
+            </div>`;
+          }).join('')).join('');
         updateProgressUI();
         updatePhaseBars();
+        $('round').textContent = current ? 'Пара ' + (wk.supersets.indexOf(current.ss)+1) + ' из 3  ·  Круг ' + current.round + ' из 2' : 'Все подходы выполнены';
+        $('focus').classList.toggle('finished', !current);
+
+        if (tempo.running) stopTempo();
+        $('tempoBar').hidden = true;
+        dom.tempoToggleBtn.classList.remove('is-active');
+        dom.tempoToggleBtn.setAttribute('aria-expanded','false');
+        if (!current) {
+          dom.workoutContainer.innerHTML = '<div class="final"><h1>Заминка</h1><p>Две минуты спокойной ходьбы. Расслабь плечи и восстанови дыхание.</p></div>';
+          $('controls').innerHTML = '<button class="primary" id="cool">Начать заминку · 2:00</button><button id="save">Завершить без заминки</button>';
+          $('cool').onclick = () => dom.cooldownStartBtn.click();
+          $('save').onclick = () => dom.finishWorkoutBtn.click();
+          return;
+        }
+        const {key,ex,round,ss} = current;
+        const previous = state.history.find(entry => entry.logs[key] || (ex.isPushup && entry.logs[(wk.id==='A'?'b':'a')+'-incline:'+round]));
+        const last = previous?.logs[key] || (ex.isPushup && previous?.logs[(wk.id==='A'?'b':'a')+'-incline:'+round]);
+        const target = ex.isPushup ? state.pushupTarget : parseInt(ex.reps,10);
+        reps = state.logs[wk.id][key] || (ex.isPushup ? target : last || target);
+        const next = steps.find(step => !checks[step.key] && step.key!==key);
+        const checked = checks[key];
+        const perSide = ex.reps?.includes('/');
+        dom.workoutContainer.innerHTML = `
+          <div class="title"><h1>${ex.name}</h1>
+          <p>${ex.isPushup?'Свой вес':ex.meta} <i>·</i> Цель ${ex.isPushup?target:ex.reps}${perSide?'':' повт.'}</p></div>
+          <div class="stage">
+            ${DIAGRAMS[ex.diagram]()}
+            <button id="motion" aria-label="Остановить анимацию">Ⅱ</button>
+            <button id="expand" aria-label="Увеличить схему"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></button>
+          </div>
+          <p class="cue">${ex.cues[0]}</p>`;
+        $('controls').innerHTML = `
+          <div class="row counter"><div><strong>Повторы${perSide?' на сторону':''}</strong>
+          <small>${last?'В прошлый раз · '+last:'Оставь 2 в запасе'}</small></div>
+          <div class="stepper"><button id="minus" aria-label="На один меньше">−</button>
+          <input aria-label="Фактические повторы" id="reps" inputmode="numeric" maxlength="2" value="${reps}">
+          <button id="plus" aria-label="На один больше">+</button></div></div>
+          <button class="primary" id="complete">${checked?'Сохранить повторы':'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 12l5 5L20 6"/></svg>Подход выполнен'}</button>
+          ${checked?'<button id="remove">Снять отметку</button>':`<div class="next">Далее <b>${next?.ex.name || 'Заминка'}</b></div>`}`;
+        $('motion').onclick = () => {
+          const paused = document.querySelector('.stage').classList.toggle('paused');
+          $('motion').textContent = paused?'▶':'Ⅱ';
+          $('motion').setAttribute('aria-label',paused?'Продолжить анимацию':'Остановить анимацию');
+        };
+        $('expand').onclick = $('how').onclick = () => openDiagramModal(wk.supersets.indexOf(ss),ss.exercises.indexOf(ex));
+        function change(number) {
+          reps = Math.max(1,Math.min(99,number));
+          $('reps').value = reps;
+          $('minus').disabled = reps<=1;
+          $('plus').disabled = reps>=99;
+        }
+        change(reps);
+        $('reps').onfocus = e => e.target.select();
+        $('reps').oninput = e => {
+          e.target.value=e.target.value.replace(/\D/g,'');
+          if (+e.target.value) reps=+e.target.value;
+        };
+        $('reps').onblur = () => change(reps);
+        $('minus').onclick = () => change(reps-1);
+        $('plus').onclick = () => change(reps+1);
+        $('complete').onclick = () => {
+          state.logs[wk.id][key]=reps;
+          selected=null;
+          stopTempo();
+          if (checked) { persistState(); renderWorkout(); return; }
+          undoKey=key;
+          handleSetToggle(wk.supersets.indexOf(ss),ss.exercises.indexOf(ex),round,ex.id);
+        };
+        if (checked) $('remove').onclick=()=>undo(key);
       }
 
       function handleSetToggle(ssIdx, exIdx, setNum, exId) {
@@ -3010,12 +1696,12 @@
           const next = orderedSets(wk.id).find(step => !state.checks[wk.id][step.key]);
           if (next) {
             const rest = exIdx === 0 && next.ss === ss && next.round === setNum ? ss.intraRest : ss.interRest;
-            startCountdown(rest, next.ex.name + ' · № ' + next.round, 'rest');
+            startCountdown(rest, next.ex.name + ' · № ' + next.round, 'rest', true);
           } else {
             stopTempo();
             stopCountdown(false);
             playFinishChime();
-            dom.cooldownBar.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
           }
         } else {
           if (timer.kind === 'rest' && timer.active) stopCountdown(false);
@@ -3028,7 +1714,9 @@
          10. MODALS (PROGRESSION, SUMMARY, DIAGRAM LIGHTBOX)
          ============================================================ */
       function openModal(el) {
+        document.querySelectorAll('.modal-backdrop').forEach(item => item.hidden = true);
         el.hidden = false;
+        el.querySelector('button').focus();
       }
 
       function closeModal(el) {
@@ -3054,6 +1742,7 @@
         dom.bumpPushupBtn.parentElement.hidden = !canRaise || state.pushupTarget >= 12;
         state.history.unshift({id, date: Date.now(), seconds: state.sessionElapsedSec, done, total: steps.length, logs, lines});
         state.lastCompleted = id;
+        selected = null; undoKey = null;
         state.checks[id] = {};
         state.logs[id] = {};
         state.warmupDone = state.cooldownDone = false;
@@ -3092,6 +1781,7 @@
         stopTempo();
         stopSessionClock(false);
         persistState();
+        selected = null; undoKey = null;
         state.activeComplex = id;
         const draft = state.drafts[id] || {};
         state.warmupDone = !!draft.warmup;
@@ -3125,6 +1815,7 @@
         if ((done || Object.keys(state.logs[state.activeComplex]).length) && !window.confirm('Сбросить отметки комплекса ' + state.activeComplex + ' и секундомер?')) {
           return;
         }
+        selected = null; undoKey = null;
         state.logs[state.activeComplex] = {};
         state.checks[state.activeComplex] = {};
         state.warmupDone = false;
@@ -3144,17 +1835,19 @@
         if (state.soundEnabled) playTone(560, 0.07, 0.08, 'sine');
       });
 
-      document.getElementById('guideBtn').onclick = () => openModal(dom.progressionModal);
+
       dom.progressionBtn.addEventListener('click', function () {
         openModal(dom.progressionModal);
       });
 
       dom.tempoToggleBtn.addEventListener('click', function () {
+        tempo.liftFirst = !!current?.ex.liftFirst;
         const willOpen = dom.tempoBar.hidden;
         dom.tempoBar.hidden = !willOpen;
         dom.tempoToggleBtn.classList.toggle('is-active', willOpen);
         dom.tempoToggleBtn.setAttribute('aria-expanded', String(willOpen));
         if (!willOpen && tempo.running) stopTempo();
+        if (willOpen) dom.tempoBar.scrollIntoView({block:'nearest'});
       });
 
       dom.tempoBar.addEventListener('click', function (e) {
@@ -3193,43 +1886,54 @@
         openSummaryModal();
       });
 
-      dom.workoutContainer.addEventListener('input', e => {
-        const input = e.target;
-        if (!input.dataset.key) return;
-        input.value = input.value.replace(/[^0-9]/g, '').replace(/^0+/, '').slice(0, 2);
-        const log = state.logs[state.activeComplex];
-        if (input.value) log[input.dataset.key] = Number(input.value);
-        else delete log[input.dataset.key];
+      const $ = id => document.getElementById(id);
+      let selected=null, current=null, reps=1, undoKey=null;
+      function undo(key) {
+        if (!key) return;
+        stopCountdown(false);
+        stopTempo();
+        delete state.checks[state.activeComplex][key];
+        selected=key;
+        undoKey=null;
         persistState();
+        renderWorkout();
+      }
+      function showPlan() {
+        if (matchMedia('(max-width: 860px)').matches) {
+          document.body.classList.add('planning');
+          $('shade').hidden=false;
+          $('closePlan').focus();
+        } else $('plan').scrollIntoView({block:'nearest'});
+      }
+      function hidePlan() {
+        document.body.classList.remove('planning');
+        $('shade').hidden=true;
+      }
+      $('planBtn').onclick=showPlan;
+      $('closePlan').onclick=$('shade').onclick=hidePlan;
+      $('steps').onclick=e=>{
+        const button=e.target.closest('[data-select]');
+        if (!button) return;
+        selected=button.dataset.select;
+        stopCountdown(false);
+        stopTempo();
+        hidePlan();
+        renderWorkout();
+        $('focus').scrollIntoView({block:'nearest'});
+      };
+      $('journalBtn').onclick=()=>{ renderJournal(); openModal($('journal')); };
+      $('settingsBtn').onclick=()=>openModal($('settings'));
+      $('restBtn').onclick=()=>{
+        openModal($('settings'));
+        dom.dockIdle.querySelector('button').focus();
+      };
+      $('settings').addEventListener('click',e=>{
+        if(e.target.closest('#resetBtn,#finishWorkoutBtn,.qt-btn')) closeModal($('settings'));
       });
-
-      /* Delegated events inside workout cards */
-      dom.workoutContainer.addEventListener('click', function (e) {
-        const btn = e.target.closest('button[data-action]');
-        if (!btn) return;
-        const action = btn.getAttribute('data-action');
-        const exId = btn.getAttribute('data-ex-id');
-
-        if (action === 'toggle-set') {
-          const ssIdx = Number(btn.getAttribute('data-ss-idx'));
-          const exIdx = Number(btn.getAttribute('data-ex-idx'));
-          const setNum = Number(btn.getAttribute('data-set-num'));
-          handleSetToggle(ssIdx, exIdx, setNum, exId);
-        } else if (action === 'toggle-tip') {
-          state.openTips[exId] = !state.openTips[exId];
-          renderWorkout();
-        } else if (action === 'pause-svg') {
-          state.pausedDiagrams[exId] = !state.pausedDiagrams[exId];
-          renderWorkout();
-        } else if (action === 'expand-svg') {
-          const ssIdx = Number(btn.getAttribute('data-ss-idx'));
-          const exIdx = Number(btn.getAttribute('data-ex-idx'));
-          openDiagramModal(ssIdx, exIdx);
-        } else if (action === 'use-tempo') {
-          tempo.liftFirst = btn.dataset.lift === 'true';
-          openTempoWithPreset(btn.getAttribute('data-tempo'));
-        }
-      });
+      $('warmupStartBtn').onclick=$('cooldownStartBtn').onclick=hidePlan;
+      $('quickWarm').onclick=()=>dom.warmupStartBtn.click();
+      $('undo').onclick=()=>undo(undoKey);
+      window.addEventListener('resize',()=>{ if(innerWidth>860) hidePlan(); });
 
       /* Dock Quick Timers & Controls */
       dom.dockIdle.addEventListener('click', function (e) {
@@ -3284,7 +1988,7 @@
 
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') {
-          closeModal(dom.progressionModal);
+          hidePlan(); closeModal($('journal')); closeModal($('settings')); closeModal(dom.progressionModal);
           closeModal(dom.summaryModal);
           closeModal(dom.diagramModal);
         }
