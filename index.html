@@ -14,9 +14,17 @@
   <title>Силовая 2×4 кг · Тренировка</title>
   <style>
     :root{color-scheme:dark;--accent:#c0fa51;--line:#303435;--muted:#a5abad;--panel:#191c1e;--ink:#f7f8f6}
+    /* The installed iOS app extends under the status bar and home indicator. */
+    :root{
+      --safe-top:env(safe-area-inset-top,0px);
+      --safe-bottom:env(safe-area-inset-bottom,0px);
+      --safe-side:max(env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
+      --usable-height:calc(100dvh - var(--safe-top) - var(--safe-bottom));
+      scroll-padding-block:var(--safe-top) var(--safe-bottom);
+    }
     *{box-sizing:border-box}
     [hidden]{display:none!important}
-    body{margin:0;background:#101213;color:var(--ink);font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+    body{margin:0;padding:var(--safe-top) var(--safe-side) var(--safe-bottom);background:#101213;color:var(--ink);font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
     button,input{font:inherit;color:inherit;border:0;background:none}
     button,summary{cursor:pointer;touch-action:manipulation}
     button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 12px;border-radius:10px;font-weight:550}
@@ -130,8 +138,9 @@
     .tempo-top{padding:10px 0}
     .tempo-presets button{padding:0 8px}
     .tempo-count-big{font-size:26px;color:var(--accent)}
-    .modal-backdrop,#shade{position:fixed;inset:0;z-index:10;background:#030505b8;display:grid;place-items:center;padding:16px}
-    .modal-card{width:min(500px,100%);max-height:90dvh;overflow:auto;display:flex;flex-direction:column;gap:18px}
+    .modal-backdrop,#shade{position:fixed;inset:0;z-index:10;background:#030505b8;display:grid;place-items:center;grid-template-columns:minmax(0,1fr);padding:16px}
+    .modal-backdrop{padding:calc(16px + var(--safe-top)) calc(16px + var(--safe-side)) calc(16px + var(--safe-bottom))}
+    .modal-card{width:min(500px,100%);min-width:0;max-height:calc(var(--usable-height) - 32px);overflow:auto;display:flex;flex-direction:column;gap:18px}
     .modal-head{align-items:flex-start}
     .close-btn,#closePlan{font-size:26px;width:44px;flex-shrink:0}
     ul,ol{padding-left:22px;margin:0}
@@ -156,7 +165,7 @@
     }
     @media(max-width:860px){
       #plan{display:none}
-      .planning #plan{display:block;position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);max-height:92dvh;overflow:auto;z-index:6;border-radius:20px 20px 0 0;padding:20px 20px max(20px,env(safe-area-inset-bottom))}
+      .planning #plan{display:block;position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100% - 2 * var(--safe-side));max-height:calc(100dvh - var(--safe-top) - 12px);overflow:auto;z-index:6;border-radius:20px 20px 0 0;padding:20px 20px calc(20px + var(--safe-bottom))}
       #shade{z-index:5}
       .layout{display:block}
       #planBtn,#closePlan,#quickWarm{display:inline-flex}
@@ -177,7 +186,7 @@
       .brand-mark{width:30px;height:30px}
       .topbar-inner{padding:0 8px 0 16px}
       main{padding:0 14px}
-      .layout{padding-bottom:max(16px,env(safe-area-inset-bottom))}
+      .layout{padding-bottom:20px}
       #focus{background:none;border:none;padding:0}
       .extras{gap:12px;font-size:13px}
       .title{margin:16px 0 12px}
