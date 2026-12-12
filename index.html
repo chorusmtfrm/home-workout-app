@@ -83,10 +83,8 @@
     .title p{margin-top:8px}
     i{margin:0 5px}
     .stage{height:clamp(190px,29vh,315px);position:relative;background:radial-gradient(ellipse at 50% 70%,#23292b,transparent 70%),radial-gradient(#303538 .8px,transparent 1px) center/18px 18px,#111416;border-radius:15px}
-    .stage>svg{width:100%;height:100%}
     .stage button{position:absolute;right:6px;top:6px;width:44px;color:#c3cacc}
     .stage #motion{right:auto;left:6px}
-    .paused *{animation-play-state:paused!important}
     .cue{text-align:center;font-size:15px;margin:14px 0 4px;line-height:1.35}
     .extras{justify-content:center;gap:20px}
     .extras button{padding:0 6px}
@@ -146,7 +144,6 @@
     ul,ol{padding-left:22px;margin:0}
     li{margin:0 0 10px}
     li::marker{color:var(--accent)}
-    .lightbox-svg-wrap svg{width:100%;max-height:38vh}
     #history summary{padding:14px 0;border-top:1px solid var(--line)}
     #history p{margin-bottom:10px;color:var(--muted)}
     .pushup-stepper,.quick-timers{justify-content:space-between}
@@ -217,124 +214,35 @@
       .counter small{font-size:12px}
       .timer-controls button{padding:0 3px}
     }
-    @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.anim-pose-b{opacity:.2}}
+    @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
     #warmupStartBtn{color:#111;min-height:40px;padding:0 12px}
-    .athlete{transform-origin:22px 130px;animation:lean 4s infinite}
-    .elbow{animation:bend 4s infinite}
-    @keyframes lean{0%,100%{transform:rotate(0)}50%,75%{transform:rotate(16deg)}}
-    @keyframes bend{
-      0%,100%{d:path("M125 34L140 54L154 73")}
-      50%,75%{d:path("M147.5 66L124 74L154 73")}
+    .stage canvas,#studyCanvas{display:block;width:100%;height:100%}
+    #diagramModal .modal-card{width:min(640px,100%);gap:12px}
+    #diagramModal .modal-card>*{flex-shrink:0}
+    #diagramModal .modal-head{align-items:center}
+    .study-view{position:relative}
+    #diagramModalCanvas{height:clamp(185px,36dvh,385px);border-radius:14px;background:#101416}
+    #trace{position:absolute;top:3px;right:3px;color:var(--muted);padding:0 10px}
+    #trace[aria-pressed=true]{color:var(--accent)}
+    @media(max-width:560px){
+      #diagramModal{padding-inline:var(--safe-side)}
+      #diagramModal .modal-card{border:0}
+      .study-view{margin:0 -16px}
+      #diagramModalCanvas{border-radius:0}
+      #trace{right:6px}
     }
-    @media(prefers-reduced-motion:reduce){.athlete,.elbow{animation:none}}
-    .svg-floor { stroke: #2D3540; stroke-width: 2; stroke-linecap: round; }
-    .svg-prop { fill: #1D232B; stroke: #3A4452; stroke-width: 1.8; }
-    .svg-ghost { stroke: #4B5666; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; fill: none; opacity: 0.24; stroke-dasharray: 4 3; }
-    .svg-limb-back { stroke: #6E7B8C; stroke-width: 5.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
-    .svg-limb { stroke: #E6ECF2; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; fill: none; }
-    .svg-torso { stroke: #F3F5F7; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; fill: none; }
-    .svg-head { fill: #E6ECF2; }
-    .svg-db-bar { stroke: #9BA5B2; stroke-width: 3; stroke-linecap: round; }
-    .svg-db-plate { fill: #C8FF2E; stroke: #0D0F11; stroke-width: 1; }
-    .svg-muscle { fill: #C8FF2E; opacity: 0.32; }
-    .svg-muscle-strong { stroke: #C8FF2E; stroke-width: 7.5; stroke-linecap: round; fill: none; opacity: 0.42; }
-    .svg-arrow { stroke: #C8FF2E; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; opacity: 0.9; }
-
-    /* Shared 2-pose crossfade + smooth motion timing (5.5s cycle: 3s work, 1.5s hold, 1s return) */
-    @keyframes poseA {
-      0%, 10% { opacity: 1; }
-      48%, 74% { opacity: 0.16; }
-      92%, 100% { opacity: 1; }
-    }
-    @keyframes poseB {
-      0%, 10% { opacity: 0.14; }
-      48%, 74% { opacity: 1; }
-      92%, 100% { opacity: 0.14; }
-    }
-    @keyframes bssDrop {
-      0%, 10% { transform: translate(0px, 0px); }
-      52%, 74% { transform: translate(-5px, 24px); }
-      94%, 100% { transform: translate(0px, 0px); }
-    }
-    @keyframes pushupDip {
-      0%, 10% { transform: rotate(0deg); }
-      52%, 74% { transform: rotate(12deg); }
-      94%, 100% { transform: rotate(0deg); }
-    }
-    @keyframes rdlHinge {
-      0%, 10% { transform: rotate(0deg); }
-      52%, 74% { transform: rotate(52deg); }
-      94%, 100% { transform: rotate(0deg); }
-    }
-    @keyframes rdlArmHang {
-      0%, 10% { transform: rotate(0deg); }
-      52%, 74% { transform: rotate(-52deg); }
-      94%, 100% { transform: rotate(0deg); }
-    }
-    @keyframes rowPull {
-      0%, 10% { transform: translate(0px, 0px); }
-      38%, 72% { transform: translate(-18px, -22px); }
-      94%, 100% { transform: translate(0px, 0px); }
-    }
-    @keyframes latLeft {
-      0%, 10% { transform: rotate(0deg); }
-      42%, 70% { transform: rotate(74deg); }
-      94%, 100% { transform: rotate(0deg); }
-    }
-    @keyframes latRight {
-      0%, 10% { transform: rotate(0deg); }
-      42%, 70% { transform: rotate(-74deg); }
-      94%, 100% { transform: rotate(0deg); }
-    }
-    @keyframes bicepCurl {
-      0%, 10% { transform: rotate(0deg); }
-      36%, 62% { transform: rotate(-118deg); }
-      94%, 100% { transform: rotate(0deg); }
-    }
-    @keyframes bridgeLift {
-      0%, 10% { transform: rotate(0deg); }
-      38%, 72% { transform: rotate(-20deg); }
-      94%, 100% { transform: rotate(0deg); }
-    }
-    @keyframes lungeDrop {
-      0%, 10% { transform: translate(0px, 0px); }
-      52%, 74% { transform: translate(-2px, 24px); }
-      94%, 100% { transform: translate(0px, 0px); }
-    }
-    @keyframes ohpPress {
-      0%, 10% { transform: translateY(0px); }
-      36%, 64% { transform: translateY(-30px); }
-      94%, 100% { transform: translateY(0px); }
-    }
-    @keyframes musclePulse {
-      0%, 14%, 92%, 100% { opacity: 0.2; }
-      45%, 72% { opacity: 0.62; }
-    }
-
-    .anim-pose-a { animation: poseA 4s ease-in-out infinite; }
-    .anim-pose-b { animation: poseB 4s ease-in-out infinite; }
-    .anim-bss { animation: bssDrop 4s ease-in-out infinite; }
-    .anim-pushup,
-    .anim-rdl-torso,
-    .anim-rdl-arm,
-    .anim-lat-l,
-    .anim-lat-r,
-    .anim-curl,
-    .anim-bridge {
-      transform-box: view-box;
-    }
-    .anim-pushup { transform-origin: 40px 128px; animation: pushupDip 4s ease-in-out infinite; }
-    .anim-rdl-torso { transform-origin: 108px 78px; animation: rdlHinge 4s ease-in-out infinite; }
-    .anim-rdl-arm { transform-origin: 112px 44px; animation: rdlArmHang 4s ease-in-out infinite; }
-    .anim-row-pull { animation: rowPull 4s ease-in-out infinite; }
-    .anim-lat-l { transform-origin: 96px 48px; animation: latLeft 4s ease-in-out infinite; }
-    .anim-lat-r { transform-origin: 124px 48px; animation: latRight 4s ease-in-out infinite; }
-    .anim-curl { transform-origin: 112px 78px; animation: bicepCurl 4s ease-in-out infinite; }
-    .anim-bridge { transform-origin: 64px 124px; animation: bridgeLift 4s ease-in-out infinite; }
-    .anim-lunge { animation: lungeDrop 4s ease-in-out infinite; }
-    .anim-ohp { animation: ohpPress 4s ease-in-out infinite; }
-    .anim-muscle { animation: musclePulse 4s ease-in-out infinite; }
-
+    #seek{width:100%;height:32px;accent-color:var(--accent);margin:0;cursor:ew-resize}
+    #poses,.playback{display:flex;gap:4px;justify-content:center}
+    #poses{padding:3px;border-radius:12px;background:#101314}
+    #poses button,.playback button{font-size:14px;padding:0 6px;flex:1}
+    #poses button[aria-pressed="true"],#speed[aria-pressed="true"]{color:var(--accent);background:#31392a}
+    #phaseHint{min-height:4.35em;font-size:15px}
+    .playback button{background:#2c3032}
+    #studyPlay{background:var(--accent);color:#101314;font-weight:650}
+    .cue-list{font-size:14px;color:#c7cecf}
+    #diagramModal details{border-top:1px solid var(--line);padding-top:12px}
+    #diagramModal summary{min-height:36px;font-weight:600}
+    @media(max-width:380px){#poses button,.playback button{font-size:12px;padding:0 3px}}
   </style>
 </head>
 <body>
@@ -583,11 +491,32 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
-      <div id="diagramModalCanvas" class="lightbox-svg-wrap"></div>
-      <ul id="diagramModalCues" class="cue-list"></ul>
+      <div class="study-view">
+        <div id="diagramModalCanvas"><canvas id="studyCanvas" role="img"></canvas></div>
+        <button id="trace" aria-label="Траектория движения" aria-pressed="true" title="Траектория движения">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="6" r="2.5"/>
+            <path d="M5 15Q6 5 16 6" stroke-dasharray="3 2"/>
+          </svg>
+        </button>
+      </div>
+      <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Положение в повторе">
+      <div class="playback">
+        <button id="studyPlay">Смотреть</button>
+        <button id="speed" aria-pressed="false">Замедлить</button>
+        <button id="studySide" hidden>Другая сторона</button>
+      </div>
+      <div id="poses" aria-label="Фазы движения">
+        <button>Старт</button><button>Фиксация</button><button>Возврат</button>
+      </div>
+      <p id="phaseHint"></p>
+      <details id="moreCues"><summary>Подсказки по технике</summary>
+        <ul id="diagramModalCues" class="cue-list"></ul>
+      </details>
     </div>
   </div>
 
+  <script src="./motion.js"></script>
   <script>
     (function () {
       'use strict';
@@ -733,293 +662,7 @@
         } catch (err) { /* ignore */ }
       }
 
-      /* ============================================================
-         2. CUSTOM VECTOR EXERCISE DIAGRAMS (ALL 11 EXERCISES)
-         ============================================================ */
-      const DIAGRAMS = {
-        squat: () => `
-          <svg viewBox="0 0 220 150" role="img" aria-label="Присед с гантелью у груди">
-            <path class="svg-floor" d="M25 134H195"/>
-            <g class="anim-pose-a">
-              <path class="svg-limb" d="M122 130H108L109 98L104 65"/>
-              <path class="svg-torso" d="M104 65L104 26"/>
-              <circle class="svg-head" cx="105" cy="14" r="8"/>
-              <path class="svg-limb" d="M104 30L113 48L123 31"/>
-              <rect class="svg-db-plate" x="117" y="23" width="12" height="16" rx="3"/>
-            </g>
-            <g class="anim-pose-b">
-              <path class="svg-limb" d="M122 130H108L119 98L84 96"/>
-              <path class="svg-torso" d="M84 96L102 60"/>
-              <circle class="svg-head" cx="108" cy="49" r="8"/>
-              <path class="svg-limb" d="M102 62L107 82L119 70"/>
-              <rect class="svg-db-plate" x="113" y="62" width="12" height="16" rx="3"/>
-            </g>
-            <path class="svg-arrow" d="M68 55v40m-6 -6l6 6 6 -6"/>
-          </svg>`,
-        incline: () => `
-          <svg viewBox="0 0 240 150" role="img" aria-label="Отжимание от устойчивого стола">
-            <path d="M12 134H227" stroke="#52595c"/>
-            <path d="M155 80h7v53h-7zM209 80h7v53h-7z" fill="#394248"/>
-            <path d="M149 76h73v6h-73z" fill="#68747a"/>
-            <path d="M149 76h73" stroke="#aab3b7"/>
-            <g class="athlete">
-              <path d="M17 128Q15 124 23 119L30 116L37 117L35 124L23 130Z" fill="#e1e6e9"/>
-              <path d="M24 128L36 122" stroke="#adf351" stroke-width="2"/>
-              <path d="M32 117L61 92L92 62" fill="none" stroke="#bac5cc" stroke-width="10" stroke-linejoin="round"/>
-              <path d="M28 119l11-10 7 8-11 9Z" fill="#fafafa"/>
-              <path d="M61 84L83 61Q91 53 98 62L104 70L76 98Z" fill="#546068"/>
-              <path d="M75 92L98 69" stroke="#a9b5b9" stroke-width="2"/>
-              <path d="M129 29l13-8" stroke="#cad3d9" stroke-width="9"/>
-              <path d="M137 15q6-8 13-1l4 4-1 6-5 5q-5 3-10-4Z" fill="#e8ecef"/>
-              <path d="M137 24q-8-7 0-13t16 3l-8 5-3 5Z" fill="#65717a"/>
-              <path d="M83 58Q100 36 122 22Q128 17 134 25L140 33Q140 39 134 44L119 55L104 74Z" fill="#bef752"/>
-              <path d="M93 65l26-24 13 4-28 29Z" fill="#95c340"/>
-            </g>
-            <path d="M125 34L140 54L154 73" fill="none" class="elbow" stroke="#e9eef0" stroke-linejoin="round" stroke-linecap="round" stroke-width="9"/>
-            <path d="M125 34L140 54L154 73" fill="none" class="elbow" stroke="#a4d943" stroke-width="13" stroke-dasharray="14 90"/>
-            <path d="M151 74h10" stroke="#f4f7f8" stroke-width="5" stroke-linecap="round"/>
-            <path class="svg-arrow" d="M174 21l15 23m-10-3 10 3 2-10"/>
-          </svg>`,
-        'staggered-rdl': function () {
-          return (
-            '<svg viewBox="0 0 220 150" role="img" aria-label="Румынская тяга в разножке с гантелями">' +
-              '<line class="svg-floor" x1="14" y1="132" x2="206" y2="132"/>' +
-              /* Rear staggered leg (tiptoe balance) */
-              '<path class="svg-limb-back" d="M106 78 L92 106 L76 130"/>' +
-              /* Front working leg (slight bend) */
-              '<path class="svg-limb" d="M110 78 L122 104 L124 130"/>' +
-              /* Active hamstring glow */
-              '<ellipse class="svg-muscle anim-muscle" cx="110" cy="96" rx="7" ry="16" transform="rotate(-14 110 96)"/>' +
-              /* Articulated Hip Hinge Torso + Hanging Arms */
-              '<g class="anim-rdl-torso">' +
-                '<line class="svg-torso" x1="108" y1="78" x2="112" y2="40"/>' +
-                '<circle class="svg-head" cx="113" cy="27" r="8"/>' +
-                '<g class="anim-rdl-arm">' +
-                  '<line class="svg-limb" x1="112" y1="44" x2="114" y2="86"/>' +
-                  '<rect class="svg-db-plate" x="106" y="84" width="16" height="6" rx="2"/>' +
-                '</g>' +
-              '</g>' +
-              /* Hip hinge arrow */
-              '<path class="svg-arrow" d="M84 68 L62 68 M68 63 L62 68 L68 73"/>' +
-              '<text x="68" y="58" fill="#9BA5B2" font-size="10" font-weight="700" text-anchor="middle">Таз</text>' +
-            '</svg>'
-          );
-        },
-
-        'bent-over-row': function () {
-          return (
-            '<svg viewBox="0 0 220 150" role="img" aria-label="Тяга гантелей к поясу в наклоне">' +
-              '<line class="svg-floor" x1="14" y1="132" x2="206" y2="132"/>' +
-              /* Stable 45 deg hinged body */
-              '<path class="svg-limb-back" d="M84 82 L94 106 L90 130"/>' +
-              '<path class="svg-limb" d="M88 82 L100 106 L96 130"/>' +
-              '<line class="svg-torso" x1="86" y1="82" x2="134" y2="48"/>' +
-              '<circle class="svg-head" cx="146" cy="40" r="8"/>' +
-              /* Upper back / lat glow */
-              '<ellipse class="svg-muscle anim-muscle" cx="114" cy="60" rx="16" ry="7" transform="rotate(-35 114 60)"/>' +
-              /* Pose A: arms hanging */
-              '<g class="anim-pose-a">' +
-                '<path class="svg-limb" d="M130 52 L130 94"/>' +
-                '<rect class="svg-db-plate" x="122" y="92" width="16" height="6" rx="2"/>' +
-              '</g>' +
-              /* Pose B: elbows pulled to waist */
-              '<g class="anim-pose-b">' +
-                '<path class="svg-limb" d="M130 52 L104 48 L108 74"/>' +
-                '<rect class="svg-db-plate" x="100" y="72" width="16" height="6" rx="2"/>' +
-              '</g>' +
-              /* Pull arrow toward hip */
-              '<path class="svg-arrow" d="M148 92 L126 74 M128 81 L126 74 L134 74"/>' +
-              '<text x="158" y="98" fill="#9BA5B2" font-size="10" font-weight="700" text-anchor="middle">1с</text>' +
-            '</svg>'
-          );
-        },
-
-        'lateral-raise': function () {
-          return (
-            '<svg viewBox="0 0 220 150" role="img" aria-label="Махи гантелями через стороны стоя">' +
-              '<line class="svg-floor" x1="14" y1="132" x2="206" y2="132"/>' +
-              /* Front-facing standing athlete */
-              '<path class="svg-limb" d="M102 86 L97 130"/>' +
-              '<path class="svg-limb" d="M118 86 L123 130"/>' +
-              '<path fill="#262E38" stroke="#F3F5F7" stroke-width="2.4" d="M96 46 L124 46 L120 86 L100 86 Z"/>' +
-              '<circle class="svg-head" cx="110" cy="30" r="9"/>' +
-              /* Side delts glow */
-              '<circle class="svg-muscle anim-muscle" cx="93" cy="49" r="8"/>' +
-              '<circle class="svg-muscle anim-muscle" cx="127" cy="49" r="8"/>' +
-              /* Left arm animated pivot */
-              '<g class="anim-lat-l">' +
-                '<path class="svg-limb" d="M96 48 L86 84"/>' +
-                '<rect class="svg-db-plate" x="79" y="82" width="13" height="6" rx="2" transform="rotate(14 85 85)"/>' +
-              '</g>' +
-              /* Right arm animated pivot */
-              '<g class="anim-lat-r">' +
-                '<path class="svg-limb" d="M124 48 L134 84"/>' +
-                '<rect class="svg-db-plate" x="128" y="82" width="13" height="6" rx="2" transform="rotate(-14 135 85)"/>' +
-              '</g>' +
-              /* Twin arc arrows */
-              '<path class="svg-arrow" d="M62 84 A46 46 0 0 1 56 54 M52 59 L56 54 L61 58"/>' +
-              '<path class="svg-arrow" d="M158 84 A46 46 0 0 0 164 54 M159 58 L164 54 L168 59"/>' +
-            '</svg>'
-          );
-        },
-
-        'bicep-curl': function () {
-          return (
-            '<svg viewBox="0 0 220 150" role="img" aria-label="Сгибания рук на бицепс">' +
-              '<line class="svg-floor" x1="14" y1="132" x2="206" y2="132"/>' +
-              /* Side standing silhouette */
-              '<path class="svg-limb-back" d="M104 82 L100 130"/>' +
-              '<path class="svg-limb" d="M108 82 L112 130"/>' +
-              '<line class="svg-torso" x1="107" y1="42" x2="107" y2="82"/>' +
-              '<circle class="svg-head" cx="109" cy="28" r="8.5"/>' +
-              /* Pinned upper arm */
-              '<line class="svg-limb" x1="109" y1="46" x2="112" y2="78"/>' +
-              /* Bicep highlight */
-              '<ellipse class="svg-muscle anim-muscle" cx="114" cy="64" rx="5.5" ry="10"/>' +
-              /* Pivoting forearm around fixed elbow (112, 78) */
-              '<g class="anim-curl">' +
-                '<line class="svg-limb" x1="112" y1="78" x2="118" y2="110"/>' +
-                '<rect class="svg-db-plate" x="111" y="108" width="15" height="6" rx="2"/>' +
-              '</g>' +
-              /* Curl arc arrow */
-              '<path class="svg-arrow" d="M142 100 A32 32 0 0 0 144 62 M139 66 L144 62 L147 68"/>' +
-              '<text x="160" y="84" fill="#9BA5B2" font-size="10" font-weight="700" text-anchor="middle">2с↓</text>' +
-            '</svg>'
-          );
-        },
-
-        'single-leg-bridge': function () {
-          return (
-            '<svg viewBox="0 0 220 150" role="img" aria-label="Ягодичный мост на одной ноге">' +
-              '<line class="svg-floor" x1="14" y1="132" x2="206" y2="132"/>' +
-              /* Head & upper back grounded on floor */
-              '<circle class="svg-head" cx="44" cy="120" r="8"/>' +
-              /* Bottom pose (hips low on floor) */
-              '<g class="anim-pose-a">' +
-                '<line class="svg-torso" x1="56" y1="124" x2="106" y2="124"/>' +
-                '<path class="svg-limb" d="M106 124 L134 94 L152 130"/>' +
-                '<path class="svg-limb-back" d="M106 124 L162 96"/>' +
-                '<line class="svg-limb" x1="66" y1="124" x2="102" y2="114"/>' +
-              '</g>' +
-              /* Top bridge pose (hips thrust up, straight line) */
-              '<g class="anim-pose-b">' +
-                '<ellipse class="svg-muscle anim-muscle" cx="114" cy="102" rx="14" ry="8" transform="rotate(-18 114 102)"/>' +
-                '<line class="svg-torso" x1="56" y1="124" x2="112" y2="96"/>' +
-                '<path class="svg-limb" d="M112 96 L146 84 L152 130"/>' +
-                '<path class="svg-limb-back" d="M112 96 L176 62"/>' +
-                '<line class="svg-limb" x1="66" y1="122" x2="106" y2="90"/>' +
-              '</g>' +
-              /* Upward thrust arrow */
-              '<path class="svg-arrow" d="M112 126 L112 108 M107 113 L112 108 L117 113"/>' +
-              '<text x="192" y="76" fill="#9BA5B2" font-size="10" font-weight="700" text-anchor="middle">1с</text>' +
-            '</svg>'
-          );
-        },
-
-        'one-arm-row': function () {
-          return (
-            '<svg viewBox="0 0 220 150" role="img" aria-label="Тяга гантели одной рукой в наклоне">' +
-              '<line class="svg-floor" x1="14" y1="132" x2="206" y2="132"/>' +
-              /* Athletic stance with support hand on front knee */
-              '<path class="svg-limb-back" d="M84 82 L68 108 L64 130"/>' +
-              '<path class="svg-limb" d="M88 82 L120 100 L124 130"/>' +
-              '<line class="svg-torso" x1="86" y1="82" x2="136" y2="52"/>' +
-              '<circle class="svg-head" cx="148" cy="45" r="8"/>' +
-              /* Support arm braced on knee */
-              '<line class="svg-limb-back" x1="132" y1="56" x2="120" y2="98"/>' +
-              /* Working lat glow */
-              '<ellipse class="svg-muscle anim-muscle" cx="114" cy="64" rx="15" ry="7" transform="rotate(-30 114 64)"/>' +
-              /* Pose A: single arm extended down */
-              '<g class="anim-pose-a">' +
-                '<line class="svg-limb" x1="134" y1="54" x2="142" y2="98"/>' +
-                '<rect class="svg-db-plate" x="134" y="96" width="16" height="6" rx="2"/>' +
-              '</g>' +
-              /* Pose B: elbow pulled back to hip */
-              '<g class="anim-pose-b">' +
-                '<path class="svg-limb" d="M134 54 L106 46 L112 74"/>' +
-                '<rect class="svg-db-plate" x="104" y="72" width="16" height="6" rx="2"/>' +
-              '</g>' +
-              /* Pull arrow */
-              '<path class="svg-arrow" d="M162 94 L138 74 M140 81 L138 74 L146 74"/>' +
-              '<text x="174" y="98" fill="#9BA5B2" font-size="10" font-weight="700" text-anchor="middle">1×4</text>' +
-            '</svg>'
-          );
-        },
-
-        'reverse-lunge': function () {
-          return (
-            '<svg viewBox="0 0 220 150" role="img" aria-label="Выпад назад с опорой">' +
-              '<line class="svg-floor" x1="14" y1="132" x2="206" y2="132"/>' +
-              '<path class="svg-prop" d="M153 75H205V82H153ZM160 82H166V132H160Z"/>' +
-              '<g class="anim-pose-a">' +
-                '<path class="svg-limb-back" d="M116 74 L92 104 L76 130"/>' +
-                '<path class="svg-limb" d="M120 74 L134 102 L138 130"/>' +
-                '<line class="svg-torso" x1="118" y1="36" x2="118" y2="74"/>' +
-                '<circle class="svg-head" cx="119" cy="24" r="8"/>' +
-                '<line class="svg-limb" x1="118" y1="42" x2="118" y2="82"/>' +
-                '<path class="svg-limb-back" d="M118 42L138 65L156 72"/>' +
-              '</g>' +
-              /* Pose B: deep reverse lunge (back knee hovering near floor) */
-              '<g class="anim-pose-b">' +
-                '<ellipse class="svg-muscle anim-muscle" cx="126" cy="98" rx="14" ry="7" transform="rotate(8 126 98)"/>' +
-                '<path class="svg-limb-back" d="M108 96 L94 126 L62 128"/>' +
-                '<path class="svg-limb" d="M110 96 L142 96 L140 130"/>' +
-                '<line class="svg-torso" x1="110" y1="60" x2="109" y2="96"/>' +
-                '<circle class="svg-head" cx="111" cy="48" r="8"/>' +
-                '<line class="svg-limb" x1="110" y1="66" x2="110" y2="106"/>' +
-                '<path class="svg-limb-back" d="M110 66L133 77L156 72"/>' +
-              '</g>' +
-              /* Motion arrow */
-              '<path class="svg-arrow" d="M45 52v40m-5 -5 5 5 5 -5"/>' +
-              '<text x="45" y="43" fill="#9BA5B2" font-size="10" font-weight="700" text-anchor="middle">2с</text>' +
-            '</svg>'
-          );
-        },
-
-        'overhead-press': function () {
-          return (
-            '<svg viewBox="0 0 220 150" role="img" aria-label="Жим гантелей вверх стоя">' +
-              '<line class="svg-floor" x1="14" y1="132" x2="206" y2="132"/>' +
-              /* Front-facing standing athlete */
-              '<path class="svg-limb" d="M102 88 L98 130"/>' +
-              '<path class="svg-limb" d="M118 88 L122 130"/>' +
-              '<path fill="#262E38" stroke="#F3F5F7" stroke-width="2.4" d="M97 50 L123 50 L119 88 L101 88 Z"/>' +
-              '<circle class="svg-head" cx="110" cy="36" r="8.5"/>' +
-              /* Shoulder glow */
-              '<circle class="svg-muscle anim-muscle" cx="94" cy="52" r="7.5"/>' +
-              '<circle class="svg-muscle anim-muscle" cx="126" cy="52" r="7.5"/>' +
-              /* Pose A: dumbbells racked at shoulders */
-              '<g class="anim-pose-a">' +
-                '<path class="svg-limb" d="M97 52 L82 62 L84 44"/>' +
-                '<path class="svg-limb" d="M123 52 L138 62 L136 44"/>' +
-                '<rect class="svg-db-plate" x="76" y="40" width="16" height="6" rx="2"/>' +
-                '<rect class="svg-db-plate" x="128" y="40" width="16" height="6" rx="2"/>' +
-              '</g>' +
-              /* Pose B: pressed straight overhead */
-              '<g class="anim-pose-b">' +
-                '<path class="svg-limb" d="M97 52 L92 32 L92 14"/>' +
-                '<path class="svg-limb" d="M123 52 L128 32 L128 14"/>' +
-                '<rect class="svg-db-plate" x="84" y="10" width="16" height="6" rx="2"/>' +
-                '<rect class="svg-db-plate" x="120" y="10" width="16" height="6" rx="2"/>' +
-              '</g>' +
-              /* Upward arrows */
-              '<path class="svg-arrow" d="M62 50 L62 18 M57 24 L62 18 L67 24"/>' +
-              '<path class="svg-arrow" d="M158 50 L158 18 M153 24 L158 18 L163 24"/>' +
-            '</svg>'
-          );
-        },
-
-        deadbug: () => `
-          <svg viewBox="0 0 220 150" role="img" aria-label="Поочерёдное вытяжение руки и ноги лёжа">
-            <path class="svg-floor" d="M12 124H208"/>
-            <circle class="svg-head" cx="52" cy="114" r="8"/>
-            <path class="svg-torso" d="M65 118H116"/>
-            <path class="svg-limb-back" d="M68 116V72M116 117V78H154"/>
-            <path class="svg-limb anim-pose-a" d="M70 116V72M118 117V78H154"/>
-            <path class="svg-limb anim-pose-b" d="M68 116L23 94M116 117L155 106L193 99"/>
-            <path class="svg-arrow" d="M166 64l21 20m-10 0h10v-10"/>
-          </svg>`
-      };
+      const animation = ExerciseMotion.create();
 
       function pair(title, first, second, rest = 90) {
         return { title, exercises: [first, second], intraRest: 45, interRest: rest,
@@ -1211,7 +854,6 @@
         summaryDoneBtn: document.getElementById('summaryDoneBtn'),
         diagramModal: document.getElementById('diagramModal'),
         diagramModalTitle: document.getElementById('diagramModalTitle'),
-        diagramModalCanvas: document.getElementById('diagramModalCanvas'),
         diagramModalCues: document.getElementById('diagramModalCues')
       };
 
@@ -1438,9 +1080,8 @@
         downSec: 2,
         pauseSec: 1,
         upSec: 1,
-        rep: 0,
-        phaseIdx: 0, // 0: down, 1: pause, 2: up
-        secInPhase: 0,
+        startMs: 0,
+        lastBeat: -1,
         intervalId: null
       };
 
@@ -1458,8 +1099,8 @@
         });
 
         if (tempo.running) {
-          tempo.phaseIdx = 0;
-          tempo.secInPhase = 0;
+          stopTempo();
+          startTempo();
         } else {
           dom.tempoPhaseLabel.textContent = 'Готов';
           dom.tempoCountBig.textContent = String(tempo.downSec);
@@ -1470,6 +1111,10 @@
 
       function stepTempoTick() {
         if (!tempo.running) return;
+        // Use the animation clock so delayed callbacks do not shift the beat.
+        const beat = Math.floor((performance.now() - tempo.startMs) / 1000);
+        if (beat === tempo.lastBeat) return;
+        tempo.lastBeat = beat;
         const phases = tempo.liftFirst ? [
           { name: 'Вверх', dur: tempo.upSec, cls: 'phase-up', freq: 640 },
           { name: 'Пауза', dur: tempo.pauseSec, cls: 'phase-pause', freq: 480 },
@@ -1480,24 +1125,20 @@
           { name: 'Вверх', dur: tempo.upSec, cls: 'phase-up', freq: 640 }
         ];
 
-        const cur = phases[tempo.phaseIdx];
-        const remaining = cur.dur - tempo.secInPhase;
-        dom.tempoPhaseLabel.textContent = cur.name;
-        dom.tempoCountBig.textContent = String(remaining);
-        dom.tempoReps.textContent = 'Повтор ' + tempo.rep;
-        dom.tempoFill.className = 'tempo-fill ' + cur.cls;
-        dom.tempoFill.style.width = Math.round(((tempo.secInPhase + 1) / cur.dur) * 100) + '%';
-
-        playTone(cur.freq, 0.07, tempo.secInPhase === 0 ? 0.11 : 0.06, 'sine');
-
-        tempo.secInPhase += 1;
-        if (tempo.secInPhase >= cur.dur) {
-          tempo.secInPhase = 0;
-          tempo.phaseIdx += 1;
-          if (tempo.phaseIdx >= phases.length) {
-            tempo.phaseIdx = 0;
-            tempo.rep += 1;
+        const length = tempo.downSec + tempo.pauseSec + tempo.upSec;
+        let offset = beat % length;
+        for (const phase of phases) {
+          if (offset >= phase.dur) {
+            offset -= phase.dur;
+            continue;
           }
+          dom.tempoPhaseLabel.textContent = phase.name;
+          dom.tempoCountBig.textContent = String(phase.dur - offset);
+          dom.tempoReps.textContent = 'Повтор ' + (1 + Math.floor(beat / length));
+          dom.tempoFill.className = 'tempo-fill ' + phase.cls;
+          dom.tempoFill.style.width = Math.round(((offset + 1) / phase.dur) * 100) + '%';
+          playTone(phase.freq, 0.07, offset === 0 ? 0.11 : 0.06, 'sine');
+          break;
         }
       }
 
@@ -1505,16 +1146,18 @@
         if (timer.active) stopCountdown(false);
         ensureSessionStarted();
         tempo.running = true;
-        tempo.rep = 1;
-        tempo.phaseIdx = 0;
-        tempo.secInPhase = 0;
+        const {downSec,pauseSec,upSec}=tempo;
+        tempo.startMs=performance.now();
+        animation.sync(tempo.startMs,tempo.liftFirst ? [upSec,pauseSec,downSec] : [downSec,pauseSec,upSec]);
+        tempo.lastBeat = -1;
         dom.tempoStartStopBtn.textContent = 'Стоп';
         requestWakeLock();
         stepTempoTick();
-        tempo.intervalId = setInterval(stepTempoTick, 1000);
+        tempo.intervalId = setInterval(stepTempoTick, 50);
       }
 
       function stopTempo() {
+        if(tempo.running)animation.sync(null);
         tempo.running = false;
         if (tempo.intervalId) {
           clearInterval(tempo.intervalId);
@@ -1629,6 +1272,7 @@
         dom.tempoToggleBtn.classList.remove('is-active');
         dom.tempoToggleBtn.setAttribute('aria-expanded','false');
         if (!current) {
+          animation.attach(null,null);
           dom.workoutContainer.innerHTML = '<div class="final"><h1>Заминка</h1><p>Две минуты спокойной ходьбы. Расслабь плечи и восстанови дыхание.</p></div>';
           $('controls').innerHTML = '<button class="primary" id="cool">Начать заминку · 2:00</button><button id="save">Завершить без заминки</button>';
           $('cool').onclick = () => dom.cooldownStartBtn.click();
@@ -1647,7 +1291,7 @@
           <div class="title"><h1>${ex.name}</h1>
           <p>${ex.isPushup?'Свой вес':ex.meta} <i>·</i> Цель ${ex.isPushup?target:ex.reps}${perSide?'':' повт.'}</p></div>
           <div class="stage">
-            ${DIAGRAMS[ex.diagram]()}
+            <canvas id="demo" role="img"></canvas>
             <button id="motion" aria-label="Остановить анимацию">Ⅱ</button>
             <button id="expand" aria-label="Увеличить схему"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></button>
           </div>
@@ -1660,11 +1304,7 @@
           <button id="plus" aria-label="На один больше">+</button></div></div>
           <button class="primary" id="complete">${checked?'Сохранить повторы':'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 12l5 5L20 6"/></svg>Подход выполнен'}</button>
           ${checked?'<button id="remove">Снять отметку</button>':`<div class="next">Далее <b>${next?.ex.name || 'Заминка'}</b></div>`}`;
-        $('motion').onclick = () => {
-          const paused = document.querySelector('.stage').classList.toggle('paused');
-          $('motion').textContent = paused?'▶':'Ⅱ';
-          $('motion').setAttribute('aria-label',paused?'Продолжить анимацию':'Остановить анимацию');
-        };
+        animation.attach($('demo'),ex);
         $('expand').onclick = $('how').onclick = () => openDiagramModal(wk.supersets.indexOf(ss),ss.exercises.indexOf(ex));
         function change(number) {
           reps = Math.max(1,Math.min(99,number));
@@ -1730,6 +1370,7 @@
 
       function closeModal(el) {
         el.hidden = true;
+        if(el===dom.diagramModal)animation.leave();
       }
 
       function openSummaryModal() {
@@ -1774,11 +1415,13 @@
       function openDiagramModal(ssIdx, exIdx) {
         const ex = WORKOUTS[state.activeComplex].supersets[ssIdx].exercises[exIdx];
         dom.diagramModalTitle.textContent = ex.name;
-        dom.diagramModalCanvas.innerHTML = DIAGRAMS[ex.diagram] ? DIAGRAMS[ex.diagram]() : '';
+        $('moreCues').open=false;
         dom.diagramModalCues.innerHTML = ex.cues.map(function (c) {
           return '<li>' + c + '</li>';
         }).join('') + '<li>' + ex.tip + '</li>';
         openModal(dom.diagramModal);
+        dom.diagramModal.querySelector('.modal-card').scrollTop=0;
+        animation.study();
       }
 
       /* ============================================================
