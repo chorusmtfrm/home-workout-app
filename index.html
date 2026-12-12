@@ -115,7 +115,32 @@
     .timer-active #timerDigits{font-size:52px}
     .timer-active #undo{min-height:44px}
     .timer-active #timerSkipBtn{min-height:52px}
-    .preparing #workoutContainer,.preparing .status,.preparing #focus>.track{display:none}
+    .timer-active #workoutContainer,.timer-active .status,.timer-active #focus>.track,
+    .resting #dockTopProgress{display:none}
+    .resting{--rest-color:#84d5ff}
+    .resting #timerDock{margin:0 auto;max-width:440px}
+    .resting .timer-ring-group{
+      position:relative;display:grid;place-items:center;
+      width:min(88%,clamp(222px,43dvh,352px));aspect-ratio:1;margin:8px auto 16px;
+    }
+    .resting .ring-wrap{display:block;position:absolute;inset:0;pointer-events:none}
+    .resting .ring-wrap svg{display:block;width:100%;height:100%;transform:rotate(-90deg);fill:none;stroke-width:1.55}
+    .resting .ring-bg{stroke:#2b373e}
+    .resting .ring-fg{stroke:var(--rest-color);stroke-linecap:round;transition:stroke-dashoffset .2s linear}
+    .resting .timer-headline{flex-direction:column-reverse;gap:4px}
+    .resting #timerDigits{font-size:clamp(56px,10dvh,80px);line-height:1.15}
+    .resting #timerPhasePill{font-size:22px;font-weight:650;color:var(--rest-color)}
+    .resting #dockActive{display:flex;flex-direction:column}
+    .resting #undo{order:1;margin-top:8px}
+    .resting .timer-controls{grid-template-columns:1fr 1.6fr 1fr;gap:10px}
+    .resting .timer-controls button{font-size:16px;min-height:54px}
+    .resting #timerPauseBtn{grid-column:2;grid-row:1}
+    .resting #timerSkipBtn{grid-column:1/-1;background:none;color:var(--rest-color);border:1px solid #405962}
+    .resting #timerPauseBtn{color:#0e2029;background:var(--rest-color)}
+    .resting .is-warning{--rest-color:#ffc47a}
+    #restHint{text-align:center;color:var(--muted);margin:0 auto 12px;font-size:15px;max-width:30ch}
+    @media(max-height:650px){.resting .timer-ring-group{margin:0 auto;width:min(78%,200px)}}
+
     #preparation{padding:24px 6px 8px}
     #preparation .warmup-item{display:flex;align-items:center;gap:14px;font-size:16px;color:var(--ink);padding:16px 0;border-bottom:1px solid var(--line);counter-increment:movement}
     #preparation .warmup-item:before{content:counter(movement,decimal-leading-zero);color:var(--accent);font-weight:600}
@@ -371,17 +396,17 @@
               <circle class="ring-bg" cx="34" cy="34" r="28"/>
               <circle id="timerRingFg" class="ring-fg" cx="34" cy="34" r="28" stroke-dasharray="175.93" stroke-dashoffset="0"/>
             </svg>
-            <div id="timerRingPct" class="ring-center tabular">100%</div>
           </div>
           <div class="timer-text">
             <div class="timer-headline">
-              <div id="timerDigits" class="timer-digits tabular">0:30</div>
-              <div id="timerPhasePill" class="timer-phase-pill tabular">Отдых</div>
+              <div role="timer" id="timerDigits" class="timer-digits tabular">0:30</div>
+              <div role="status" id="timerPhasePill" class="timer-phase-pill tabular">Отдых</div>
             </div>
 
           </div>
         </div>
 
+        <p id="restHint" hidden></p>
         <button id="undo">Отменить подход</button><div class="timer-controls">
           <button id="timerMinusBtn" type="button" class="t-ctrl-btn tabular">-15с</button>
           <button id="timerPlusBtn" type="button" class="t-ctrl-btn tabular">+15с</button>
@@ -833,7 +858,6 @@
         dockCooldownQuick: document.getElementById('dockCooldownQuick'),
         dockActive: document.getElementById('dockActive'),
         timerRingFg: document.getElementById('timerRingFg'),
-        timerRingPct: document.getElementById('timerRingPct'),
         timerDigits: document.getElementById('timerDigits'),
         timerPhasePill: document.getElementById('timerPhasePill'),
 
@@ -942,7 +966,12 @@
         dom.timerPhasePill.textContent = phaseTitle;
         const warm = kind === 'warmup';
         const cool = kind === 'cooldown';
-        $('focus').classList.toggle('preparing', warm || cool);
+        $('focus').classList.toggle('resting', timer.kind === 'rest');
+        $('restHint').hidden = warm || cool;
+        $('restHint').textContent = 'Когда время выйдет, упражнение появится автоматически.';
+        dom.timerSkipBtn.textContent = warm || cool ? 'Пропустить' : 'Закончить отдых';
+        dom.timerPlusBtn.textContent = '+15 с';
+        dom.timerMinusBtn.textContent = '−15 с';
         $('preparation').hidden = !(warm || cool);
         $('preparation').innerHTML = warm ? '<h1>Разминка</h1>' + dom.warmupList.innerHTML :
           cool ? '<h1>Заминка</h1><p>Спокойно походи и восстанови дыхание.</p>' : '';
@@ -979,9 +1008,7 @@
       function updateTimerUI() {
         const clamped = Math.max(0, timer.remainingSec);
         const ratio = timer.totalSec > 0 ? Math.min(1, clamped / timer.totalSec) : 0;
-        const pct = Math.round(ratio * 100);
         dom.timerDigits.textContent = formatShortTimer(clamped);
-        dom.timerRingPct.textContent = pct + '%';
         dom.timerRingFg.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - ratio));
         dom.dockTopProgressFill.style.width = (ratio * 100).toFixed(1) + '%';
         if (clamped <= 5 && clamped > 0) {
@@ -1016,10 +1043,12 @@
             timer.intervalId = null;
           }
           if (!isAnyTimerRunning()) releaseWakeLock();
-          dom.timerPauseBtn.textContent = 'Дальше';
+          dom.timerPauseBtn.textContent = timer.kind === 'rest' ? 'Продолжить' : 'Дальше';
+          if (timer.kind === 'rest') $('restHint').textContent = 'Таймер на паузе';
         } else {
           timer.endTimeMs = Date.now() + timer.remainingSec * 1000;
           dom.timerPauseBtn.textContent = 'Пауза';
+          if (timer.kind === 'rest') $('restHint').textContent = 'Когда время выйдет, упражнение появится автоматически.';
           requestWakeLock();
           scheduleTimerTick();
         }
@@ -1039,7 +1068,7 @@
 
         dom.timerDock.classList.remove('is-running', 'is-warning');
         document.body.classList.remove('timer-active');
-        $('focus').classList.remove('preparing');
+        $('focus').classList.remove('resting');
         $('preparation').hidden=true;
         if (completedNaturally) {
           dom.timerDock.classList.add('is-finished');
