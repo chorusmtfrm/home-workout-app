@@ -26,8 +26,8 @@ const ExerciseMotion = (() => {
     const e=polar(s,angle,32);
     return arm(s,e,polar(e,forearm,28),grip);
   }
-  function toe(x,rotation,lift=0) {
-    return polar(polar([x,-lift],rotation-90,9),rotation+180,19);
+  function toe(x,rotation,lift=0,reach=19) {
+    return polar(polar([x,-lift],rotation-90,9),rotation+180,reach);
   }
   const notes = {
     'floor-pushup':['Поставь ладони чуть шире плеч. Упрись носками в пол и напряги живот.','Веди локти назад и слегка в стороны. Опусти грудь к полу, не провисая в пояснице.','Оттолкнись ладонями. Грудь и таз поднимаются вместе.'],
@@ -111,28 +111,35 @@ const ExerciseMotion = (() => {
         const k=polar(a,-90+31*t,44);
         h=polar(k,-93-81*t,45);
         tilt=5+29*t;
-      } else if (id==='staggered-rdl'||id==='one-arm-row'||id==='bent-over-row') {
+      } else if (id==='one-arm-row') {
+        // The working arm and the rear leg are on the near side.
+        center=8; height=160; width=165;
+        tilt=53;
+        h=[0,-83];
+        const lead=[42,-9], rear=[-53,-9];
+        const farHip=offset(h,8,0), nearHip=offset(h,-6,0);
+        legs=[leg(farHip,knee(farHip,lead),lead),leg(nearHip,knee(nearHip,rear),rear)];
+      } else if (id==='staggered-rdl'||id==='bent-over-row') {
         const hinge=id==='staggered-rdl'?t:1;
-        tilt=4+hinge*(id==='one-arm-row'?60:55);
-        const k=polar(a,-82+hinge*(id==='staggered-rdl'?0:7),44);
+        tilt=4+hinge*55;
+        const k=polar(a,id==='staggered-rdl'?-82:-75,44);
         h=polar(k,-104-24*hinge,45);
-        if (id==='one-arm-row') {
-          const back=[-57,-9];
-          legs=[leg(h,knee(h,back),back),leg(h,k,a)];
-          height=152; width=155;
-        } else if (id==='staggered-rdl') {
+        if (id==='staggered-rdl') {
           const back=toe(-15,38);
           legs=[leg(h,knee(h,back),back,38),leg(h,k,a)];
         } else height=176;
       } else if (id==='reverse-lunge') {
-        center=-18; width=178;
-        const step=ease(t/.62);
-        const lower=ease((t-.1)/.9);
-        const k=polar(a,-90+20*lower,44);
-        h=polar(k,-93-72*lower-7*(step-lower),45);
-        tilt=7+10*lower;
-        const rotation=67*step;
-        const rear=toe(19-94*step,rotation,9*Math.sin(step*Math.PI));
+        center=-19; width=175;
+        // Transfer weight to the planted foot, then sink as the rear toes land.
+        const step=ease(t/.66);
+        const lower=t*t*(1.55-.55*t);
+        const k=polar(a,-88+16*lower+5*(step-lower),44);
+        h=polar(k,-98-70*lower-16*(step-lower),45);
+        tilt=3+9*step+4*lower;
+        const rotation=50*step**1.4+20*lower;
+        const lift=2.5*Math.sin(step*Math.PI)**2;
+        // Pivot on the tip of the shoe once the foot touches down.
+        const rear=toe(14-89*step,rotation,lift,21);
         legs=[leg(h,knee(h,rear),rear,rotation),leg(h,k,a)];
       }
       s=polar(h,-90+tilt,56);
@@ -141,20 +148,22 @@ const ExerciseMotion = (() => {
         const w=offset(s,20,7);
         arms=[arm(s,elbow(s,w),w,'goblet')];
       } else if (id==='reverse-lunge') {
-        const w=polar(h,tilt-90,12);
-        arms=[arm(s,elbow(s,w),w,'hip')];
+        const w=polar(h,tilt-90,14);
+        // Elbows point partly out of the side view.
+        arms=[arm(s,joint(s,w,28,24,1),w,'hip')];
+      } else if (id==='one-arm-row') {
+        const far=offset(s,10,-1);
+        const w=offset(legs[0].k,-2,-10);
+        // Let the shoulder blade travel back with the elbow.
+        const near=offset(s,-10-3*t,2-3*t);
+        const pull=hanging(near,95+92*t,91-17*Math.sin(t*Math.PI/2),'bar');
+        arms=[arm(far,joint(far,w,31,27,1),w,'thigh'),pull];
       } else if (id==='bicep-curl') {
         arms=[hanging(s,92-3*t,82-131*t)];
       } else if (id==='staggered-rdl') {
         arms=[hanging(s,82+22*t,79+20*t)];
       } else {
-        const shoulder=id==='one-arm-row'?offset(s,7,3):s;
-        const pull=hanging(shoulder,92+99*t,85-17*t,'bar');
-        if (id==='one-arm-row') {
-          const w=offset(legs[1].k,-6,-12);
-          const far=offset(s,-6,-2);
-          arms=[arm(far,elbow(far,w),w,'thigh'),pull];
-        } else arms=[pull];
+        arms=[hanging(s,92+99*t,85-17*t,'bar')];
       }
     }
     // Offset the far side slightly to show the second hand/leg in profile.
@@ -165,7 +174,7 @@ const ExerciseMotion = (() => {
     }
     if (arms.length===1) {
       const l=arms[0];
-      const reach=mat||l.grip==='goblet'?0:7;
+      const reach=mat||l.grip==='goblet'||l.grip==='hip'?0:7;
       arms.unshift(arm(offset(l.s,reach,-1),offset(l.e,reach,-1),offset(l.w,reach,-1),l.grip));
     }
     return {h,s,tilt,legs,arms,mat,front,center,height,width,headTilt:headTilt??tilt};
@@ -327,7 +336,10 @@ const ExerciseMotion = (() => {
       if(grip==='palm') {
         local(w,0,()=>path('M-3 -2Q1 -5 5 -2L14 1L14 4H-3Z',skin,ink));
       } else if(grip==='thigh'||grip==='hip') {
-        local(w,grip==='thigh'?42:70,()=>path('M-3 -2Q1 -5 5 -3L13 -1Q16 2 13 4H-3Z',skin,ink));
+        local(w,grip==='thigh'?48:tilt+37,()=>{
+          path('M-3 -3L2 -4L7 -4L12 -2Q15 0 12 2L5 4L-2 3Z',skin,ink);
+          path('M1 -3L6 -6Q9 -6 8 -4L5 -2 M7 0L12 -1 M7 2L11 1',null,tan,.8);
+        });
       } else if(grip==='free'||grip==='reach') {
         local(w,bearing(e,w)-90,()=>path('M-3 -1L-4 5L-2 13Q0 16 3 12L4 1L3 -1Z',skin,ink));
       } else {
@@ -340,9 +352,7 @@ const ExerciseMotion = (() => {
     if(mat) box(center-span,0,span*2,3,'#647586');
     ellipse(center,1,Math.min(span,mat?100:72),3,'#03070a80');
     drawLeg(legs[0],-1);
-    // Keep the bracing palm visible on top of the forward thigh.
-    const onThigh=arms[0].grip==='thigh';
-    if(!onThigh) drawArm(arms[0]);
+    drawArm(arms[0]);
     if(!front) {
       ctx.save();
       ctx.globalCompositeOperation='source-atop';
@@ -350,7 +360,6 @@ const ExerciseMotion = (() => {
       ctx.restore();
     }
     drawLeg(legs[1],1);
-    if(onThigh) drawArm(arms[0]);
     torso();
     drawArm(arms[1]);
     if(trace) {
