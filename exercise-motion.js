@@ -37,15 +37,15 @@ const ExerciseMotion = (() => {
     'staggered-rdl':['Заднюю стопу поставь на носок. Вес держи на передней ноге.','Отведи таз назад. Веди гантели у ног до натяжения сзади бедра.','Надави передней стопой на пол и выпрямись, не отклоняясь назад.'],
     'bicep-curl':['Встань ровно. Разверни ладони вперёд, оставь локти у боков.','Согни руки, не раскачивая корпус. Кисти на одной линии с предплечьями.','Медленно разогни руки, не отводя локти назад.'],
     'single-leg-bridge':['Ляг на спину. Поставь одну стопу на пол и вытяни другую ногу.','Дави пяткой в пол и подними таз до линии плечо — таз — колено.','Опускай таз плавно. После подхода смени ногу.'],
-    'one-arm-row':['Обопрись свободной рукой о стол. Гантель под плечом.','Веди локоть к тазу, не разворачивая грудь в сторону.','Плавно выпрями руку. Сделай столько же с другой стороны.'],
-    'reverse-lunge':['Слегка придерживайся за устойчивый стол. Смотри вперёд.','Шагни назад на носок, затем согни обе ноги. Передняя пятка на полу.','Встань за счёт передней ноги и верни заднюю стопу на место.'],
+    'one-arm-row':['Выставь одну ногу вперёд. Наклонись и обопрись ладонью на бедро чуть выше колена. Гантель в другой руке.','Веди локоть к тазу, не разворачивая грудь в сторону.','Плавно выпрями руку. Сделай столько же с другой стороны.'],
+    'reverse-lunge':['Встань прямо, стопы на ширине таза. Поставь руки на пояс.','Шагни назад на носок, затем согни обе ноги. Передняя пятка на полу.','Встань за счёт передней ноги и верни заднюю стопу на место.'],
     'overhead-press':['Держи гантели у плеч, кисти над локтями. Слегка напряги живот.','Выжми гантели вверх без толчка ногами. Не прогибай поясницу.','Подконтрольно опусти гантели к плечам.'],
     deadbug:['Лёжа на спине, вытяни руки вверх. Колени над тазом, голени параллельны полу.','На выдохе вытяни противоположные руку и ногу. Поясница остаётся у коврика.','Вернись в начало. Повтори другой рукой и ногой.']
   };
 
   function pose(id,t,alternate=false) {
     let a=[0,-9], h=[-2,-97.5], tilt=0;
-    let legs, arms, table, mat=false, front=false, center=8, height=202, width=145;
+    let legs, arms, mat=false, front=false, center=8, height=202, width=145;
     let s, headTilt;
     const floorMove = id==='deadbug'||id==='single-leg-bridge';
     if (id==='floor-pushup') {
@@ -116,14 +116,16 @@ const ExerciseMotion = (() => {
         tilt=4+hinge*(id==='one-arm-row'?60:55);
         const k=polar(a,-82+hinge*(id==='staggered-rdl'?0:7),44);
         h=polar(k,-104-24*hinge,45);
-        if (id!=='bent-over-row') {
-          const back=toe(id==='one-arm-row'?-30:-15,38);
+        if (id==='one-arm-row') {
+          const back=[-57,-9];
+          legs=[leg(h,knee(h,back),back),leg(h,k,a)];
+          height=152; width=155;
+        } else if (id==='staggered-rdl') {
+          const back=toe(-15,38);
           legs=[leg(h,knee(h,back),back,38),leg(h,k,a)];
-        }
-        if (id==='one-arm-row') { table=[73,-75,44]; center=32; height=163; width=193; }
-        if (id==='bent-over-row') height=176;
+        } else height=176;
       } else if (id==='reverse-lunge') {
-        center=-7; width=226; table=[24,-101,55];
+        center=-18; width=178;
         const step=ease(t/.62);
         const lower=ease((t-.1)/.9);
         const k=polar(a,-90+20*lower,44);
@@ -139,17 +141,19 @@ const ExerciseMotion = (() => {
         const w=offset(s,20,7);
         arms=[arm(s,elbow(s,w),w,'goblet')];
       } else if (id==='reverse-lunge') {
-        const w=[29,-105];
-        arms=[arm(s,elbow(s,w),w,'palm'),hanging(s,92,81,'free')];
+        const w=polar(h,tilt-90,12);
+        arms=[arm(s,elbow(s,w),w,'hip')];
       } else if (id==='bicep-curl') {
         arms=[hanging(s,92-3*t,82-131*t)];
       } else if (id==='staggered-rdl') {
         arms=[hanging(s,82+22*t,79+20*t)];
       } else {
-        const pull=hanging(s,92+99*t,85-17*t,'bar');
+        const shoulder=id==='one-arm-row'?offset(s,7,3):s;
+        const pull=hanging(shoulder,92+99*t,85-17*t,'bar');
         if (id==='one-arm-row') {
-          const w=[81,-79];
-          arms=[arm(s,elbow(s,w),w,'palm'),pull];
+          const w=offset(legs[1].k,-6,-12);
+          const far=offset(s,-6,-2);
+          arms=[arm(far,elbow(far,w),w,'thigh'),pull];
         } else arms=[pull];
       }
     }
@@ -164,7 +168,7 @@ const ExerciseMotion = (() => {
       const reach=mat||l.grip==='goblet'?0:7;
       arms.unshift(arm(offset(l.s,reach,-1),offset(l.e,reach,-1),offset(l.w,reach,-1),l.grip));
     }
-    return {h,s,tilt,legs,arms,table,mat,front,center,height,width,headTilt:headTilt??tilt};
+    return {h,s,tilt,legs,arms,mat,front,center,height,width,headTilt:headTilt??tilt};
   }
 
   // Local coordinates for each piece: y runs from the proximal to the distal joint.
@@ -198,7 +202,7 @@ const ExerciseMotion = (() => {
     const ctx=canvas.getContext('2d');
     const W=canvas.width,H=canvas.height;
     const model=pose(id,t,alternate);
-    const {h,s,tilt,legs,arms,table,mat,front,center,height,width,headTilt}=model;
+    const {h,s,tilt,legs,arms,mat,front,center,height,width,headTilt}=model;
     const scale=Math.min(H/height,W/width);
     ctx.setTransform(1,0,0,1,0,0);
     ctx.clearRect(0,0,W,H);
@@ -322,6 +326,8 @@ const ExerciseMotion = (() => {
       });
       if(grip==='palm') {
         local(w,0,()=>path('M-3 -2Q1 -5 5 -2L14 1L14 4H-3Z',skin,ink));
+      } else if(grip==='thigh'||grip==='hip') {
+        local(w,grip==='thigh'?42:70,()=>path('M-3 -2Q1 -5 5 -3L13 -1Q16 2 13 4H-3Z',skin,ink));
       } else if(grip==='free'||grip==='reach') {
         local(w,bearing(e,w)-90,()=>path('M-3 -1L-4 5L-2 13Q0 16 3 12L4 1L3 -1Z',skin,ink));
       } else {
@@ -333,17 +339,10 @@ const ExerciseMotion = (() => {
     line([center-span,1],[center+span,1],'#515d60',.8);
     if(mat) box(center-span,0,span*2,3,'#647586');
     ellipse(center,1,Math.min(span,mat?100:72),3,'#03070a80');
-    if(table) {
-      const [x,y,b]=table;
-      for(const dx of [5,b-11]) {
-        box(x+dx,y,6,-y,'#566671');
-        box(x+dx,y,2,-y,'#82919a');
-      }
-      box(x,y,b,6,'#75848d');
-      box(x,y,b,2,'#c7d1d5');
-    }
     drawLeg(legs[0],-1);
-    drawArm(arms[0]);
+    // Keep the bracing palm visible on top of the forward thigh.
+    const onThigh=arms[0].grip==='thigh';
+    if(!onThigh) drawArm(arms[0]);
     if(!front) {
       ctx.save();
       ctx.globalCompositeOperation='source-atop';
@@ -351,6 +350,7 @@ const ExerciseMotion = (() => {
       ctx.restore();
     }
     drawLeg(legs[1],1);
+    if(onThigh) drawArm(arms[0]);
     torso();
     drawArm(arms[1]);
     if(trace) {
