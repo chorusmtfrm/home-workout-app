@@ -373,9 +373,9 @@
 
         <div class="phase-controls">
           <div class="tempo-presets" role="group" aria-label="Режим темпа">
-            <button type="button" class="tempo-preset-btn active" data-tempo="2-1-1">2-1-1</button>
-            <button type="button" class="tempo-preset-btn" data-tempo="3-2-1">3-2-1</button>
-            <button type="button" class="tempo-preset-btn" data-tempo="4-2-1">4-2-1</button>
+            <button type="button" class="tempo-preset-btn active" data-tempo-index="0">2-1-1</button>
+            <button type="button" class="tempo-preset-btn" data-tempo-index="1">3-2-1</button>
+            <button type="button" class="tempo-preset-btn" data-tempo-index="2">4-2-1</button>
           </div>
           <button id="tempoStartStopBtn" type="button" class="primary-pill-btn">Старт</button>
         </div>
@@ -542,7 +542,7 @@
     </div>
   </div>
 
-  <script src="./exercise-motion.js"></script>
+  <script src="./exercise-motion-v3.js"></script>
   <script>
     (function () {
       'use strict';
@@ -724,10 +724,10 @@
             tip: 'Если 4 кг тяжело даже с согнутыми локтями, начни с лёгких пластиковых бутылок с водой.'
           }),
           pair('Задняя поверхность бедра и руки', {
-            id: 'a-rdl', name: 'Румынская тяга в разножке', reps: '8–12 / нога', diagram: 'staggered-rdl',
-            meta: '2 × 4 кг', tempo: '2-1-1',
-            cues: ['Задняя стопа на носке для равновесия', 'Отводи таз назад, спина ровная', 'Веди гантели близко к передней ноге'],
-            tip: 'Остановись, когда почувствуешь натяжение сзади бедра. Если трудно держать баланс, поставь стопы параллельно.'
+            id: 'a-slider', name: 'Сгибание ног на полотенце', reps: '6–10', diagram: 'sliding-leg-curl',
+            meta: 'Полотенце · свой вес', tempo: '2-1-2', presets: ['2-1-2','3-2-3','4-2-4'],
+            cues: ['Скользи обеими пятками вместе. Таз держи на весу.', 'Ляг на спину, согни колени. Положи пятки на сложенное полотенце на гладком полу. Носки направь вверх.', 'Подними таз. Медленно отодвинь пятки от себя и подтяни обратно. Это один повтор. Не прогибай поясницу.'],
+            tip: 'Если таз провисает, сократи движение или делай мелкие шаги пятками в мосту на коврике. Когда оба подхода по 10 даются с запасом, выпрямляй ноги чуть дальше. Затем замедли движение до темпа 3-2-3.'
           }, {
             id: 'a-curl', name: 'Сгибание рук на бицепс', reps: '10–15', diagram: 'bicep-curl',
             meta: '2 × 4 кг', tempo: '2-1-1', liftFirst: true,
@@ -1100,11 +1100,11 @@
       }
 
       /* ============================================================
-         8. TEMPO PACER ENGINE (2-1-1 / 3-2-1 / 4-2-1)
+         8. TEMPO PACER ENGINE
          ============================================================ */
       const tempo = {
         running: false,
-        preset: '2-1-1',
+        presetIndex: 0,
         downSec: 2,
         pauseSec: 1,
         upSec: 1,
@@ -1113,17 +1113,14 @@
         intervalId: null
       };
 
-      function setTempoPreset(presetStr) {
-        const parts = presetStr.split('-').map(Number);
-        if (parts.length !== 3) return;
-        tempo.preset = presetStr;
-        tempo.downSec = parts[0];
-        tempo.pauseSec = parts[1];
-        tempo.upSec = parts[2];
-
-        const btns = dom.tempoBar.querySelectorAll('.tempo-preset-btn');
-        btns.forEach(function (b) {
-          b.classList.toggle('active', b.getAttribute('data-tempo') === presetStr);
+      function setTempoPreset(index) {
+        const presets = current.ex.presets ?? ['2-1-1','3-2-1','4-2-1'];
+        tempo.presetIndex = index;
+        dom.tempoToggleBtn.title = 'Темп-метроном ' + presets[index];
+        [tempo.downSec, tempo.pauseSec, tempo.upSec] = presets[index].split('-').map(Number);
+        dom.tempoBar.querySelectorAll('.tempo-preset-btn').forEach((btn, i) => {
+          btn.textContent = presets[i];
+          btn.classList.toggle('active', i === index);
         });
 
         if (tempo.running) {
@@ -1143,14 +1140,15 @@
         const beat = Math.floor((performance.now() - tempo.startMs) / 1000);
         if (beat === tempo.lastBeat) return;
         tempo.lastBeat = beat;
+        const slider = current?.ex.diagram === 'sliding-leg-curl';
         const phases = tempo.liftFirst ? [
           { name: 'Вверх', dur: tempo.upSec, cls: 'phase-up', freq: 640 },
           { name: 'Пауза', dur: tempo.pauseSec, cls: 'phase-pause', freq: 480 },
           { name: 'Вниз', dur: tempo.downSec, cls: '', freq: 340 }
         ] : [
-          { name: 'Вниз', dur: tempo.downSec, cls: '', freq: 340 },
+          { name: slider ? 'От себя' : 'Вниз', dur: tempo.downSec, cls: '', freq: 340 },
           { name: 'Пауза', dur: tempo.pauseSec, cls: 'phase-pause', freq: 480 },
-          { name: 'Вверх', dur: tempo.upSec, cls: 'phase-up', freq: 640 }
+          { name: slider ? 'К себе' : 'Вверх', dur: tempo.upSec, cls: 'phase-up', freq: 640 }
         ];
 
         const length = tempo.downSec + tempo.pauseSec + tempo.upSec;
@@ -1313,6 +1311,7 @@
           return;
         }
         const {key,ex,round,ss} = current;
+        setTempoPreset(tempo.presetIndex);
         const last = state.history.find(entry => entry.logs[key])?.logs[key];
         const target = ex.isPushup ? state.pushupTarget : parseInt(ex.reps,10);
         reps = state.logs[wk.id][key] || (ex.isPushup ? target : last || target);
@@ -1539,7 +1538,7 @@
       dom.tempoBar.addEventListener('click', function (e) {
         const btn = e.target.closest('.tempo-preset-btn');
         if (!btn) return;
-        setTempoPreset(btn.getAttribute('data-tempo'));
+        setTempoPreset(Number(btn.dataset.tempoIndex));
       });
 
       dom.tempoStartStopBtn.addEventListener('click', function () {
@@ -1687,7 +1686,6 @@
       dom.sessionClock.textContent = formatClock(state.sessionElapsedSec);
       window.addEventListener('pagehide', persistState);
       updateSoundUI();
-      setTempoPreset('2-1-1');
       renderWorkout();
 
       document.addEventListener('visibilitychange', function () {

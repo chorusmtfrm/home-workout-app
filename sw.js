@@ -1,10 +1,10 @@
 'use strict';
 
-const CACHE_NAME = 'workout-pwa-v13';
+const CACHE_NAME = 'workout-pwa-v15';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
-  './exercise-motion.js',
+  './exercise-motion-v3.js',
   './manifest.webmanifest',
   './apple-touch-icon.png',
   './icon-192.png',

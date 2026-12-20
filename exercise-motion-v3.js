@@ -34,7 +34,7 @@ const ExerciseMotion = (() => {
     squat:['Прижми гантель к груди. Поставь стопы примерно на ширине плеч.','Согни колени и тазобедренные суставы. Пятки остаются на полу.','Надави всей стопой на пол и встань. Колени движутся по линии носков.'],
     'bent-over-row':['Наклонись от таза и слегка согни колени. Гантели под плечами.','Тяни локти назад вдоль боков. Сохраняй наклон корпуса.','Плавно выпрями руки, сохраняя спину ровной.'],
     'lateral-raise':['Опусти плечи и немного согни локти. Держи кисти прямо.','Веди локти в стороны и чуть вперёд до уровня плеч или ниже.','Опускай руки без рывка. Сохраняй угол в локтях.'],
-    'staggered-rdl':['Заднюю стопу поставь на носок. Вес держи на передней ноге.','Отведи таз назад. Веди гантели у ног до натяжения сзади бедра.','Надави передней стопой на пол и выпрямись, не отклоняясь назад.'],
+    'sliding-leg-curl':['Ляг на спину, согни колени. Подложи полотенце под обе пятки, подними таз и плавно отодвинь пятки от себя.','Остановись, пока колени ещё слегка согнуты. Держи таз на весу, не прогибая поясницу.','Надави пятками на полотенце и подтяни его к себе. Обе пятки вернулись под колени — один повтор.'],
     'bicep-curl':['Встань ровно. Разверни ладони вперёд, оставь локти у боков.','Согни руки, не раскачивая корпус. Кисти на одной линии с предплечьями.','Медленно разогни руки, не отводя локти назад.'],
     'single-leg-bridge':['Ляг на спину. Поставь одну стопу на пол и вытяни другую ногу.','Дави пяткой в пол и подними таз до линии плечо — таз — колено.','Опускай таз плавно. После подхода смени ногу.'],
     'one-arm-row':['Выставь одну ногу вперёд. Наклонись и обопрись ладонью на бедро чуть выше колена. Гантель в другой руке.','Веди локоть к тазу, не разворачивая грудь в сторону.','Плавно выпрями руку. Сделай столько же с другой стороны.'],
@@ -47,7 +47,7 @@ const ExerciseMotion = (() => {
     let a=[0,-9], h=[-2,-97.5], tilt=0;
     let legs, arms, mat=false, front=false, center=8, height=202, width=145;
     let s, headTilt;
-    const floorMove = id==='deadbug'||id==='single-leg-bridge';
+    const floorMove = id==='deadbug'||id==='single-leg-bridge'||id==='sliding-leg-curl';
     if (id==='floor-pushup') {
       center=87; height=105; width=226;
       // Keep toes and palms planted as the heels travel forward slightly.
@@ -65,7 +65,16 @@ const ExerciseMotion = (() => {
     } else if (floorMove) {
       mat=true; s=[0,-14]; height=108;
       headTilt=-90;
-      if (id==='single-leg-bridge') {
+      if (id==='sliding-leg-curl') {
+        center=65; width=226; height=89;
+        // Slide both heels along the floor. Keep the shoulders, hips and knees aligned.
+        a=[93+46*t,-13];
+        const k=joint(s,a,56+45,44,-1);
+        h=mid(s,k,56/101);
+        tilt=bearing(s,h)-90;
+        legs=[leg(h,offset(k,4,0),offset(a,6,0),-55),leg(h,k,a,-55)];
+        arms=[arm(s,[31,-6],[58,-4],'palm')];
+      } else if (id==='single-leg-bridge') {
         center=56; width=216;
         tilt=-90-23*t;
         h=polar(s,tilt+90,56);
@@ -119,15 +128,9 @@ const ExerciseMotion = (() => {
         const lead=[42,-9], rear=[-53,-9];
         const farHip=offset(h,8,0), nearHip=offset(h,-6,0);
         legs=[leg(farHip,knee(farHip,lead),lead),leg(nearHip,knee(nearHip,rear),rear)];
-      } else if (id==='staggered-rdl'||id==='bent-over-row') {
-        const hinge=id==='staggered-rdl'?t:1;
-        tilt=4+hinge*55;
-        const k=polar(a,id==='staggered-rdl'?-82:-75,44);
-        h=polar(k,-104-24*hinge,45);
-        if (id==='staggered-rdl') {
-          const back=toe(-15,38);
-          legs=[leg(h,knee(h,back),back,38),leg(h,k,a)];
-        } else height=176;
+      } else if (id==='bent-over-row') {
+        tilt=59; height=176;
+        h=polar(polar(a,-75,44),-128,45);
       } else if (id==='reverse-lunge') {
         center=-19; width=175;
         // Transfer weight to the planted foot, then sink as the rear toes land.
@@ -160,8 +163,6 @@ const ExerciseMotion = (() => {
         arms=[arm(far,joint(far,w,31,27,1),w,'thigh'),pull];
       } else if (id==='bicep-curl') {
         arms=[hanging(s,92-3*t,82-131*t)];
-      } else if (id==='staggered-rdl') {
-        arms=[hanging(s,82+22*t,79+20*t)];
       } else {
         arms=[hanging(s,92+99*t,85-17*t,'bar')];
       }
@@ -188,8 +189,8 @@ const ExerciseMotion = (() => {
     switch (id) {
       case 'floor-pushup': return [p.s];
       case 'single-leg-bridge':
-      case 'staggered-rdl':
       case 'squat': return [p.h];
+      case 'sliding-leg-curl': return [p.legs[1].a];
       case 'reverse-lunge': return [p.h,p.legs[0].a];
       case 'deadbug': return [p.legs[alternate?1:0].a,p.arms[alternate?0:1].w];
       default: return p.front?p.arms.map(a=>a.w):[p.arms[1].w];
@@ -349,7 +350,15 @@ const ExerciseMotion = (() => {
 
     const span=W/scale*.46;
     line([center-span,1],[center+span,1],'#515d60',.8);
-    if(mat) box(center-span,0,span*2,3,'#647586');
+    if(id==='sliding-leg-curl') {
+      // The mat ends before the towel so it can move freely.
+      box(center-span,0,74-center+span,3,'#647586');
+      local(legs[1].a,0,()=>{
+        path('M-12 13L-10 10H20L23 13Z','#69c7ce',ink,.4);
+        box(-8,10,2,3,'#def4f4');
+        box(16,10,2,3,'#def4f4');
+      });
+    } else if(mat) box(center-span,0,span*2,3,'#647586');
     ellipse(center,1,Math.min(span,mat?100:72),3,'#03070a80');
     drawLeg(legs[0],-1);
     drawArm(arms[0]);
@@ -438,7 +447,8 @@ const ExerciseMotion = (() => {
       main=canvas; ex=exercise;
       elapsed=0; side=false; paused=reduced.matches;
       beatStart=null; modal=false;
-      durations=ex?.liftFirst?[1,1,2]:[2,1,1];
+      durations=ex?.tempo.split('-').map(Number) ?? [2,1,1];
+      if(ex?.liftFirst)durations.reverse();
       if(main) {
         main.setAttribute('aria-label',ex.name);
         $('motion').onclick=()=>{paused=!paused;update();};
