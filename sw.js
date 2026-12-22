@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'workout-pwa-v15';
+const CACHE_NAME = 'workout-pwa-v16';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -54,15 +54,16 @@ self.addEventListener('fetch', function (event) {
     }
 
     // Both entry URLs should show the same last successful version offline.
-    let response;
-    try {
-      response = await fetch(req);
-    } catch (error) {
-      return (await cache.match('./index.html')) || Response.error();
-    }
-    if (response.ok && response.headers.get('content-type')?.includes('text/html')) {
-      await cache.put('./index.html', response.clone()).catch(() => {});
-    }
-    return response;
+    const fresh = fetch(req).then(async response => {
+      if (response.ok && response.headers.get('content-type')?.includes('text/html')) {
+        await cache.put('./index.html', response.clone()).catch(() => {});
+      }
+      return response;
+    });
+    // On a weak connection open the saved copy and let the update finish in the background.
+    event.waitUntil(fresh.catch(() => {}));
+    const late = new Promise(resolve => setTimeout(resolve, 2500));
+    const response = await Promise.race([fresh, late]).catch(() => null);
+    return response || (await cache.match('./index.html')) || fresh.catch(() => Response.error());
   })());
 });

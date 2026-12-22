@@ -58,7 +58,7 @@
     .layout{display:grid;grid-template-columns: minmax(320px, .87fr) minmax(0,1.53fr);gap:24px;align-items:start;padding-bottom:32px}
     #plan,#focus,.modal-card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px}
     #plan{padding:22px}
-    #planBtn,#closePlan,#quickWarm{display:none}
+    #planBtn,#closePlan{display:none}
     .phase-header{margin-top:14px}
     .phase-title,#cooldownStartBtn{font-size:15px;font-weight:600}
     #warmupToggleBtn,#warmupStartBtn{font-size:13px;padding:0 8px}
@@ -101,7 +101,7 @@
     #remove,#save{width:100%;margin-top:8px}
     .final{padding:60px 0;text-align:center}
     .final p{max-width:340px;margin:16px auto}
-    .finished .extras,.timer-active #controls,.timer-active #quickWarm,.timer-active .extras,.timer-active #tempoBar{display:none!important}
+    #focus.starting :is(.extras,.status),#focus.starting>.track,.finished .extras,.timer-active #controls,.timer-active .extras,.timer-active #tempoBar{display:none!important}
     .timer-headline{justify-content:center;gap:20px}
     #timerDigits{font-size:44px;letter-spacing:-.04em;font-weight:700}
     .timer-controls{display:grid;grid-template-columns:1fr 1fr 1.2fr 1.4fr;gap:6px}
@@ -138,7 +138,10 @@
     .resting #timerSkipBtn{grid-column:1/-1;background:none;color:var(--rest-color);border:1px solid #405962}
     .resting #timerPauseBtn{color:#0e2029;background:var(--rest-color)}
     .resting .is-warning{--rest-color:#ffc47a}
-    #restHint{text-align:center;color:var(--muted);margin:0 auto 12px;font-size:15px;max-width:30ch}
+    #restNext{display:none}
+    .resting #restNext:not([hidden]){display:flex;flex-direction:column;gap:2px;width:100%;min-height:76px;margin:0 0 14px;padding:8px 14px;border:1px solid var(--line);border-radius:14px;line-height:1.3}
+    #restNext strong{font-size:19px;letter-spacing:-.02em}
+    #restNext span{font-size:15px;color:#c7cecf}
     @media(max-height:650px){.resting .timer-ring-group{margin:0 auto;width:min(78%,200px)}}
 
     #preparation{padding:24px 6px 8px}
@@ -146,6 +149,16 @@
     #preparation .warmup-item:before{content:counter(movement,decimal-leading-zero);color:var(--accent);font-weight:600}
     #preparation h1{margin-bottom:20px}
     #preparation p{margin-top:16px}
+    #preparation .warmup-item.is-past{color:var(--muted)}
+    #preparation .warmup-item.is-now{color:var(--accent);font-weight:600}
+    .start{padding:22px 0 8px}
+    .start h1{margin-bottom:6px}
+    .start>p{color:var(--muted)}
+    .start .note{margin-top:12px;padding:10px 14px;border-radius:12px;background:#ffc47a14;color:#ffc47a}
+    .start ul{list-style:none;padding:0;margin:16px 0 0;border-top:1px solid var(--line)}
+    .start li{display:flex;justify-content:space-between;gap:14px;margin:0;padding:11px 0;border-bottom:1px solid var(--line)}
+    .start li span{color:var(--muted);white-space:nowrap}
+    #controls .quiet{width:100%;margin-top:6px}
     .timer-controls button{min-height:48px}
     .tempo-readout{flex:1;justify-content:center}
     .tempo-top,.tempo-top .phase-controls{justify-content:center}
@@ -171,6 +184,13 @@
     li::marker{color:var(--accent)}
     #history summary{padding:14px 0;border-top:1px solid var(--line)}
     #history p{margin-bottom:10px;color:var(--muted)}
+    #history h3{margin-top:4px}
+    #history .trend{display:flex;justify-content:space-between;gap:14px;padding:7px 0;font-size:14px}
+    #history .trend span{color:var(--muted);text-align:right;white-space:nowrap}
+    #history .drop{color:#ffa092;font-size:14px;padding:0;margin-bottom:8px}
+    .backup{display:flex;gap:8px}
+    .backup button{flex:1;background:#323739;font-size:14px}
+    #backupNote{font-size:13px;color:var(--muted)}
     .pushup-stepper,.quick-timers{justify-content:space-between}
     .stepper-val{min-width:34px;text-align:center}
     .qt-btn{flex:1}
@@ -190,8 +210,11 @@
       .planning #plan{display:block;position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100% - 2 * var(--safe-side));max-height:calc(100dvh - var(--safe-top) - 12px);overflow:auto;z-index:6;border-radius:20px 20px 0 0;padding:20px 20px calc(20px + var(--safe-bottom))}
       #shade{z-index:5}
       .layout{display:block}
-      #planBtn,#closePlan,#quickWarm{display:inline-flex}
-      #quickWarm{width:100%;background:#272c2d;font-size:14px;margin-top:14px}
+      #planBtn,#closePlan{display:inline-flex}
+      /* Keep the set controls in reach however tall the exercise above them is. */
+      #controls{position:sticky;bottom:0;z-index:2;background:#101213;padding-bottom:calc(8px + var(--safe-bottom))}
+      #controls .counter{margin-top:0}
+      .start{padding:10px 0 20px}
       main,.topbar-inner{max-width:660px}
       #metaSummary{display:none}
       .overview{gap:8px;padding:12px 0}
@@ -226,7 +249,6 @@
       .extras button{padding:0 3px;gap:5px}
       .track{margin-top:8px}
       .overview{padding:8px 0 12px}
-      #quickWarm{margin-top:12px}
     }
     @media(max-width:380px){
       #planBtn svg{display:none}
@@ -349,7 +371,7 @@
       <section id="focus">
         <div class="row status"><span id="round"></span><span><b id="progressCount"></b> подходов</span></div>
         <div class="track"><div id="progressFill"></div></div>
-        <button id="quickWarm">▷　Разминка · 5 мин</button><div id="preparation" hidden></div><div id="workoutContainer"></div>
+        <div id="preparation" hidden></div><div id="workoutContainer"></div>
         <div class="row extras">
           <button id="how"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1zM12 6v14"/></svg>Техника</button>
                   <button id="tempoToggleBtn" type="button" class="icon-btn" aria-expanded="false" aria-controls="tempoBar" title="Темп-метроном 2-1-1">
@@ -406,7 +428,7 @@
           </div>
         </div>
 
-        <p id="restHint" hidden></p>
+        <button id="restNext" type="button" aria-label="Техника следующего упражнения" hidden></button>
         <button id="undo">Отменить подход</button><div class="timer-controls">
           <button id="timerMinusBtn" type="button" class="t-ctrl-btn tabular">-15с</button>
           <button id="timerPlusBtn" type="button" class="t-ctrl-btn tabular">+15с</button>
@@ -442,7 +464,10 @@
 
 <button id="progressionBtn">Как повышать нагрузку →</button>
 <button id="resetBtn">Сбросить текущую тренировку</button>
-<button id="finishWorkoutBtn">Завершить досрочно</button></div></div><div id="journal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Журнал" hidden><div class="modal-card"><div class="modal-head"><h2>Журнал</h2><button class="close-btn" aria-label="Закрыть" data-close-modal="journal">×</button></div><div id="history"></div></div></div>  <!-- Progression & Recovery Modal -->
+<button id="finishWorkoutBtn">Завершить досрочно</button></div></div><div id="journal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Журнал" hidden><div class="modal-card"><div class="modal-head"><h2>Журнал</h2><button class="close-btn" aria-label="Закрыть" data-close-modal="journal">×</button></div><div id="history"></div>
+<div class="backup"><button id="exportBtn" type="button">Сохранить копию</button><button id="importBtn" type="button">Загрузить копию</button></div>
+<p id="backupNote" role="status">Журнал хранится только в этом браузере. Копия поможет перенести его на другой телефон.</p>
+<input id="importFile" type="file" accept="application/json,.json" hidden></div></div>  <!-- Progression & Recovery Modal -->
   <div id="progressionModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="progModalTitle">
     <div class="modal-card">
       <div class="modal-head">
@@ -491,6 +516,8 @@
         </div>
       </div>
 
+      <p id="sumCompare" hidden></p>
+
       <div class="bump-box">
         <span id="bumpLabel">Остался запас в два повтора?</span>
         <button id="bumpPushupBtn" type="button" class="primary-pill-btn tabular">+1 к цели</button>
@@ -502,8 +529,7 @@
       </div>
 
       <div class="summary-actions" style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button id="summaryNextBtn" type="button" class="primary-pill-btn" style="flex:1;justify-content:center;">Следующая: Комплекс B</button>
-        <button id="summaryDoneBtn" type="button" class="secondary-pill-btn" style="justify-content:center;">Закрыть</button>
+        <button id="summaryDoneBtn" type="button" class="primary-pill-btn" style="flex:1;justify-content:center;">Готово</button>
       </div>
     </div>
   </div>
@@ -591,7 +617,8 @@
         try {
           const ctx = getAudioContext();
           if (!ctx) return;
-          if (ctx.state === 'suspended' && typeof ctx.resume === 'function') {
+          // iOS reports 'interrupted' after a call or a switch to another app.
+          if (ctx.state !== 'running' && typeof ctx.resume === 'function') {
             ctx.resume().catch(function () {});
           }
           const buffer = ctx.createBuffer(1, 1, 22050);
@@ -616,26 +643,37 @@
       document.addEventListener('touchstart', unlockIOSAudio, { passive: true });
       document.addEventListener('click', unlockIOSAudio, { passive: true });
 
-      /* Optional Safe Screen Wake Lock during active timers / tempo */
-      let wakeLockSentinel = null;
-      function isAnyTimerRunning() {
+      /* Keep the screen on for the whole workout: hands are busy during a set.
+         Without a touch for ten minutes it may sleep again. */
+      const IDLE_MS = 10 * 60 * 1000;
+      let wakeLockSentinel = null, wakeLockPending = false, lastTouchMs = Date.now();
+      document.addEventListener('pointerdown', () => { lastTouchMs = Date.now(); }, { passive: true });
+      function shouldStayAwake() {
         try {
-          return (timer.active && !timer.paused) || tempo.running;
+          return (timer.active && !timer.paused) || tempo.running ||
+            (state.sessionStartMs !== null && Date.now() - lastTouchMs < IDLE_MS);
         } catch (err) {
           return false;
         }
+      }
+      function updateWakeLock() {
+        if (shouldStayAwake()) requestWakeLock(); else releaseWakeLock();
       }
 
       function requestWakeLock() {
         try {
           if (typeof navigator === 'undefined' || !('wakeLock' in navigator) || !navigator.wakeLock) return;
-          if (wakeLockSentinel) return;
+          if (wakeLockSentinel || wakeLockPending || document.hidden) return;
+          wakeLockPending = true;
           navigator.wakeLock.request('screen').then(function (sentinel) {
+            wakeLockPending = false;
             wakeLockSentinel = sentinel;
+            if (!shouldStayAwake()) { releaseWakeLock(); return; }
             sentinel.addEventListener('release', function () {
               if (wakeLockSentinel === sentinel) wakeLockSentinel = null;
             });
           }).catch(function () {
+            wakeLockPending = false;
             /* Wake Lock rejected or unsupported in current state */
           });
         } catch (err) {
@@ -659,7 +697,8 @@
         try {
           const ctx = getAudioContext();
           if (!ctx) return;
-          if (ctx.state === 'suspended' && typeof ctx.resume === 'function') {
+          // iOS reports 'interrupted' after a call or a switch to another app.
+          if (ctx.state !== 'running' && typeof ctx.resume === 'function') {
             ctx.resume().catch(function () {});
           }
           const osc = ctx.createOscillator();
@@ -705,7 +744,7 @@
       };
 
       const WORKOUTS = {
-        A: { id: 'A', supersets: [
+        A: { id: 'A', gear: 'гантели и полотенце', supersets: [
           pair('Грудь и ноги', floorPushup, {
             id: 'a-squat', name: 'Присед с гантелью у груди', reps: '10–15', diagram: 'squat',
             meta: '1 × 4 кг', tempo: '2-1-1',
@@ -735,7 +774,7 @@
             tip: 'Можно поднимать гантели по очереди. Считай повторы на каждую руку.'
           }, 75)
         ] },
-        B: { id: 'B', supersets: [
+        B: { id: 'B', gear: 'гантели и коврик', supersets: [
           pair('Грудь и ягодицы', floorPushup, {
             id: 'b-bridge', name: 'Ягодичный мост на одной ноге', reps: '8–12 / нога', diagram: 'single-leg-bridge',
             meta: 'Коврик · свой вес', tempo: '2-1-1', liftFirst: true,
@@ -777,7 +816,7 @@
         delete saved.warmupDone;
         delete saved.cooldownDone;
       }
-      const recommendedComplex = saved.lastCompleted === 'A' ? 'B' : (saved.lastCompleted === 'B' ? 'A' : 'A');
+      const recommendedComplex = saved.lastCompleted === 'A' ? 'B' : 'A';
 
       const state = {
         activeComplex: saved.activeComplex === 'A' || saved.activeComplex === 'B' ? saved.activeComplex : recommendedComplex,
@@ -792,16 +831,31 @@
         logs: saved.logs || { A: {}, B: {} },
         drafts: saved.drafts || {},
         history: Array.isArray(saved.history) ? saved.history : [],
-
-
+        lastActiveMs: 0,
+        // The start screen gives way to the exercises once the workout begins.
+        begun: false
       };
 
       if (!state.checks.A) state.checks.A = {};
       if (!state.checks.B) state.checks.B = {};
 
+      /* A workout left for this long is offered as unfinished instead of silently resumed. */
+      const STALE_MS = 4 * 60 * 60 * 1000;
+      function hasProgress(id) {
+        const draft = state.drafts[id] || {};
+        return Object.values(state.checks[id]).some(Boolean) || draft.seconds > 0 || !!draft.warmup;
+      }
+      function isStale() {
+        return state.lastActiveMs > 0 && Date.now() - state.lastActiveMs > STALE_MS;
+      }
+      function nextInSchedule() {
+        return state.lastCompleted === 'A' ? 'B' : 'A';
+      }
+
       function persistState() {
         state.drafts[state.activeComplex] = {
-          warmup: state.warmupDone, cooldown: state.cooldownDone, seconds: state.sessionElapsedSec
+          warmup: state.warmupDone, cooldown: state.cooldownDone, seconds: state.sessionElapsedSec,
+          at: state.lastActiveMs
         };
         safeWriteStorage({
           logs: state.logs, drafts: state.drafts, history: state.history,
@@ -811,7 +865,11 @@
           soundEnabled: state.soundEnabled,
           checks: state.checks,
           warmupDone: state.warmupDone,
-          cooldownDone: state.cooldownDone
+          cooldownDone: state.cooldownDone,
+          timer: timer.active ? {
+            complex: state.activeComplex, kind: timer.kind, total: timer.totalSec, end: timer.endTimeMs,
+            left: timer.remainingSec, paused: timer.paused, undoKey: $('undo').hidden ? null : undoKey
+          } : null
         });
       }
 
@@ -873,7 +931,7 @@
         bumpLabel: document.getElementById('bumpLabel'),
         bumpPushupBtn: document.getElementById('bumpPushupBtn'),
         nextRecommendText: document.getElementById('nextRecommendText'),
-        summaryNextBtn: document.getElementById('summaryNextBtn'),
+        sumCompare: document.getElementById('sumCompare'),
         summaryDoneBtn: document.getElementById('summaryDoneBtn'),
         diagramModal: document.getElementById('diagramModal'),
         diagramModalTitle: document.getElementById('diagramModalTitle'),
@@ -902,12 +960,14 @@
       function ensureSessionStarted() {
         if (state.sessionStartMs !== null) return;
         state.sessionStartMs = Date.now() - state.sessionElapsedSec * 1000;
+        updateWakeLock();
         dom.sessionClock.classList.add('active');
         if (!clockInterval) {
           clockInterval = setInterval(function () {
             if (state.sessionStartMs === null) return;
             state.sessionElapsedSec = Math.floor((Date.now() - state.sessionStartMs) / 1000);
             dom.sessionClock.textContent = formatClock(state.sessionElapsedSec);
+            if (state.sessionElapsedSec % 15 === 0) updateWakeLock();
           }, 1000);
         }
       }
@@ -923,6 +983,7 @@
           dom.sessionClock.textContent = '00:00';
         }
         dom.sessionClock.classList.remove('active');
+        updateWakeLock();
       }
 
       /* ============================================================
@@ -942,15 +1003,36 @@
         intervalId: null
       };
 
-      function startCountdown(seconds, label, kind, allowUndo = false) {
+      function timerTitle() {
+        if (timer.paused) return 'Пауза';
+        return timer.kind === 'warmup' ? 'Разминка' : (timer.kind === 'cooldown' ? 'Заминка' : 'Отдых');
+      }
+
+      // Naming the next set during rest leaves time to fetch the weights and get into position.
+      function renderRestNext() {
+        const id = state.activeComplex;
+        const next = timer.kind === 'rest' && orderedSets(id).find(step => !state.checks[id][step.key]);
+        $('restNext').hidden = !next;
+        if (!next) return;
+        const {ex, round} = next;
+        $('restNext').innerHTML = '<small>Далее · подход ' + round + ' из ' + (ex.sets ?? 2) + '</small><strong>' +
+          ex.name + '</strong><span>' + ex.meta + ' · ' + (ex.isPushup ? state.pushupTarget : ex.reps) + ' повт.</span>';
+      }
+
+      function startCountdown(seconds, label, kind, allowUndo = false, restored = null) {
         stopTempo();
         ensureSessionStarted();
+        if (!restored) state.lastActiveMs = Date.now();
         timer.active = true;
         timer.paused = false;
         timer.kind = kind || 'rest';
         timer.totalSec = Math.max(5, seconds);
         timer.remainingSec = timer.totalSec;
         timer.endTimeMs = Date.now() + timer.remainingSec * 1000;
+        if (restored) {
+          timer.remainingSec = restored.paused ? restored.left : (restored.end - Date.now()) / 1000;
+          timer.endTimeMs = restored.end;
+        }
         timer.label = label || 'Отдых';
         $('undo').hidden = !undoKey || !allowUndo;
         timer.lastBeepSec = -1;
@@ -962,24 +1044,27 @@
         dom.timerDock.classList.remove('is-finished', 'is-warning');
         document.body.classList.add('timer-active');
         dom.timerPauseBtn.textContent = 'Пауза';
-        const phaseTitle = timer.kind === 'warmup' ? 'Разминка' : (timer.kind === 'cooldown' ? 'Заминка' : 'Отдых');
-        dom.timerPhasePill.textContent = phaseTitle;
+        dom.timerPhasePill.textContent = timerTitle();
         const warm = kind === 'warmup';
         const cool = kind === 'cooldown';
         $('focus').classList.toggle('resting', timer.kind === 'rest');
-        $('restHint').hidden = warm || cool;
-        $('restHint').textContent = 'Когда время выйдет, упражнение появится автоматически.';
+        renderRestNext();
         dom.timerSkipBtn.textContent = warm || cool ? 'Пропустить' : 'Закончить отдых';
         dom.timerPlusBtn.textContent = '+15 с';
         dom.timerMinusBtn.textContent = '−15 с';
         $('preparation').hidden = !(warm || cool);
         $('preparation').innerHTML = warm ? '<h1>Разминка</h1>' + dom.warmupList.innerHTML :
           cool ? '<h1>Заминка</h1><p>Спокойно походи и восстанови дыхание.</p>' : '';
-        requestAnimationFrame(() => dom.timerDock.scrollIntoView({block:'nearest'}));
-        playTone(520, 0.08, 0.08, 'sine');
+        timer.warmupStep = -1;
+        requestAnimationFrame(() => {
+          if (timer.kind === 'rest') dom.timerDock.scrollIntoView({block:'nearest'}); else scrollTo(0,0);
+        });
+        if (!restored) playTone(520, 0.08, 0.08, 'sine');
         requestWakeLock();
         updateTimerUI();
-        scheduleTimerTick();
+        if (restored?.paused) { timer.paused = false; togglePauseCountdown(); }
+        else scheduleTimerTick();
+        persistState();
       }
 
       function scheduleTimerTick() {
@@ -1011,11 +1096,26 @@
         dom.timerDigits.textContent = formatShortTimer(clamped);
         dom.timerRingFg.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - ratio));
         dom.dockTopProgressFill.style.width = (ratio * 100).toFixed(1) + '%';
+        if (timer.kind === 'warmup') updateWarmupStep(300 - clamped);
         if (clamped <= 5 && clamped > 0) {
           dom.timerDock.classList.add('is-warning');
         } else {
           dom.timerDock.classList.remove('is-warning');
         }
+      }
+
+      // Minutes for each line of the warm-up list; they add up to the five-minute timer.
+      const WARMUP_MINUTES = [2, 1, 1, 1];
+      function updateWarmupStep(elapsed) {
+        let step = 0, end = WARMUP_MINUTES[0] * 60;
+        while (step < WARMUP_MINUTES.length - 1 && elapsed >= end) end += WARMUP_MINUTES[++step] * 60;
+        if (step === timer.warmupStep) return;
+        if (timer.warmupStep >= 0 && step > timer.warmupStep) playTone(660, 0.18, 0.13, 'triangle');
+        timer.warmupStep = step;
+        $('preparation').querySelectorAll('.warmup-item').forEach((item, i) => {
+          item.classList.toggle('is-past', i < step);
+          item.classList.toggle('is-now', i === step);
+        });
       }
 
       function adjustCountdown(deltaSec) {
@@ -1024,14 +1124,13 @@
         timer.remainingSec = nextRem;
         if (nextRem > timer.totalSec) {
           timer.totalSec = Math.ceil(nextRem);
-          const phaseTitle = timer.kind === 'warmup' ? 'Разминка' : (timer.kind === 'cooldown' ? 'Заминка' : 'Отдых');
-          dom.timerPhasePill.textContent = phaseTitle;
         }
         if (!timer.paused) {
           timer.endTimeMs = Date.now() + timer.remainingSec * 1000;
         }
         timer.lastBeepSec = -1;
         updateTimerUI();
+        persistState();
       }
 
       function togglePauseCountdown() {
@@ -1042,16 +1141,16 @@
             clearInterval(timer.intervalId);
             timer.intervalId = null;
           }
-          if (!isAnyTimerRunning()) releaseWakeLock();
+          updateWakeLock();
           dom.timerPauseBtn.textContent = timer.kind === 'rest' ? 'Продолжить' : 'Дальше';
-          if (timer.kind === 'rest') $('restHint').textContent = 'Таймер на паузе';
         } else {
           timer.endTimeMs = Date.now() + timer.remainingSec * 1000;
           dom.timerPauseBtn.textContent = 'Пауза';
-          if (timer.kind === 'rest') $('restHint').textContent = 'Когда время выйдет, упражнение появится автоматически.';
           requestWakeLock();
           scheduleTimerTick();
         }
+        dom.timerPhasePill.textContent = timerTitle();
+        persistState();
       }
 
       function stopCountdown(completedNaturally) {
@@ -1062,7 +1161,7 @@
         const finishedKind = timer.kind;
         timer.active = false;
         timer.paused = false;
-        if (!isAnyTimerRunning()) releaseWakeLock();
+        updateWakeLock();
         dom.dockActive.hidden = true;
         dom.dockTopProgress.hidden = true;
 
@@ -1070,6 +1169,7 @@
         document.body.classList.remove('timer-active');
         $('focus').classList.remove('resting');
         $('preparation').hidden=true;
+        persistState();
         if (completedNaturally) {
           dom.timerDock.classList.add('is-finished');
           if (finishedKind === 'warmup') {
@@ -1140,6 +1240,13 @@
         const beat = Math.floor((performance.now() - tempo.startMs) / 1000);
         if (beat === tempo.lastBeat) return;
         tempo.lastBeat = beat;
+        if (beat < 0) {
+          dom.tempoPhaseLabel.textContent = 'Займи положение';
+          dom.tempoCountBig.textContent = String(-beat);
+          dom.tempoReps.textContent = '';
+          if (beat >= -3) playTone(420, 0.07, 0.08, 'sine');
+          return;
+        }
         const slider = current?.ex.diagram === 'sliding-leg-curl';
         const phases = tempo.liftFirst ? [
           { name: 'Вверх', dur: tempo.upSec, cls: 'phase-up', freq: 640 },
@@ -1168,14 +1275,16 @@
         }
       }
 
+      // Time to put the phone down and take the starting position.
+      const TEMPO_LEAD_SEC = 5;
       function startTempo() {
         if (timer.active) stopCountdown(false);
         ensureSessionStarted();
         tempo.running = true;
         const {downSec,pauseSec,upSec}=tempo;
-        tempo.startMs=performance.now();
+        tempo.startMs=performance.now()+TEMPO_LEAD_SEC*1000;
         animation.sync(tempo.startMs,tempo.liftFirst ? [upSec,pauseSec,downSec] : [downSec,pauseSec,upSec]);
-        tempo.lastBeat = -1;
+        tempo.lastBeat = null;
         dom.tempoStartStopBtn.textContent = 'Стоп';
         requestWakeLock();
         stepTempoTick();
@@ -1189,7 +1298,7 @@
           clearInterval(tempo.intervalId);
           tempo.intervalId = null;
         }
-        if (!isAnyTimerRunning()) releaseWakeLock();
+        updateWakeLock();
         dom.tempoStartStopBtn.textContent = 'Старт';
         dom.tempoPhaseLabel.textContent = 'Готов';
         dom.tempoCountBig.textContent = String(tempo.downSec);
@@ -1210,7 +1319,7 @@
         dom.progressCount.textContent = done + ' / ' + total;
         dom.progressFill.style.width = Math.round((done / total) * 100) + '%';
 
-        const nextRec = state.lastCompleted === 'A' ? 'B' : (state.lastCompleted === 'B' ? 'A' : 'A');
+        const nextRec = nextInSchedule();
         dom.metaSummary.textContent = '30–40 мин · 6 упражнений';
 
         dom.nextDotA.hidden = !(state.lastCompleted && nextRec === 'A');
@@ -1225,7 +1334,6 @@
       }
 
       function updatePhaseBars() {
-        $('quickWarm').hidden = state.warmupDone || getCompletedSetCount(state.activeComplex)>0;
         dom.warmupBar.classList.toggle('is-done', state.warmupDone);
         dom.warmupStartBtn.textContent = state.warmupDone ? 'Ещё раз' : 'Старт';
         dom.cooldownBar.classList.toggle('is-done', state.cooldownDone);
@@ -1248,23 +1356,187 @@
         });
       }
 
+      function plural(n, one, few, many) {
+        const tens = n % 100, ones = n % 10;
+        if (tens > 10 && tens < 20) return many;
+        return ones === 1 ? one : ones > 1 && ones < 5 ? few : many;
+      }
+
+      function daysAgo(ms) {
+        const day = value => { const d = new Date(value); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5; };
+        return day(Date.now()) - day(ms);
+      }
+      function dayName(ms) {
+        const days = daysAgo(ms);
+        if (days <= 0) return 'сегодня';
+        if (days === 1) return 'вчера';
+        if (days < 7) return days + ' ' + plural(days, 'день', 'дня', 'дней') + ' назад';
+        return new Date(ms).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
+      }
+      function weekCount() {
+        const sinceMonday = (new Date().getDay() + 6) % 7;
+        return state.history.filter(entry => daysAgo(entry.date) <= sinceMonday).length;
+      }
+
+      /* Rep results of one exercise, newest workout first. */
+      function exerciseSessions(ex) {
+        return state.history.map(entry => Object.keys(entry.logs || {})
+          .filter(key => key.startsWith(ex.id + ':') && entry.logs[key]).sort()
+          .map(key => entry.logs[key])).filter(list => list.length);
+      }
+
+      /* The rules from "Как повышать нагрузку", applied to the last results. */
+      function repHint(ex, last) {
+        if (ex.isPushup) return last ? 'В прошлый раз ' + last + '. Оставь 1–2 в запасе' : 'Оставь 1–2 в запасе';
+        if (!last) return 'Начни с нижней границы, оставь 2 в запасе';
+        const top = Number(ex.reps.match(/\d+/g)[1]);
+        const recent = exerciseSessions(ex).slice(0, 2);
+        if (recent.length === 2 && recent.every(list => list.length === (ex.sets ?? 2) && Math.min(...list) >= top)) {
+          return 'Дважды на верхней границе. Добавь паузу в трудной точке';
+        }
+        if (last >= top) return 'В прошлый раз ' + last + '. Это верхняя граница';
+        return 'В прошлый раз ' + last + '. Был запас? Сделай ' + (last + 1);
+      }
+
       function renderJournal() {
         const history = document.getElementById('history');
         history.replaceChildren();
-        
-        if (!state.history.length) history.textContent = 'После завершения здесь появятся дата, время и повторы. Записи хранятся в этом браузере.';
-        for (const entry of state.history) {
-          const row = document.createElement('details');
-          const summary = document.createElement('summary');
-          summary.textContent = new Date(entry.date).toLocaleDateString('ru-RU') + ' · ' + entry.id + ' · ' + entry.done + '/' + entry.total + ' · ' + formatClock(entry.seconds);
-          row.append(summary);
-          for (const line of entry.lines) {
-            const item = document.createElement('p');
-            item.textContent = line;
-            row.append(item);
-          }
-          history.append(row);
+        const add = (parent, tag, text, cls) => {
+          const el = document.createElement(tag);
+          if (text) el.textContent = text;
+          if (cls) el.className = cls;
+          parent.append(el);
+          return el;
+        };
+        $('exportBtn').disabled = !state.history.length;
+        if (!state.history.length) {
+          history.textContent = 'После завершения здесь появятся дата, время и повторы.';
+          return;
         }
+        const week = weekCount();
+        add(history, 'p', 'На этой неделе ' + week + ' ' + plural(week, 'тренировка', 'тренировки', 'тренировок') +
+          ', всего ' + state.history.length + '.');
+
+        const progress = add(history, 'details');
+        add(progress, 'summary', 'Прогресс по упражнениям');
+        const exercises = new Map(['A', 'B'].flatMap(id => WORKOUTS[id].supersets.flatMap(ss => ss.exercises)).map(ex => [ex.id, ex]));
+        for (const ex of exercises.values()) {
+          const best = exerciseSessions(ex).slice(0, 5).map(list => Math.max(...list)).reverse();
+          if (!best.length) continue;
+          const row = add(progress, 'div', '', 'trend');
+          add(row, 'b', ex.name);
+          add(row, 'span', best.join(' → '));
+        }
+
+        for (const entry of state.history) {
+          const row = add(history, 'details');
+          add(row, 'summary', new Date(entry.date).toLocaleDateString('ru-RU') + ' · ' + entry.id + ' · ' + entry.done + '/' + entry.total + ' · ' + formatClock(entry.seconds));
+          for (const line of entry.lines) add(row, 'p', line);
+          add(row, 'button', 'Удалить запись', 'drop').onclick = () => {
+            if (!confirm('Удалить эту тренировку из журнала?')) return;
+            state.history = state.history.filter(item => item !== entry);
+            state.lastCompleted = state.history[0]?.id ?? null;
+            persistState();
+            renderWorkout();
+            renderJournal();
+          };
+        }
+      }
+
+      /* ---------- Journal backup ---------- */
+      async function exportJournal() {
+        const text = JSON.stringify({ app: 'workout-2x4', version: 1, floorTarget: state.pushupTarget, history: state.history });
+        const now = new Date();
+        const stamp = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map(n => String(n).padStart(2, '0')).join('-');
+        const file = new File([text], 'workout-' + stamp + '.json', { type: 'application/json' });
+        if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [file] })) {
+          try {
+            await navigator.share({ files: [file] });
+            return;
+          } catch (err) {
+            if (err.name === 'AbortError') return;
+          }
+        }
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(file);
+        link.download = file.name;
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+      }
+
+      const isCount = (n, max) => Number.isInteger(n) && n >= 0 && n <= max;
+      function readBackupEntry(entry) {
+        if (!entry || !['A', 'B'].includes(entry.id) || !isCount(entry.date, 8.64e15) || !isCount(entry.seconds, 1e7) ||
+            !isCount(entry.done, 99) || !isCount(entry.total, 99) || !Array.isArray(entry.lines) ||
+            !entry.logs || typeof entry.logs !== 'object') return null;
+        return {
+          id: entry.id, date: entry.date, seconds: entry.seconds, done: entry.done, total: entry.total,
+          logs: Object.fromEntries(Object.entries(entry.logs).filter(([, n]) => n === null || (n > 0 && isCount(n, 99)))),
+          lines: entry.lines.filter(line => typeof line === 'string').slice(0, 40)
+        };
+      }
+
+      async function importJournal(file) {
+        let data = null;
+        try { data = JSON.parse(await file.text()); } catch (err) { /* reported below */ }
+        if (data?.app !== 'workout-2x4' || !Array.isArray(data.history)) {
+          $('backupNote').textContent = 'Это не копия журнала. Выбери файл workout-….json.';
+          return;
+        }
+        const known = new Set(state.history.map(entry => entry.date));
+        const added = data.history.map(readBackupEntry).filter(entry => {
+          if (!entry || known.has(entry.date)) return false;
+          known.add(entry.date);
+          return true;
+        });
+        if (added.length) {
+          if (!state.history.length && data.floorTarget >= 1 && isCount(data.floorTarget, 12)) state.pushupTarget = data.floorTarget;
+          state.history = state.history.concat(added).sort((a, b) => b.date - a.date);
+          state.lastCompleted = state.history[0].id;
+          if (!hasProgress(state.activeComplex)) switchWorkout(nextInSchedule());
+          persistState();
+          renderWorkout();
+          renderJournal();
+        }
+        $('backupNote').textContent = added.length ? 'Добавлено тренировок: ' + added.length + '.' : 'Новых тренировок в копии нет.';
+      }
+
+      /* ---------- Start screen ---------- */
+      function begin() {
+        state.begun = true;
+        state.lastActiveMs = Date.now();
+        ensureSessionStarted();
+        persistState();
+        renderWorkout();
+        scrollTo(0, 0);
+      }
+
+      function renderStart(wk) {
+        const done = getCompletedSetCount(wk.id);
+        const sets = orderedSets(wk.id).length;
+        animation.attach(null, null);
+        if (done) {
+          dom.workoutContainer.innerHTML = '<div class="start"><h1>Продолжить комплекс ' + wk.id + '?</h1><p>Тренировка не закончена (' +
+            dayName(state.lastActiveMs) + '). Сделано ' + done + ' из ' + sets + ' ' + plural(sets, 'подхода', 'подходов', 'подходов') + '.</p></div>';
+          $('controls').innerHTML = '<button class="primary" id="resume">Продолжить</button>' +
+            '<button class="quiet" id="keep">Сохранить в журнал как есть</button><button class="quiet" id="discard">Удалить отметки</button>';
+          $('resume').onclick = begin;
+          $('keep').onclick = () => openSummaryModal(state.lastActiveMs);
+          $('discard').onclick = () => dom.resetBtn.click();
+          return;
+        }
+        const last = state.history[0];
+        const week = weekCount();
+        dom.workoutContainer.innerHTML = '<div class="start"><h1>Комплекс ' + wk.id + '</h1>' +
+          '<p>' + sets + ' подходов, 30–40 минут. Приготовь ' + wk.gear + '.</p>' +
+          (last ? '<p>Последняя тренировка: ' + dayName(last.date) + ', комплекс ' + last.id + '. На этой неделе: ' + week + '.</p>' : '') +
+          (last && daysAgo(last.date) < 2 ? '<p class="note">Между силовыми лучше оставить хотя бы день отдыха.</p>' : '') +
+          '<ul>' + wk.supersets.flatMap(ss => ss.exercises).map(ex => '<li>' + ex.name + '<span>' +
+            (ex.isPushup ? state.pushupTarget : ex.reps) + '</span></li>').join('') + '</ul></div>';
+        $('controls').innerHTML = '<button class="primary" id="startWarm">Начать с разминки · 5 мин</button>' +
+          '<button class="quiet" id="startNow">Начать без разминки</button>';
+        $('startWarm').onclick = () => dom.warmupStartBtn.click();
+        $('startNow').onclick = begin;
       }
 
       function renderWorkout() {
@@ -1297,11 +1569,13 @@
         updatePhaseBars();
         $('round').textContent = current ? 'Пара ' + (wk.supersets.indexOf(current.ss)+1) + ' из 3 · Подход ' + current.round + ' из ' + (current.ex.sets ?? 2) : 'Все подходы выполнены';
         $('focus').classList.toggle('finished', !current);
+        $('focus').classList.toggle('starting', !state.begun);
 
         if (tempo.running) stopTempo();
         $('tempoBar').hidden = true;
         dom.tempoToggleBtn.classList.remove('is-active');
         dom.tempoToggleBtn.setAttribute('aria-expanded','false');
+        if (!state.begun) { renderStart(wk); return; }
         if (!current) {
           animation.attach(null,null);
           dom.workoutContainer.innerHTML = '<div class="final"><h1>Заминка</h1><p>Две минуты спокойной ходьбы. Расслабь плечи и восстанови дыхание.</p></div>';
@@ -1312,7 +1586,7 @@
         }
         const {key,ex,round,ss} = current;
         setTempoPreset(tempo.presetIndex);
-        const last = state.history.find(entry => entry.logs[key])?.logs[key];
+        const last = state.history.find(entry => entry.logs?.[key])?.logs[key];
         const target = ex.isPushup ? state.pushupTarget : parseInt(ex.reps,10);
         reps = state.logs[wk.id][key] || (ex.isPushup ? target : last || target);
         const next = steps.find(step => !checks[step.key] && step.key!==key);
@@ -1329,12 +1603,12 @@
           <p class="cue">${ex.cues[0]}</p>`;
         $('controls').innerHTML = `
           <div class="row counter"><div><strong>Повторы${perSide?' на сторону':''}</strong>
-          <small>${last?'В прошлый раз · '+last:ex.isPushup?'Оставь 1–2 в запасе':'Оставь 2 в запасе'}</small></div>
+          <small>${repHint(ex,last)}</small></div>
           <div class="stepper"><button id="minus" aria-label="На один меньше">−</button>
           <input aria-label="Фактические повторы" id="reps" inputmode="numeric" maxlength="2" value="${reps}">
           <button id="plus" aria-label="На один больше">+</button></div></div>
           <button class="primary" id="complete">${checked?'Сохранить повторы':'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 12l5 5L20 6"/></svg>Подход выполнен'}</button>
-          ${checked?'<button id="remove">Снять отметку</button>':`<div class="next">Далее <b>${next?.ex.name || 'Заминка'}</b></div>`}`;
+          ${checked?'<button id="remove">Снять отметку</button>':`<div class="next">Далее <b>${next ? next.ex.name + (next.ex === ex ? ', подход ' + next.round : '') : 'Заминка'}</b></div>`}`;
         animation.attach($('demo'),ex);
         $('expand').onclick = $('how').onclick = () => openDiagramModal(wk.supersets.indexOf(ss),ss.exercises.indexOf(ex));
         function change(number) {
@@ -1369,6 +1643,7 @@
         const key = exId + ':' + setNum;
         const nextChecked = !state.checks[state.activeComplex][key];
         state.checks[state.activeComplex][key] = nextChecked;
+        state.lastActiveMs = Date.now();
         persistState();
 
         if (nextChecked) {
@@ -1404,7 +1679,7 @@
         if(el===dom.diagramModal)animation.leave();
       }
 
-      function openSummaryModal() {
+      function openSummaryModal(finishedAt = Date.now()) {
         const done = getCompletedSetCount(state.activeComplex);
         const nextComplex = state.activeComplex === 'A' ? 'B' : 'A';
         if (!done) return;
@@ -1419,11 +1694,18 @@
           lines.push(ex.name + ' · № ' + round + ' · ' + (logs[key] || '✓'));
         }
         const pushupKey = steps.find(step => step.ex.isPushup).key;
-        const previous = state.history.find(entry => entry.logs[pushupKey]);
+        const previous = state.history.find(entry => entry.logs?.[pushupKey]);
         const canRaise = done === steps.length && logs[pushupKey] >= state.pushupTarget &&
           previous?.logs[pushupKey] >= state.pushupTarget;
+        const before = state.history.find(entry => entry.id === id);
+        const shared = Object.keys(logs).filter(key => logs[key] && before?.logs?.[key]);
+        const change = shared.reduce((sum, key) => sum + logs[key] - before.logs[key], 0);
+        dom.sumCompare.hidden = !shared.length;
+        dom.sumCompare.textContent = change === 0 ? 'Повторов столько же, сколько в прошлый раз.' :
+          'На ' + Math.abs(change) + ' ' + plural(Math.abs(change), 'повтор', 'повтора', 'повторов') +
+          (change > 0 ? ' больше' : ' меньше') + ', чем в прошлый раз.';
         dom.bumpPushupBtn.parentElement.hidden = !canRaise || state.pushupTarget >= 12;
-        state.history.unshift({id, date: Date.now(), seconds: state.sessionElapsedSec, done, total: steps.length, logs, lines});
+        state.history.unshift({id, date: finishedAt, seconds: state.sessionElapsedSec, done, total: steps.length, logs, lines});
         state.lastCompleted = id;
         selected = null; undoKey = null;
         state.checks[id] = {};
@@ -1437,11 +1719,10 @@
         dom.bumpPushupBtn.textContent = '+1 к цели (' + (state.pushupTarget + 1) + ')';
         dom.bumpPushupBtn.disabled = false;
         dom.nextRecommendText.textContent = 'Следующая по графику: Комплекс ' + nextComplex;
-        dom.summaryNextBtn.textContent = 'Переключить на Комплекс ' + nextComplex;
 
         stopSessionClock(true);
-        persistState();
-        renderWorkout();
+        state.lastActiveMs = 0;
+        switchWorkout(nextComplex);
         openModal(dom.summaryModal);
       }
 
@@ -1472,10 +1753,25 @@
         state.warmupDone = !!draft.warmup;
         state.cooldownDone = !!draft.cooldown;
         state.sessionElapsedSec = draft.seconds || 0;
+        state.lastActiveMs = draft.at || 0;
         dom.sessionClock.textContent = formatClock(state.sessionElapsedSec);
         dom.sessionClock.classList.remove('active');
+        settleDraft();
         persistState();
         renderWorkout();
+      }
+
+      /* Decide between the start screen and the exercises for the open workout. */
+      function settleDraft() {
+        const id = state.activeComplex;
+        if ((isStale() || !state.lastActiveMs) && !getCompletedSetCount(id)) {
+          state.warmupDone = state.cooldownDone = false;
+          state.logs[id] = {};
+          stopSessionClock(true);
+          state.lastActiveMs = 0;
+          state.drafts[id] = {};
+        }
+        state.begun = hasProgress(id) && !isStale();
       }
 
       dom.tabA.addEventListener('click', () => switchWorkout('A'));
@@ -1509,6 +1805,8 @@
         stopCountdown(false);
         stopTempo();
         stopSessionClock(true);
+        state.lastActiveMs = 0;
+        state.begun = false;
         persistState();
         renderWorkout();
       });
@@ -1556,7 +1854,8 @@
       });
 
       dom.warmupStartBtn.addEventListener('click', function () {
-        startCountdown(300, 'Разминка · плечи, таз, присед, отжим.', 'warmup');
+        if (!state.begun) begin();
+        startCountdown(300, 'Разминка', 'warmup');
       });
 
       dom.cooldownStartBtn.addEventListener('click', function () {
@@ -1600,6 +1899,7 @@
         const button=e.target.closest('[data-select]');
         if (!button) return;
         selected=button.dataset.select;
+        if (!state.begun) { state.begun=true; state.lastActiveMs=Date.now(); }
         stopCountdown(false);
         stopTempo();
         hidePlan();
@@ -1616,7 +1916,14 @@
         if(e.target.closest('#resetBtn,#finishWorkoutBtn,.qt-btn')) closeModal($('settings'));
       });
       $('warmupStartBtn').onclick=$('cooldownStartBtn').onclick=hidePlan;
-      $('quickWarm').onclick=()=>dom.warmupStartBtn.click();
+      $('restNext').onclick=()=>$('how').click();
+      $('exportBtn').onclick=exportJournal;
+      $('importBtn').onclick=()=>$('importFile').click();
+      $('importFile').onchange=async e=>{
+        const [file]=e.target.files;
+        if(file)await importJournal(file);
+        e.target.value='';
+      };
       $('undo').onclick=()=>undo(undoKey);
       window.addEventListener('resize',()=>{ if(innerWidth>860) hidePlan(); });
 
@@ -1644,13 +1951,6 @@
           dom.bumpPushupBtn.textContent = 'Цель: ' + state.pushupTarget + ' ✓';
           dom.bumpPushupBtn.disabled = true;
         }
-      });
-
-      dom.summaryNextBtn.addEventListener('click', function () {
-        const nextComplex = state.activeComplex === 'A' ? 'B' : 'A';
-        switchWorkout(nextComplex);
-        closeModal(dom.summaryModal);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
       });
 
       dom.summaryDoneBtn.addEventListener('click', function () {
@@ -1682,17 +1982,52 @@
       /* ============================================================
          12. INITIAL BOOT & SERVICE WORKER REGISTRATION
          ============================================================ */
-      state.sessionElapsedSec = state.drafts[state.activeComplex]?.seconds || 0;
+      const openDraft = state.drafts[state.activeComplex] || {};
+      state.warmupDone = !!openDraft.warmup;
+      state.cooldownDone = !!openDraft.cooldown;
+      state.sessionElapsedSec = openDraft.seconds || 0;
+      state.lastActiveMs = openDraft.at || 0;
+      settleDraft();
+      // With nothing in progress, open on the workout that is next in the A/B schedule.
+      if (!hasProgress(state.activeComplex)) switchWorkout(recommendedComplex);
       dom.sessionClock.textContent = formatClock(state.sessionElapsedSec);
       window.addEventListener('pagehide', persistState);
       updateSoundUI();
       renderWorkout();
 
+      // iOS may unload the app in the background. Pick the countdown up where it should be now.
+      const savedTimer = saved.timer;
+      if (savedTimer && state.begun && savedTimer.complex === state.activeComplex &&
+          (savedTimer.paused ? savedTimer.left > 0 : savedTimer.end > Date.now())) {
+        undoKey = savedTimer.undoKey || null;
+        startCountdown(savedTimer.total, '', savedTimer.kind, true, savedTimer);
+      } else if (state.begun && Date.now() - state.lastActiveMs < 30 * 60 * 1000) {
+        ensureSessionStarted();
+      }
+      navigator.storage?.persist?.().catch(() => {});
+
+      let hiddenAt = 0;
       document.addEventListener('visibilitychange', function () {
-        if (document.hidden) persistState();
-        if (document.visibilityState === 'visible' && isAnyTimerRunning()) {
-          requestWakeLock();
+        if (document.hidden) {
+          hiddenAt = Date.now();
+          persistState();
+          return;
         }
+        // A long break in the background is not training time.
+        const away = hiddenAt ? Date.now() - hiddenAt : 0;
+        if (away > 20 * 60 * 1000 && state.sessionStartMs !== null) state.sessionStartMs += away;
+        if (isStale() && state.begun) {
+          stopCountdown(false);
+          stopTempo();
+          stopSessionClock(false);
+          selected = null; undoKey = null;
+          settleDraft();
+          if (!hasProgress(state.activeComplex)) switchWorkout(nextInSchedule());
+          persistState();
+        }
+        if (!state.begun) renderWorkout();
+        lastTouchMs = Date.now();
+        updateWakeLock();
       });
 
       window.addEventListener('load', function () {
