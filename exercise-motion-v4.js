@@ -18,13 +18,26 @@ const ExerciseMotion = (() => {
     const bend = Math.sqrt(Math.max(0,first*first-along*along));
     return polar(mid(a,b,along/d),bearing(a,b)+side*90,bend);
   }
+  function joint3(a,b,first,second,pole) {
+    const vx=b[0]-a[0], vy=b[1]-a[1], vz=b[2]-a[2];
+    const raw=Math.hypot(vx,vy,vz) || 1;
+    const d=Math.max(Math.abs(first-second)+1, Math.min(first+second-.05, raw));
+    const ux=vx/raw, uy=vy/raw, uz=vz/raw;
+    const along=(first*first-second*second+d*d)/(2*d);
+    const bend=Math.sqrt(Math.max(0,first*first-along*along));
+    const dot=pole[0]*ux+pole[1]*uy+pole[2]*uz;
+    let px=pole[0]-dot*ux, py=pole[1]-dot*uy, pz=pole[2]-dot*uz;
+    const pn=Math.hypot(px,py,pz) || 1;
+    px/=pn; py/=pn; pz/=pn;
+    return [a[0]+ux*along+px*bend, a[1]+uy*along+py*bend, a[2]+uz*along+pz*bend];
+  }
   const knee = (h,a) => joint(h,a,45,44,-1);
-  const elbow = (s,w) => joint(s,w,32,28,1);
+  const elbow = (s,w) => joint(s,w,35,33,1);
   const leg = (h,k,a,angle=0) => ({h,k,a,angle});
   const arm = (s,e,w,grip='free') => ({s,e,w,grip});
   function hanging(s,angle=88,forearm=82,grip='round') {
-    const e=polar(s,angle,32);
-    return arm(s,e,polar(e,forearm,28),grip);
+    const e=polar(s,angle,35);
+    return arm(s,e,polar(e,forearm,33),grip);
   }
   function toe(x,rotation,lift=0,reach=19) {
     return polar(polar([x,-lift],rotation-90,9),rotation+180,reach);
@@ -66,49 +79,50 @@ const ExerciseMotion = (() => {
       legs=[]; arms=[];
       if (id==='sumo-squat') {
         height=202;
-        const hy=-92+37*t;
-        h=[0,hy]; s=[0,hy-56];
+        const hy=-93+55*t;
+        h=[0,hy]; s=[0,hy-(56-2*t)];
         for (const side of [-1,1]) {
-          legs.push(leg([side*12,hy],[side*(27+16*t),-51+4*t],[side*38,-9],0));
-          const shoulder=[side*21,s[1]];
-          arms.push(arm(shoulder,[side*23,s[1]+30],[side*15,s[1]+56],'bar'));
+          legs.push(leg([side*(12+2*t),hy],[side*(27+25*t),-50.5+3.5*t],[side*42,-9],0));
+          const shoulder=[side*20,s[1]+4];
+          const w=[side*16,shoulder[1]+68];
+          arms.push(arm(shoulder,mid(shoulder,w,35/68),w,'bar'));
         }
       } else if (id==='woodchopper') {
         height=226;
         const dir=alternate?-1:1;
         const frontArc=Math.sin(Math.PI*t);
-        const hy=-95+11*t;
-        h=[dir*(3-8*t),hy];
-        tilt=dir*(14-30*t);
+        const hy=-95+13*t;
+        h=[dir*(4-11*t),hy];
+        tilt=dir*(10-26*t);
         s=polar(h,-90+tilt,56);
-        const w=[dir*(48-78*t),-184+94*t+8*frontArc];
-        const sideOrder=dir===1?[-1,1]:[1,-1];
+        const sc=polar(s,90+tilt,5);
+        const yaw=dir*(-34+68*t)*rad;
+        const w3=[dir*(43-83*t),-193+111*t+6*frontArc,26+37*frontArc];
+        const w=[w3[0],w3[1]];
         for (const side of [-1,1]) {
           const hip=polar(h,tilt+(side===1?0:180),11);
-          const kneeX=side*24+(side===-dir?-4*t:2*t);
-          legs.push(leg(hip,[kneeX,-52+5*t],[side*25,-9],0));
+          const kneeX=side*26+(side===-dir?-5*t:2*t);
+          legs.push(leg(hip,[kneeX,-52+7*t],[side*28,-9],0));
         }
-        const uLen=32-9*frontArc, fLen=28-8*frontArc;
-        for (const [idx,side] of sideOrder.entries()) {
-          const shoulder=polar(s,tilt+(side===1?0:180),17);
-          // Pick the downward/outward elbow solution so arms never cross the face.
-          const e1=joint(shoulder,w,uLen,fLen,1), e2=joint(shoulder,w,uLen,fLen,-1);
-          const score=p=>p[1]+side*p[0]*.45;
-          const e=score(e1)>=score(e2)?e1:e2;
-          arms.push(arm(shoulder,e,w,idx===1?'goblet':'hold'));
-        }
+        const pair=[-1,1].map(side=>{
+          const rx=side*20*Math.cos(yaw);
+          const s3=[sc[0]+rx*Math.cos(tilt*rad),sc[1]+rx*Math.sin(tilt*rad),-side*20*Math.sin(yaw)];
+          const e3=joint3(s3,w3,35,33,[side*.45,.85,-.15]);
+          return {z:s3[2],s:[s3[0],s3[1]],e:[e3[0],e3[1]]};
+        }).sort((a,b)=>a.z-b.z);
+        pair.forEach((p,idx)=>arms.push(arm(p.s,p.e,w,idx===1?'goblet':'hold')));
       } else {
         h=[0,-97]; s=[0,-153];
-        height=id==='overhead-press'?242:202;
+        height=id==='overhead-press'?250:202;
         for (const side of [-1,1]) {
           legs.push(leg([side*10,-97],[side*14,-52],[side*18,-9],0));
-          const shoulder=[side*21,-153-3*t];
+          const shoulder=[side*21,-149-2*t];
           const mirror = angle => side===1?angle:180-angle;
           if (id==='lateral-raise') {
-            arms.push(hanging(shoulder,mirror(81-80*t),mirror(94-80*t),'round'));
+            arms.push(hanging(shoulder,mirror(82-81*t),mirror(93-81*t),'round'));
           } else {
-            const e=polar(shoulder,mirror(28-111*t),32);
-            const w=polar(e,mirror(-90-12*Math.sin(Math.PI*t)-7*t),28);
+            const e=polar(shoulder,mirror(28-111*t),35);
+            const w=polar(e,mirror(-90-12*Math.sin(Math.PI*t)-7*t),32);
             arms.push(arm(shoulder,e,w,'bar'));
           }
         }
@@ -119,9 +133,9 @@ const ExerciseMotion = (() => {
         h=polar(k,-93-81*t,45);
         tilt=5+29*t;
       } else if (id==='rdl') {
-        tilt=4+58*t;
-        const k=polar(a,-82,44);
-        h=polar(k,-100-28*t,45);
+        tilt=4+68*t;
+        const k=polar(a,-88+5*t,44);
+        h=polar(k,-94-40*t,45);
         legs=[leg(h,k,a)];
       } else if (id==='one-arm-row') {
         // The working arm and the rear leg are on the near side.
@@ -149,27 +163,28 @@ const ExerciseMotion = (() => {
         legs=[leg(h,knee(h,rear),rear,rotation),leg(h,k,a)];
       }
       s=polar(h,-90+tilt,56);
+      const sa=polar(h,-90+tilt,51);
       if (!legs) legs=[leg(h,knee(h,a),a)];
       if (id==='squat') {
         const w=offset(s,20,7);
-        arms=[arm(s,elbow(s,w),w,'goblet')];
+        arms=[arm(sa,elbow(sa,w),w,'goblet')];
       } else if (id==='rdl') {
-        arms=[hanging(s,90+9*t,90+12*t,'bar')];
+        arms=[hanging(sa,85+11*t,86+10*t,'bar')];
       } else if (id==='reverse-lunge') {
         const w=polar(h,tilt-90,14);
         // Elbows point partly out of the side view.
-        arms=[arm(s,joint(s,w,28,24,1),w,'hip')];
+        arms=[arm(sa,joint(sa,w,31,27,1),w,'hip')];
       } else if (id==='one-arm-row') {
-        const far=offset(s,10,-1);
+        const far=offset(sa,10,-1);
         const w=offset(legs[0].k,-2,-10);
         // Let the shoulder blade travel back with the elbow.
-        const near=offset(s,-10-3*t,2-3*t);
+        const near=offset(sa,-10-3*t,2-3*t);
         const pull=hanging(near,95+92*t,91-17*Math.sin(t*Math.PI/2),'bar');
-        arms=[arm(far,joint(far,w,31,27,1),w,'thigh'),pull];
+        arms=[arm(far,joint(far,w,34,31,1),w,'thigh'),pull];
       } else if (id==='bicep-curl') {
-        arms=[hanging(s,92-3*t,82-131*t)];
+        arms=[hanging(sa,92-3*t,82-135*t)];
       } else {
-        arms=[hanging(s,92+99*t,85-17*t,'bar')];
+        arms=[hanging(sa,92+99*t,85-17*t,'bar')];
       }
     }
     // Offset the far side slightly to show the second hand/leg in profile.
