@@ -34,20 +34,19 @@ const ExerciseMotion = (() => {
     squat:['Прижми гантель к груди. Поставь стопы примерно на ширине плеч.','Согни колени и тазобедренные суставы. Пятки остаются на полу.','Надави всей стопой на пол и встань. Колени движутся по линии носков.'],
     'bent-over-row':['Наклонись от таза и слегка согни колени. Гантели под плечами.','Тяни локти назад вдоль боков. Сохраняй наклон корпуса.','Плавно выпрями руки, сохраняя спину ровной.'],
     'lateral-raise':['Опусти плечи и немного согни локти. Держи кисти прямо.','Веди локти в стороны и чуть вперёд до уровня плеч или ниже.','Опускай руки без рывка. Сохраняй угол в локтях.'],
-    'sliding-leg-curl':['Ляг на спину, согни колени. Подложи полотенце под обе пятки, подними таз и плавно отодвинь пятки от себя.','Остановись, пока колени ещё слегка согнуты. Держи таз на весу, не прогибая поясницу.','Надави пятками на полотенце и подтяни его к себе. Обе пятки вернулись под колени — один повтор.'],
+    rdl:['Встань ровно, стопы на ширине таза. Держи гантели перед бёдрами, колени чуть согнуты.','Отводи таз назад с ровной спиной. Веди гантели близко к ногам до натяжения сзади бедра.','Надави стопами в пол и выпрямись, сжав ягодицы без прогиба в пояснице.'],
     'bicep-curl':['Встань ровно. Разверни ладони вперёд, оставь локти у боков.','Согни руки, не раскачивая корпус. Кисти на одной линии с предплечьями.','Медленно разогни руки, не отводя локти назад.'],
-    'single-leg-bridge':['Ляг на спину. Поставь одну стопу на пол и вытяни другую ногу.','Дави пяткой в пол и подними таз до линии плечо — таз — колено.','Опускай таз плавно. После подхода смени ногу.'],
+    'sumo-squat':['Поставь стопы широко и разверни носки наружу. Опусти гантели на прямых руках между ног.','Опустись в присед, разводя колени по линии носков. Спина остаётся ровной.','Надави всей стопой на пол и выпрямись, сжав ягодицы наверху.'],
     'one-arm-row':['Выставь одну ногу вперёд. Наклонись и обопрись ладонью на бедро чуть выше колена. Гантель в другой руке.','Веди локоть к тазу, не разворачивая грудь в сторону.','Плавно выпрями руку. Сделай столько же с другой стороны.'],
     'reverse-lunge':['Встань прямо, стопы на ширине таза. Поставь руки на пояс.','Шагни назад на носок, затем согни обе ноги. Передняя пятка на полу.','Встань за счёт передней ноги и верни заднюю стопу на место.'],
     'overhead-press':['Держи гантели у плеч, кисти над локтями. Слегка напряги живот.','Выжми гантели вверх без толчка ногами. Не прогибай поясницу.','Подконтрольно опусти гантели к плечам.'],
-    deadbug:['Лёжа на спине, вытяни руки вверх. Колени над тазом, голени параллельны полу.','На выдохе вытяни противоположные руку и ногу. Поясница остаётся у коврика.','Вернись в начало. Повтори другой рукой и ногой.']
+    woodchopper:['Встань чуть шире плеч и слегка согни колени. Подними гантель двумя руками к плечу.','Напряги пресс и проведи гантель по диагонали вниз к противоположному бедру, поворачивая корпус.','Плавно верни гантель вверх по той же линии. После подхода смени сторону.']
   };
 
   function pose(id,t,alternate=false) {
     let a=[0,-9], h=[-2,-97.5], tilt=0;
-    let legs, arms, mat=false, front=false, center=8, height=202, width=145;
+    let legs, arms, front=false, center=8, height=202, width=145;
     let s, headTilt;
-    const floorMove = id==='deadbug'||id==='single-leg-bridge'||id==='sliding-leg-curl';
     if (id==='floor-pushup') {
       center=87; height=105; width=226;
       // Keep toes and palms planted as the heels travel forward slightly.
@@ -62,57 +61,56 @@ const ExerciseMotion = (() => {
       const e=joint(s,w,32-6*t,28-5*t,1);
       legs=[leg(h,polar(a,axis,44),a,footAngle)];
       arms=[arm(s,e,w,'palm')];
-    } else if (floorMove) {
-      mat=true; s=[0,-14]; height=108;
-      headTilt=-90;
-      if (id==='sliding-leg-curl') {
-        center=65; width=226; height=89;
-        // Slide both heels along the floor. Keep the shoulders, hips and knees aligned.
-        a=[93+46*t,-13];
-        const k=joint(s,a,56+45,44,-1);
-        h=mid(s,k,56/101);
-        tilt=bearing(s,h)-90;
-        legs=[leg(h,offset(k,4,0),offset(a,6,0),-55),leg(h,k,a,-55)];
-        arms=[arm(s,[31,-6],[58,-4],'palm')];
-      } else if (id==='single-leg-bridge') {
-        center=56; width=216;
-        tilt=-90-23*t;
-        h=polar(s,tilt+90,56);
-        a=[93,-9];
-        const k=knee(h,a);
-        const dir=-38+9*t;
-        const freeK=polar(h,dir,45);
-        legs=[leg(h,freeK,polar(freeK,dir,44),dir-72),leg(h,k,a)];
-        const w=[58,-4];
-        arms=[arm(s,[31,-6],w,'palm')];
-      } else {
-        center=36; width=277;
-        tilt=-90;
-        h=[56,-14];
-        legs=[]; arms=[];
-        for (const near of [false,true]) {
-          const moveLeg=near===alternate;
-          const amount=moveLeg?t:0;
-          const k=polar(h,-90+82*amount,45);
-          legs.push(leg(h,k,polar(k,-8*amount,44),-85-7*amount));
-          const angle=-90-(moveLeg?0:71*t);
-          arms.push(hanging(s,angle,angle,'reach'));
-        }
-      }
-    } else if (id==='lateral-raise'||id==='overhead-press') {
-      front=true; center=0; h=[0,-97]; s=[0,-153];
-      height=id==='overhead-press'?242:202; width=214;
+    } else if (id==='lateral-raise'||id==='overhead-press'||id==='sumo-squat'||id==='woodchopper') {
+      front=true; center=0; width=214;
       legs=[]; arms=[];
-      for (const side of [-1,1]) {
-        legs.push(leg([side*10,-97],[side*14,-52],[side*18,-9],0));
-        const shoulder=[side*21,-153-3*t];
-        const mirror = angle => side===1?angle:180-angle;
-        if (id==='lateral-raise') {
-          arms.push(hanging(shoulder,mirror(81-80*t),mirror(94-80*t),'round'));
-        } else {
-          const e=polar(shoulder,mirror(28-111*t),32);
-          const w=polar(e,mirror(-90-12*Math.sin(Math.PI*t)-7*t),28);
-          arms.push(arm(shoulder,e,w,'bar'));
+      if (id==='sumo-squat') {
+        height=202;
+        const hy=-92+37*t;
+        h=[0,hy]; s=[0,hy-56];
+        for (const side of [-1,1]) {
+          legs.push(leg([side*12,hy],[side*(27+16*t),-51+4*t],[side*38,-9],0));
+          const shoulder=[side*21,s[1]];
+          arms.push(arm(shoulder,[side*23,s[1]+30],[side*15,s[1]+56],'bar'));
+        }
+      } else if (id==='woodchopper') {
+        height=226;
+        const dir=alternate?-1:1;
+        const frontArc=Math.sin(Math.PI*t);
+        const hy=-95+11*t;
+        h=[dir*(3-8*t),hy];
+        tilt=dir*(14-30*t);
+        s=polar(h,-90+tilt,56);
+        const w=[dir*(48-78*t),-184+94*t+8*frontArc];
+        const sideOrder=dir===1?[-1,1]:[1,-1];
+        for (const side of [-1,1]) {
+          const hip=polar(h,tilt+(side===1?0:180),11);
+          const kneeX=side*24+(side===-dir?-4*t:2*t);
+          legs.push(leg(hip,[kneeX,-52+5*t],[side*25,-9],0));
+        }
+        const uLen=32-9*frontArc, fLen=28-8*frontArc;
+        for (const [idx,side] of sideOrder.entries()) {
+          const shoulder=polar(s,tilt+(side===1?0:180),17);
+          // Pick the downward/outward elbow solution so arms never cross the face.
+          const e1=joint(shoulder,w,uLen,fLen,1), e2=joint(shoulder,w,uLen,fLen,-1);
+          const score=p=>p[1]+side*p[0]*.45;
+          const e=score(e1)>=score(e2)?e1:e2;
+          arms.push(arm(shoulder,e,w,idx===1?'goblet':'hold'));
+        }
+      } else {
+        h=[0,-97]; s=[0,-153];
+        height=id==='overhead-press'?242:202;
+        for (const side of [-1,1]) {
+          legs.push(leg([side*10,-97],[side*14,-52],[side*18,-9],0));
+          const shoulder=[side*21,-153-3*t];
+          const mirror = angle => side===1?angle:180-angle;
+          if (id==='lateral-raise') {
+            arms.push(hanging(shoulder,mirror(81-80*t),mirror(94-80*t),'round'));
+          } else {
+            const e=polar(shoulder,mirror(28-111*t),32);
+            const w=polar(e,mirror(-90-12*Math.sin(Math.PI*t)-7*t),28);
+            arms.push(arm(shoulder,e,w,'bar'));
+          }
         }
       }
     } else {
@@ -120,6 +118,11 @@ const ExerciseMotion = (() => {
         const k=polar(a,-90+31*t,44);
         h=polar(k,-93-81*t,45);
         tilt=5+29*t;
+      } else if (id==='rdl') {
+        tilt=4+58*t;
+        const k=polar(a,-82,44);
+        h=polar(k,-100-28*t,45);
+        legs=[leg(h,k,a)];
       } else if (id==='one-arm-row') {
         // The working arm and the rear leg are on the near side.
         center=8; height=160; width=165;
@@ -150,6 +153,8 @@ const ExerciseMotion = (() => {
       if (id==='squat') {
         const w=offset(s,20,7);
         arms=[arm(s,elbow(s,w),w,'goblet')];
+      } else if (id==='rdl') {
+        arms=[hanging(s,90+9*t,90+12*t,'bar')];
       } else if (id==='reverse-lunge') {
         const w=polar(h,tilt-90,14);
         // Elbows point partly out of the side view.
@@ -170,49 +175,48 @@ const ExerciseMotion = (() => {
     // Offset the far side slightly to show the second hand/leg in profile.
     if (legs.length===1) {
       const l=legs[0];
-      const shift=mat?0:7;
-      legs.unshift(leg(offset(l.h,shift,-1),offset(l.k,shift,-1),offset(l.a,shift,-1),l.angle));
+      legs.unshift(leg(offset(l.h,7,-1),offset(l.k,7,-1),offset(l.a,7,-1),l.angle));
     }
     if (arms.length===1) {
       const l=arms[0];
-      const reach=mat||l.grip==='goblet'||l.grip==='hip'?0:7;
+      const reach=l.grip==='goblet'||l.grip==='hip'?0:7;
       arms.unshift(arm(offset(l.s,reach,-1),offset(l.e,reach,-1),offset(l.w,reach,-1),l.grip));
     }
-    return {h,s,tilt,legs,arms,mat,front,center,height,width,headTilt:headTilt??tilt};
+    return {h,s,tilt,legs,arms,front,center,height,width,headTilt:headTilt??tilt};
   }
 
   // Local coordinates for each piece: y runs from the proximal to the distal joint.
   const shapes = new Map();
   // Trace projected joints along the exact same path as the demonstration.
   const routes=new Map();
-  function track(id,p,alternate) {
+  function track(id,p) {
     switch (id) {
       case 'floor-pushup': return [p.s];
-      case 'single-leg-bridge':
+      case 'sumo-squat':
       case 'squat': return [p.h];
-      case 'sliding-leg-curl': return [p.legs[1].a];
+      case 'woodchopper': return [p.arms[1].w];
       case 'reverse-lunge': return [p.h,p.legs[0].a];
-      case 'deadbug': return [p.legs[alternate?1:0].a,p.arms[alternate?0:1].w];
       default: return p.front?p.arms.map(a=>a.w):[p.arms[1].w];
     }
   }
-  function paths(id) {
-    if(!routes.has(id)) {
-      const result=track(id,pose(id,0,false),false).map(()=>new Path2D());
+  function paths(id,alternate) {
+    const key=id+':'+(alternate?1:0);
+    if(!routes.has(key)) {
+      const result=track(id,pose(id,0,alternate)).map(()=>new Path2D());
       for(let i=0;i<=40;i++) {
-        const points=track(id,pose(id,i/40,false),false);
+        const points=track(id,pose(id,i/40,alternate));
         points.forEach((v,j)=>result[j].lineTo(...v));
       }
-      routes.set(id,result);
+      routes.set(key,result);
     }
-    return routes.get(id);
+    return routes.get(key);
   }
 
   function draw(canvas,id,t,alternate,trace=false) {
     const ctx=canvas.getContext('2d');
     const W=canvas.width,H=canvas.height;
     const model=pose(id,t,alternate);
-    const {h,s,tilt,legs,arms,mat,front,center,height,width,headTilt}=model;
+    const {h,s,tilt,legs,arms,front,center,height,width,headTilt}=model;
     const scale=Math.min(H/height,W/width);
     ctx.setTransform(1,0,0,1,0,0);
     ctx.clearRect(0,0,W,H);
@@ -343,26 +347,17 @@ const ExerciseMotion = (() => {
         });
       } else if(grip==='free'||grip==='reach') {
         local(w,bearing(e,w)-90,()=>path('M-3 -1L-4 5L-2 13Q0 16 3 12L4 1L3 -1Z',skin,ink));
-      } else {
+      } else if(grip!=='hold') {
         weight(w,grip);
       }
     }
 
     const span=W/scale*.46;
     line([center-span,1],[center+span,1],'#515d60',.8);
-    if(id==='sliding-leg-curl') {
-      // The mat ends before the towel so it can move freely.
-      box(center-span,0,74-center+span,3,'#647586');
-      local(legs[1].a,0,()=>{
-        path('M-12 13L-10 10H20L23 13Z','#69c7ce',ink,.4);
-        box(-8,10,2,3,'#def4f4');
-        box(16,10,2,3,'#def4f4');
-      });
-    } else if(mat) box(center-span,0,span*2,3,'#647586');
-    ellipse(center,1,Math.min(span,mat?100:72),3,'#03070a80');
+    ellipse(center,1,Math.min(span,72),3,'#03070a80');
     drawLeg(legs[0],-1);
-    drawArm(arms[0]);
     if(!front) {
+      drawArm(arms[0]);
       ctx.save();
       ctx.globalCompositeOperation='source-atop';
       box(center-span,-height,span*2,height,'#14233559');
@@ -370,13 +365,14 @@ const ExerciseMotion = (() => {
     }
     drawLeg(legs[1],1);
     torso();
+    if(front) drawArm(arms[0]);
     drawArm(arms[1]);
     if(trace) {
-      const points=track(id,model,alternate);
+      const points=track(id,model);
       ctx.save();
       const unit=canvas.width/canvas.clientWidth/scale;
       ctx.setLineDash([2*unit,5*unit]);
-      paths(id).forEach((route,index)=>{
+      paths(id,alternate).forEach((route,index)=>{
         ctx.lineWidth=3.3*unit;ctx.strokeStyle='#101416bb';ctx.stroke(route);
         ctx.lineWidth=1.6*unit;ctx.strokeStyle='#e2f9fa';ctx.stroke(route);
         const [x,y]=points[index];
@@ -421,10 +417,9 @@ const ExerciseMotion = (() => {
       if(beatStart!==null && !modal) {
         const seconds=Math.max(0,now-beatStart)/1000;
         elapsed=seconds%total();
-        side=!!(Math.floor(seconds/total())%2);
       } else {
         if(previous) elapsed+=Math.max(0,now-previous)/(modal&&slow?2000:1000);
-        if(elapsed>=total()) {elapsed%=total();side=!side;}
+        if(elapsed>=total()) elapsed%=total();
       }
       previous=now;
       if(now-lastPaint>=30){paint();lastPaint=now;}
@@ -463,7 +458,7 @@ const ExerciseMotion = (() => {
       if(!paused)elapsed=0;
       paused=true;
       $('studyCanvas').setAttribute('aria-label',ex.name);
-      $('studySide').hidden=ex.diagram!=='deadbug';
+      $('studySide').hidden=ex.diagram!=='woodchopper';
       update();
     }
     function leave() {
